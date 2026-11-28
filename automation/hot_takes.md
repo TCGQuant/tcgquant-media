@@ -27,3 +27,7 @@ New takes from his daily answers are added at the top.
 - [op05] OP-05 is one of the most important One Piece sets: two of about four S-tier Luffys (Oda signature, Gear 5 manga). The Law manga is an undervalued dark horse. It's a collector/hold box, not one to open (28% EV). | data: OP-05 box price, supply
 - [op-manip] Be careful with TCGplayer price spikes on thin One Piece cards: the market is small and easy to push (OP-13 Luffy alt-art secret spike, Dec 2025: "anyone buying at this high hates money"). | data: a thin OP card's spike
 - [op-open] Better One Piece sets to open (not hold): OP-15, OP-17, OP-14. | data: EV per pack for those sets
+
+## 2026-11-28: Manga reprints (PRB-01 Chopper reprint ≈ EB-01 original)
+- Grayson: Reprinting mangas removes their prestige. The originals will always be the most desirable, but reprints dilute their significance and what people feel when they pull them.
+- Exception: PRB-01 reprinted all of them, and its God Pack has become something special.
