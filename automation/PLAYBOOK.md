@@ -105,3 +105,10 @@ value post (photo), alternating day to day (check yesterday's posts.json). Every
 ## Safe area for all reels (Grayson, Nov 28 2026)
 - IG/TikTok crop roughly 100px off each side of a 1080-wide video on tall phones, and the IG buttons sit on the right edge.
 - Keep cards, slabs and key text between x ≈ 100 and x ≈ 980. Raw vs PSA 10 now uses card 340x475 at x=300 and slab 430 wide at x=765.
+
+## Card carousel layout: locked (Grayson, Nov 28 2026). Do not change.
+Matches the Nov 17 Gengar and Nov 22 PSA 10 carousels. Template: automation/card_carousel_template.py
+- Background: the featured card's art, blurred, full bleed, with a dark fade at the bottom.
+- Cover: two large overlapping cards about 840px tall (tilted +/-4 deg, bleeding off the left/right edges), top of frame. Title in 2 lines max (white + green slanted), one small green subtitle line, logo at the bottom.
+- Ranked slides: card about 900px tall, centred at the top; #rank top-left; line 1 = name (white) + type (colour); line 2 = big price; line 3 = small sub line; logo at the bottom.
+- Cut words, not card size. Never shrink cards to fit text.
