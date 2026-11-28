@@ -19,7 +19,7 @@ New takes from his daily answers are added at the top.
 - [cooling] The market is cooling (Nov 2026). It's hard for anything to hold momentum; no need to rush. Look for deals at 80–90% of market and on eBay auctions. | data: count of products down over 4 weeks | used: 2026-11-27
 - [evs] Evolving Skies is by far the best set of Sword & Shield (thesis 9/10), and the most opened Pokemon set ever. | data: ES box price now vs 6 months ago
 - [fusion] Fusion Strike is top-heavy (Gengar VMAX), thesis 7/10. "I don't hate buying Fusion Strike at a percentage of market." | data: FS box price, Gengar VMAX price
-- [brilliant] Brilliant Stars is his largest booster box position and a 5+ year hold. Its weakness: no massive chase (Charizard V only +23% in 4 years). Trainer Gallery cards did best. | data: BRS box price
+- [brilliant] Brilliant Stars is his largest booster box position and a 5+ year hold. Its weakness: no massive chase (Charizard V only +23% in 4 years). Trainer Gallery cards did best. | data: BRS box price | used: 2026-11-28
 - [151] 151 (thesis 9/10): the ETB is ~$486 from $50 MSRP; expected ETB reprints never came; the Pokemon Center ETB was never restocked and is the premier 151 collectible. He's holding, not adding, not selling. | data: 151 ETB / PC ETB price
 - [ancient] Ancient Origins: old sets grade poorly, so graded premiums are huge. | data: AOR box price, a card's PSA 10 vs raw
 - [mega-grading] Mega era and 30th Celebration classic cards grade very easily (70–90%+ PSA 10). | data: a Mega era card's gem rate

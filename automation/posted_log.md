@@ -14,3 +14,8 @@
 2026-11-27 | value | op12-bb
 2026-11-27 | hottake | cooling
 2026-11-27 | ranking | bb-4w-gainers
+2026-11-28 | mover | op15-bb
+2026-11-28 | card | phf-gengar-ex-114
+2026-11-28 | value | black-bolt-etb
+2026-11-28 | hottake | brilliant
+2026-11-28 | ranking | gem-rate-top-100plus
