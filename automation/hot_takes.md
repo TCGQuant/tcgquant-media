@@ -28,6 +28,4 @@ New takes from his daily answers are added at the top.
 - [op-manip] Be careful with TCGplayer price spikes on thin One Piece cards: the market is small and easy to push (OP-13 Luffy alt-art secret spike, Dec 2025: "anyone buying at this high hates money"). | data: a thin OP card's spike
 - [op-open] Better One Piece sets to open (not hold): OP-15, OP-17, OP-14. | data: EV per pack for those sets
 
-## 2026-11-28: Manga reprints (PRB-01 Chopper reprint ≈ EB-01 original)
-- Grayson: Reprinting mangas removes their prestige. The originals will always be the most desirable, but reprints dilute their significance and what people feel when they pull them.
-- Exception: PRB-01 reprinted all of them, and its God Pack has become something special.
+- [manga-reprints] Reprinting mangas removes their prestige: the originals stay the most desirable, but reprints dilute their significance and the feeling of pulling one. The lucky exception is PRB-01, which reprinted all of them, and its God Pack has become something special. | data: PRB-01 manga reprint vs original price (e.g. Chopper PRB-01 $3,000.00 vs EB-01 $2,999.99, Nov 2026)
