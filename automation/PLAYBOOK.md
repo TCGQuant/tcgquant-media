@@ -112,3 +112,6 @@ Matches the Nov 17 Gengar and Nov 22 PSA 10 carousels. Template: automation/card
 - Cover: two large overlapping cards about 840px tall (tilted +/-4 deg, bleeding off the left/right edges), top of frame. Title in 2 lines max (white + green slanted), one small green subtitle line, logo at the bottom.
 - Ranked slides: card about 900px tall, centred at the top; #rank top-left; line 1 = name (white) + type (colour); line 2 = big price; line 3 = small sub line; logo at the bottom.
 - Cut words, not card size. Never shrink cards to fit text.
+
+## Covers: waifu cards when possible (Grayson, Nov 28 2026)
+- For reel and carousel covers/intros, use waifu (female character) cards when possible.
