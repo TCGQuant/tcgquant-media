@@ -29,3 +29,4 @@ New takes from his daily answers are added at the top.
 - [op-open] Better One Piece sets to open (not hold): OP-15, OP-17, OP-14. | data: EV per pack for those sets
 
 - [manga-reprints] Reprinting mangas removes their prestige: the originals stay the most desirable, but reprints dilute their significance and the feeling of pulling one. The lucky exception is PRB-01, which reprinted all of them, and its God Pack has become something special. | data: PRB-01 manga reprint vs original price (e.g. Chopper PRB-01 $3,000.00 vs EB-01 $2,999.99, Nov 2026)
+- [manga-overrated] Mangas in general are becoming overrated: Bandai keeps releasing more higher-rarity cards and pushing the envelope on artwork, so mangas stand out less. | data: a manga's price trend vs newer high-rarity cards (e.g. EB-03 Nami SP $1,457.31 at release in Mar 2026 → $1,213.00 Nov 2026)
