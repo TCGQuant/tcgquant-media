@@ -8,6 +8,7 @@ New takes from his daily answers are added at the top.
 - [op13-385] (Nov 25, 2026, in chat) "OP-13 looks even better at $385. The set hasn't changed and still holds iconic cards people will want to chase for years to come." | data: OP-13 box price now (was $385.99 on Nov 24) | replaces the older [op13] price level | used: 2026-11-26
 
 ## From his videos
+- [teamup] (Nov 28 video) Team Up (thesis 7/10): very top-heavy with insane depth; never got a big reprint and SM print runs were small. Box ~$15,867; he expects the next update ~$17k, maybe $18–19k, as other SM sets (Hidden Fates, Unbroken Bonds, Unified Minds) keep rising. "Should you be buying Team Up? I can't answer that for you." | data: Team Up box price now vs a year ago | used: 2026-11-29
 - [oldmodern] Old-modern sealed (XY, Sun & Moon) has dominated the past year; many products are up 100%+. | used: 2026-11-25
 - [deflationary] Sealed is deflationary: supply only shrinks. Money can be made even in "dead" markets (Ancient Origins boxes doubled 2021–2023 while Pokemon was cold). | data: Ancient Origins box price now
 - [popular] Buy the most popular characters and the best artwork. Buying the 10th–18th most valuable card in a set is generally a bad idea. | data: a set's #1 vs #15 card 12-month change

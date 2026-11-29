@@ -1,0 +1,53 @@
+[
+ {
+  "slot": "mover",
+  "time": "15:00",
+  "x": "Prismatic Evolutions Elite Trainer Boxes rose 10.2% this week, from $112.93 to $124.48 TCGplayer market.\n\nThat's the biggest 7-day gain of any sealed product we track. It's still well below its $196 peak in March. #PokemonTCG #PrismaticEvolutions",
+  "tag": "Pokemon Threads",
+  "img": "1-prismatic-etb.jpg",
+  "poll": null,
+  "key": "prismatic-etb",
+  "status": "pending"
+ },
+ {
+  "slot": "card",
+  "time": "17:00",
+  "x": "Monkey.D.Luffy leader parallel (Romance Dawn OP01-003): 2,576 graded by PSA, 2,147 tens: an 83.3% gem rate.\n\nRaw: $1,220\nPSA 9: $2,291\nPSA 10: $6,151\n\nEven with more than 4 in 5 gemming, a 10 sells for about 5x raw. #OnePieceTCG",
+  "tag": "One Piece",
+  "img": "2-luffy-op01-003.jpg",
+  "poll": null,
+  "key": "op01-luffy-leader-parallel-003",
+  "status": "pending"
+ },
+ {
+  "slot": "value",
+  "time": "19:00",
+  "x": "A year ago, a Paldean Fates Elite Trainer Box was $228.50 TCGplayer market.\n\nToday it's $426.13: up 86% in 12 months, about 8.5x its $50 MSRP. #PokemonTCG #PaldeanFates",
+  "tag": "Pokemon Threads",
+  "img": null,
+  "poll": null,
+  "key": "paldean-fates-etb",
+  "status": "pending"
+ },
+ {
+  "slot": "hottake",
+  "time": "21:00",
+  "x": "Team Up booster box: $8,092 a year ago, $15,867 today TCGplayer market (+96%).\n\nHot take: Team Up never got a big reprint and Sun & Moon print runs were small. As other SM sets keep rising, I expect the next price update around $17k. #PokemonTCG",
+  "tag": "Pokemon Threads",
+  "img": null,
+  "poll": null,
+  "key": "teamup",
+  "status": "pending"
+ },
+ {
+  "slot": "ranking",
+  "time": "23:00",
+  "x": "Top 12-month gains, One Piece booster boxes:\n\nOP-11: $167.07 → $515.04 (+208%)\nOP-12: $104.22 → $287.84 (+176%)\nOP-07: $122.42 → $325.44 (+166%)\nEB-02: $260.52 → $669.33 (+157%)\nOP-09: $240.41 → $614.04 (+155%)\n\nAll 18 OP boxes with a year of data are up. #OnePieceTCG",
+  "tag": "One Piece",
+  "img": null,
+  "poll": null,
+  "key": "op-bb-1y-gainers",
+  "status": "pending",
+  "threads": "Biggest 12-month gains among One Piece booster boxes (TCGplayer market):\n\nOP-11: $167.07 → $515.04 (+208%)\nOP-12: $104.22 → $287.84 (+176%)\nOP-07: $122.42 → $325.44 (+166%)\nEB-02: $260.52 → $669.33 (+157%)\nOP-09: $240.41 → $614.04 (+155%)\n\nAll 18 OP boxes with a year of data are up. #OnePieceTCG"
+ }
+]

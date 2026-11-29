@@ -19,3 +19,8 @@
 2026-11-28 | value | black-bolt-etb
 2026-11-28 | hottake | brilliant
 2026-11-28 | ranking | gem-rate-top-100plus
+2026-11-29 | mover | prismatic-etb
+2026-11-29 | card | op01-luffy-leader-parallel-003
+2026-11-29 | value | paldean-fates-etb
+2026-11-29 | hottake | teamup
+2026-11-29 | ranking | op-bb-1y-gainers
