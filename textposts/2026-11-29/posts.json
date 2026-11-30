@@ -17,7 +17,11 @@
   "img": "2-luffy-op01-003.jpg",
   "poll": null,
   "key": "op01-luffy-leader-parallel-003",
-  "status": "pending"
+  "status": "posted",
+  "urls": {
+   "x": "https://x.com/GetTCGQuant/status/2127191578699583533",
+   "threads": "https://www.threads.com/@tcgquant/post/DgWEmmpDIE7"
+  }
  },
  {
   "slot": "value",
