@@ -24,3 +24,8 @@
 2026-11-29 | value | paldean-fates-etb
 2026-11-29 | hottake | teamup
 2026-11-29 | ranking | op-bb-1y-gainers
+2026-11-30 | mover | chaos-rising-bundle
+2026-11-30 | card | aor-m-rayquaza-ex-98
+2026-11-30 | value | op05-bb
+2026-11-30 | hottake | gold-mhr
+2026-11-30 | ranking | upc-1y-gainers
