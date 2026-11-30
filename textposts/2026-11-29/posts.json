@@ -45,7 +45,11 @@
   "img": null,
   "poll": null,
   "key": "teamup",
-  "status": "pending"
+  "status": "posted",
+  "urls": {
+   "x": "https://x.com/GetTCGQuant/status/2127251999200575906",
+   "threads": "https://www.threads.com/@tcgquant/post/DgWgE_PjNzz"
+  }
  },
  {
   "slot": "ranking",
