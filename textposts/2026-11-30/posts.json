@@ -1,54 +1,59 @@
 [
- {
-  "slot": "mover",
-  "time": "15:00",
-  "x": "Chaos Rising Booster Bundles rose 9.9% this week, from $33.42 to $36.73 TCGplayer market.\n\nThat's the biggest 7-day gain of any booster bundle we track. It's now 23% above its $29.94 MSRP, still below the $40.44 it hit on Oct 7. #PokemonTCG",
-  "tag": "Pokemon Threads",
-  "img": null,
-  "poll": null,
-  "key": "chaos-rising-bundle",
-  "status": "pending"
- },
- {
-  "slot": "card",
-  "time": "17:00",
-  "x": "M Rayquaza EX Shiny Full Art (Ancient Origins 98/98): 6,322 graded by PSA, 858 tens: a 13.6% gem rate.\n\nRaw: $1,135\nPSA 9: $1,401\nPSA 10: $9,475\n\nFewer than 1 in 7 gem, and a 10 sells for about 8.3x raw. #PokemonTCG",
-  "tag": "Pokemon Threads",
-  "img": "2-m-rayquaza-ex-aor.jpg",
-  "poll": null,
-  "key": "aor-m-rayquaza-ex-98",
-  "status": "pending"
- },
- {
-  "slot": "value",
-  "time": "19:00",
-  "x": "A year ago, an OP-05 Awakening of the New Era booster box was $406.72 TCGplayer market.\n\nToday it's $935.32: up 130% in 12 months, about 7.8x its $120 MSRP. #OnePieceTCG",
-  "tag": "One Piece",
-  "img": "3-op05-bb.jpg",
-  "poll": null,
-  "key": "op05-bb",
-  "status": "pending"
- },
- {
-  "slot": "hottake",
-  "time": "21:00",
-  "x": "PSA stopped grading English gold Mega Hyper Rares on Nov 25. Since Nov 24, 7 of the 8 with price history are down (Mega Dragonite ex: $136.75 → $123.29).\n\nHot take: I won't buy them. PSA could reverse, but the gold cards are terrible and most people hate them. #PokemonTCG",
-  "tag": "Pokemon Threads",
-  "img": null,
-  "poll": null,
-  "key": "gold-mhr",
-  "status": "pending",
-  "threads": "PSA stopped grading English gold Mega Hyper Rares on Nov 25. Since Nov 24, 7 of the 8 with price history are down on TCGplayer market (Mega Dragonite ex: $136.75 → $123.29).\n\nHot take: I won't buy them. There's no guarantee PSA doesn't reverse the decision, but more importantly the gold cards are genuinely terrible and most people hate them. It's a purely speculative play I won't take part in. #PokemonTCG"
- },
- {
-  "slot": "ranking",
-  "time": "23:00",
-  "x": "Top 12-month gains, Pokemon UPCs:\n\nGreninja EX: $278.75 → $496.80 (+78%)\nZacian/Zamazenta: $221.02 → $381.49 (+73%)\nArceus VSTAR: $249.39 → $372.03 (+49%)\nTerapagos EX: $169.01 → $248.24 (+47%)\nCharizard: $407.34 → $584.84 (+44%)\n\n8 of the 9 we track are up. #PokemonTCG",
-  "tag": "Pokemon Threads",
-  "img": null,
-  "poll": null,
-  "key": "upc-1y-gainers",
-  "status": "pending",
-  "threads": "Biggest 12-month gains among Pokemon Ultra-Premium and Super-Premium Collections (TCGplayer market):\n\nGreninja EX UPC: $278.75 → $496.80 (+78%)\nZacian/Zamazenta UPC: $221.02 → $381.49 (+73%)\nArceus VSTAR UPC: $249.39 → $372.03 (+49%)\nTerapagos EX UPC: $169.01 → $248.24 (+47%)\nCharizard UPC: $407.34 → $584.84 (+44%)\n\n8 of the 9 we track with a year of data are up. Only the Prismatic Evolutions SPC is down (-10%). #PokemonTCG"
- }
+  {
+    "slot": "mover",
+    "time": "15:00",
+    "x": "Chaos Rising Booster Bundles rose 9.9% this week, from $33.42 to $36.73 TCGplayer market.\n\nThat's the biggest 7-day gain of any booster bundle we track. It's now 23% above its $29.94 MSRP, still below the $40.44 it hit on Oct 7. #PokemonTCG",
+    "tag": "Pokemon Threads",
+    "img": null,
+    "poll": null,
+    "key": "chaos-rising-bundle",
+    "status": "posted",
+    "urls": {
+      "x": "https://x.com/GetTCGQuant/status/2127523972052931070",
+      "threads": null
+    },
+    "note": "Threads failed (account_reauth_required: token expired, reconnect at https://app.upload-post.com/manage-users?reconnect=threads&profile=TCGQuant); retried once, same error. Posted on X only."
+  },
+  {
+    "slot": "card",
+    "time": "17:00",
+    "x": "M Rayquaza EX Shiny Full Art (Ancient Origins 98/98): 6,322 graded by PSA, 858 tens: a 13.6% gem rate.\n\nRaw: $1,135\nPSA 9: $1,401\nPSA 10: $9,475\n\nFewer than 1 in 7 gem, and a 10 sells for about 8.3x raw. #PokemonTCG",
+    "tag": "Pokemon Threads",
+    "img": "2-m-rayquaza-ex-aor.jpg",
+    "poll": null,
+    "key": "aor-m-rayquaza-ex-98",
+    "status": "pending"
+  },
+  {
+    "slot": "value",
+    "time": "19:00",
+    "x": "A year ago, an OP-05 Awakening of the New Era booster box was $406.72 TCGplayer market.\n\nToday it's $935.32: up 130% in 12 months, about 7.8x its $120 MSRP. #OnePieceTCG",
+    "tag": "One Piece",
+    "img": "3-op05-bb.jpg",
+    "poll": null,
+    "key": "op05-bb",
+    "status": "pending"
+  },
+  {
+    "slot": "hottake",
+    "time": "21:00",
+    "x": "PSA stopped grading English gold Mega Hyper Rares on Nov 25. Since Nov 24, 7 of the 8 with price history are down (Mega Dragonite ex: $136.75 → $123.29).\n\nHot take: I won't buy them. PSA could reverse, but the gold cards are terrible and most people hate them. #PokemonTCG",
+    "tag": "Pokemon Threads",
+    "img": null,
+    "poll": null,
+    "key": "gold-mhr",
+    "status": "pending",
+    "threads": "PSA stopped grading English gold Mega Hyper Rares on Nov 25. Since Nov 24, 7 of the 8 with price history are down on TCGplayer market (Mega Dragonite ex: $136.75 → $123.29).\n\nHot take: I won't buy them. There's no guarantee PSA doesn't reverse the decision, but more importantly the gold cards are genuinely terrible and most people hate them. It's a purely speculative play I won't take part in. #PokemonTCG"
+  },
+  {
+    "slot": "ranking",
+    "time": "23:00",
+    "x": "Top 12-month gains, Pokemon UPCs:\n\nGreninja EX: $278.75 → $496.80 (+78%)\nZacian/Zamazenta: $221.02 → $381.49 (+73%)\nArceus VSTAR: $249.39 → $372.03 (+49%)\nTerapagos EX: $169.01 → $248.24 (+47%)\nCharizard: $407.34 → $584.84 (+44%)\n\n8 of the 9 we track are up. #PokemonTCG",
+    "tag": "Pokemon Threads",
+    "img": null,
+    "poll": null,
+    "key": "upc-1y-gainers",
+    "status": "pending",
+    "threads": "Biggest 12-month gains among Pokemon Ultra-Premium and Super-Premium Collections (TCGplayer market):\n\nGreninja EX UPC: $278.75 → $496.80 (+78%)\nZacian/Zamazenta UPC: $221.02 → $381.49 (+73%)\nArceus VSTAR UPC: $249.39 → $372.03 (+49%)\nTerapagos EX UPC: $169.01 → $248.24 (+47%)\nCharizard UPC: $407.34 → $584.84 (+44%)\n\n8 of the 9 we track with a year of data are up. Only the Prismatic Evolutions SPC is down (-10%). #PokemonTCG"
+  }
 ]
