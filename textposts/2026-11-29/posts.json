@@ -31,7 +31,11 @@
   "img": null,
   "poll": null,
   "key": "paldean-fates-etb",
-  "status": "pending"
+  "status": "posted",
+  "urls": {
+   "x": "https://x.com/GetTCGQuant/status/2127221758369419378",
+   "threads": "https://www.threads.com/@tcgquant/post/DgWSU57iAmU"
+  }
  },
  {
   "slot": "hottake",
