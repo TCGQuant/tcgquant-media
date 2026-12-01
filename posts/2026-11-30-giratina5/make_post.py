@@ -86,7 +86,7 @@ def recap():
 
 if __name__ == "__main__":
     cover_b().save(os.path.join(OUT, "00-alt.jpg"), quality=93)
-    slides = [cover_b()]   # alt cover chosen for posting (Nov 30) + [slide(t) for t in TIERS] + [recap()]
+    slides = [cover_b()] + [slide(t) for t in TIERS] + [recap()]   # alt cover chosen for posting (Nov 30)
     slides.append(Image.open("/home/claude/tcgquant-media/posts/2026-11-23-drops/06-data.jpg").convert("RGB"))
     names = [f"{i:02d}.jpg" for i in range(len(slides) - 1)] + [f"{len(slides) - 1:02d}-data.jpg"]
     for s, n in zip(slides, names): s.save(os.path.join(OUT, n), quality=93)
