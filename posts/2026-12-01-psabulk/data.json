@@ -1,0 +1,112 @@
+[
+ {
+  "name": "RESHIRAM GX FULL ART",
+  "pid": 175495,
+  "set": "DRAGON MAJESTY",
+  "raw": 35.14,
+  "psa10": 430.0,
+  "psa9": 86.1,
+  "gem_pct": 60.8,
+  "psa10_sales": 113,
+  "ev": 228.06
+ },
+ {
+  "name": "DRAGONITE GX FULL ART",
+  "pid": 175497,
+  "set": "DRAGON MAJESTY",
+  "raw": 78.05,
+  "psa10": 435.5,
+  "psa9": 80.5,
+  "gem_pct": 59.4,
+  "psa10_sales": 101,
+  "ev": 181.33
+ },
+ {
+  "name": "CHARIZARD",
+  "pid": 250320,
+  "set": "CELEBRATIONS CLASSIC",
+  "raw": 108.98,
+  "psa10": 435.16,
+  "psa9": 152.75,
+  "gem_pct": 58.7,
+  "psa10_sales": 1975,
+  "ev": 177.55
+ },
+ {
+  "name": "DRAGONITE GX",
+  "pid": 175450,
+  "set": "DRAGON MAJESTY",
+  "raw": 26.52,
+  "psa10": 394.5,
+  "psa9": 66.95,
+  "gem_pct": 50.7,
+  "psa10_sales": 54,
+  "ev": 174.51
+ },
+ {
+  "name": "MIMIKYU V FULL ART",
+  "pid": 234045,
+  "set": "BATTLE STYLES",
+  "raw": 51.36,
+  "psa10": 379.84,
+  "psa9": 55.66,
+  "gem_pct": 59.1,
+  "psa10_sales": 104,
+  "ev": 163.9
+ },
+ {
+  "name": "M STEELIX EX FULL ART",
+  "pid": 121233,
+  "set": "STEAM SIEGE",
+  "raw": 29.04,
+  "psa10": 491.33,
+  "psa9": 82.5,
+  "gem_pct": 30.3,
+  "psa10_sales": 137,
+  "ev": 145.35
+ },
+ {
+  "name": "MIMIKYU V TRAINER GALLERY",
+  "pid": 264221,
+  "set": "BRILLIANT STARS",
+  "raw": 83.42,
+  "psa10": 371.5,
+  "psa9": 112.5,
+  "gem_pct": 54.5,
+  "psa10_sales": 469,
+  "ev": 138.25
+ },
+ {
+  "name": "GARDEVOIR & SYLVEON GX",
+  "pid": 189315,
+  "set": "UNBROKEN BONDS",
+  "raw": 129.94,
+  "psa10": 460.0,
+  "psa9": 122.18,
+  "gem_pct": 52.1,
+  "psa10_sales": 64,
+  "ev": 136.25
+ },
+ {
+  "name": "PIKACHU EX",
+  "pid": 676089,
+  "set": "ASCENDED HEROES",
+  "raw": 186.75,
+  "psa10": 475.0,
+  "psa9": 194.99,
+  "gem_pct": 55.8,
+  "psa10_sales": 546,
+  "ev": 132.5
+ },
+ {
+  "name": "M GARDEVOIR EX FULL ART",
+  "pid": 121236,
+  "set": "STEAM SIEGE",
+  "raw": 55.7,
+  "psa10": 493.0,
+  "psa9": 84.88,
+  "gem_pct": 32.7,
+  "psa10_sales": 194,
+  "ev": 130.65
+ }
+]
