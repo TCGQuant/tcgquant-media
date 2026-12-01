@@ -7,7 +7,11 @@
     "img": "1-stellar-crown-pc-etb.jpg",
     "poll": null,
     "key": "stellar-crown-pc-etb",
-    "status": "pending"
+    "status": "posted",
+    "urls": {
+      "x": "https://x.com/GetTCGQuant/status/2127886060403257830"
+    },
+    "note": "Threads failed: account_reauth_required (token expired; reconnect at https://app.upload-post.com/manage-users?reconnect=threads&profile=TCGQuant). Retry failed too."
   },
   {
     "slot": "card",
