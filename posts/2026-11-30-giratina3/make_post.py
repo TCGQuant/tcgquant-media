@@ -63,7 +63,7 @@ def cover_b():
 
 def recap():
     img = T.bg(PID, 0.5); T.fade(img, 120, 235)
-    P.shadow_text(img, (None, 70), "ONE CARD, EVERY GRADE", P.anton(84), WHITE, slant=0.15, blur=8, dy=4); d = ImageDraw.Draw(img, "RGBA")
+    P.shadow_text(img, (None, 70), "SAME CARD, DIFFERENT GRADE", P.anton(84), WHITE, slant=0.15, blur=8, dy=4); d = ImageDraw.Draw(img, "RGBA")
     y0, rh = 300, 130; mx = max(t[1] for t in TIERS)
     import math
     for i, (label, price, col, _) in enumerate(TIERS):
