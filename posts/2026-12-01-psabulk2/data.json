@@ -1,0 +1,112 @@
+[
+ {
+  "name": "MIMIKYU V FULL ART",
+  "pid": 234045,
+  "set": "BATTLE STYLES",
+  "raw": 52.03,
+  "psa10": 448.74,
+  "psa9": 54.94,
+  "gem_pct": 59.1,
+  "psa10_sales": 104,
+  "ev": 203.66
+ },
+ {
+  "name": "CHARIZARD",
+  "pid": 250320,
+  "set": "CELEBRATIONS CLASSIC",
+  "raw": 110.33,
+  "psa10": 420.8,
+  "psa9": 158.5,
+  "gem_pct": 58.7,
+  "psa10_sales": 1975,
+  "ev": 170.15
+ },
+ {
+  "name": "JIRACHI V FULL ART",
+  "pid": 272710,
+  "set": "ASTRAL RADIANCE",
+  "raw": 24.02,
+  "psa10": 320.6,
+  "psa9": 59.31,
+  "gem_pct": 56.9,
+  "psa10_sales": 63,
+  "ev": 151.97
+ },
+ {
+  "name": "PIKACHU EX",
+  "pid": 676089,
+  "set": "ASCENDED HEROES",
+  "raw": 188.67,
+  "psa10": 474.6,
+  "psa9": 243.0,
+  "gem_pct": 55.8,
+  "psa10_sales": 546,
+  "ev": 151.57
+ },
+ {
+  "name": "M ALAKAZAM EX",
+  "pid": 117515,
+  "set": "FATES COLLIDE",
+  "raw": 19.75,
+  "psa10": 457.04,
+  "psa9": 94.98,
+  "gem_pct": 26.7,
+  "psa10_sales": 59,
+  "ev": 139.91
+ },
+ {
+  "name": "TEAM ROCKET'S MEWTWO EX",
+  "pid": 676093,
+  "set": "ASCENDED HEROES",
+  "raw": 170.0,
+  "psa10": 405.2,
+  "psa9": 192.0,
+  "gem_pct": 66.7,
+  "psa10_sales": 721,
+  "ev": 132.21
+ },
+ {
+  "name": "MIMIKYU V TRAINER GALLERY",
+  "pid": 264221,
+  "set": "BRILLIANT STARS",
+  "raw": 83.75,
+  "psa10": 367.4,
+  "psa9": 99.59,
+  "gem_pct": 54.5,
+  "psa10_sales": 469,
+  "ev": 129.81
+ },
+ {
+  "name": "SHINY DITTO",
+  "pid": 535191,
+  "set": "PALDEAN FATES",
+  "raw": 34.55,
+  "psa10": 390.52,
+  "psa9": 67.5,
+  "gem_pct": 39.1,
+  "psa10_sales": 120,
+  "ev": 127.26
+ },
+ {
+  "name": "SHINING JIRACHI",
+  "pid": 146701,
+  "set": "SHINING LEGENDS",
+  "raw": 40.58,
+  "psa10": 448.0,
+  "psa9": 69.98,
+  "gem_pct": 32.8,
+  "psa10_sales": 215,
+  "ev": 121.4
+ },
+ {
+  "name": "MEGA DARKRAI EX",
+  "pid": 704873,
+  "set": "PITCH BLACK",
+  "raw": 140.38,
+  "psa10": 407.63,
+  "psa9": 144.25,
+  "gem_pct": 54.4,
+  "psa10_sales": 332,
+  "ev": 115.16
+ }
+]
