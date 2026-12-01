@@ -52,6 +52,18 @@ def cover():
     P.logo(img, H - 70)
     return img.convert("RGB")
 
+def cover_b():
+    """alternative cover (Grayson asked for a 'this card just sold for $195k' version)"""
+    img = T.bg(PID, 0.85); P.rays(img, W / 2, 420, 34)
+    p = T.card(PID, 930); T.place(img, p, (W - p.width) / 2, 28)
+    T.fade(img, 800, 235)
+    y = 975
+    y = P.line_parts(img, y, [("THIS CARD JUST", False)], 118) + 6
+    y = P.line_parts(img, y, [("SOLD FOR", False), ("$195,200", True)], 118) + 12
+    P.shadow_text(img, (None, y), "BGS 10 BLACK LABEL · A RAW COPY IS $754", P.anton(46), GOLD, slant=0.15, blur=6, dy=3)
+    P.logo(img, H - 70)
+    return img.convert("RGB")
+
 def recap():
     img = T.bg(PID, 0.5); T.fade(img, 120, 235)
     P.shadow_text(img, (None, 70), "ONE CARD, EVERY GRADE", P.anton(84), WHITE, slant=0.15, blur=8, dy=4); d = ImageDraw.Draw(img, "RGBA")
@@ -73,6 +85,7 @@ def recap():
     return img.convert("RGB")
 
 if __name__ == "__main__":
+    cover_b().save(os.path.join(OUT, "00-alt.jpg"), quality=93)
     slides = [cover()] + [slide(t) for t in TIERS] + [recap()]
     slides.append(Image.open("/home/claude/tcgquant-media/posts/2026-11-23-drops/06-data.jpg").convert("RGB"))
     names = [f"{i:02d}.jpg" for i in range(len(slides) - 1)] + [f"{len(slides) - 1:02d}-data.jpg"]
