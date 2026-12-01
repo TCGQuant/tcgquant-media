@@ -68,7 +68,12 @@
     "img": null,
     "poll": null,
     "key": "upc-1y-gainers",
-    "status": "pending",
-    "threads": "Biggest 12-month gains among Pokemon Ultra-Premium and Super-Premium Collections (TCGplayer market):\n\nGreninja EX UPC: $278.75 → $496.80 (+78%)\nZacian/Zamazenta UPC: $221.02 → $381.49 (+73%)\nArceus VSTAR UPC: $249.39 → $372.03 (+49%)\nTerapagos EX UPC: $169.01 → $248.24 (+47%)\nCharizard UPC: $407.34 → $584.84 (+44%)\n\n8 of the 9 we track with a year of data are up. Only the Prismatic Evolutions SPC is down (-10%). #PokemonTCG"
+    "status": "failed",
+    "threads": "Biggest 12-month gains among Pokemon Ultra-Premium and Super-Premium Collections (TCGplayer market):\n\nGreninja EX UPC: $278.75 → $496.80 (+78%)\nZacian/Zamazenta UPC: $221.02 → $381.49 (+73%)\nArceus VSTAR UPC: $249.39 → $372.03 (+49%)\nTerapagos EX UPC: $169.01 → $248.24 (+47%)\nCharizard UPC: $407.34 → $584.84 (+44%)\n\n8 of the 9 we track with a year of data are up. Only the Prismatic Evolutions SPC is down (-10%). #PokemonTCG",
+    "urls": {
+      "x": null,
+      "threads": null
+    },
+    "note": "X refused: daily posting cap reached (10/10 in 24h). Threads-only fallback failed (account_reauth_required: token expired, reconnect at https://app.upload-post.com/manage-users?reconnect=threads&profile=TCGQuant); retried once, same error. Not posted."
   }
 ]
