@@ -52,8 +52,13 @@
     "img": null,
     "poll": null,
     "key": "gold-mhr",
-    "status": "pending",
-    "threads": "PSA stopped grading English gold Mega Hyper Rares on Nov 25. Since Nov 24, 7 of the 8 with price history are down on TCGplayer market (Mega Dragonite ex: $136.75 → $123.29).\n\nHot take: I won't buy them. There's no guarantee PSA doesn't reverse the decision, but more importantly the gold cards are genuinely terrible and most people hate them. It's a purely speculative play I won't take part in. #PokemonTCG"
+    "status": "posted",
+    "threads": "PSA stopped grading English gold Mega Hyper Rares on Nov 25. Since Nov 24, 7 of the 8 with price history are down on TCGplayer market (Mega Dragonite ex: $136.75 → $123.29).\n\nHot take: I won't buy them. There's no guarantee PSA doesn't reverse the decision, but more importantly the gold cards are genuinely terrible and most people hate them. It's a purely speculative play I won't take part in. #PokemonTCG",
+    "urls": {
+      "x": "https://x.com/GetTCGQuant/status/2127614295592652978",
+      "threads": null
+    },
+    "note": "Threads failed (account_reauth_required: token expired, reconnect at https://app.upload-post.com/manage-users?reconnect=threads&profile=TCGQuant); retried once, same error. Posted on X only."
   },
   {
     "slot": "ranking",
