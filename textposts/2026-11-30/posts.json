@@ -22,7 +22,12 @@
     "img": "2-m-rayquaza-ex-aor.jpg",
     "poll": null,
     "key": "aor-m-rayquaza-ex-98",
-    "status": "pending"
+    "status": "posted",
+    "urls": {
+      "x": "https://x.com/GetTCGQuant/status/2127553831542088189",
+      "threads": null
+    },
+    "note": "Threads failed (account_reauth_required: token expired, reconnect at https://app.upload-post.com/manage-users?reconnect=threads&profile=TCGQuant); retried once, same error. Posted on X only."
   },
   {
     "slot": "value",
