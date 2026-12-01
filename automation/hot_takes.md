@@ -10,7 +10,7 @@ New takes from his daily answers are added at the top.
 ## From his videos
 - [teamup] (Nov 28 video) Team Up (thesis 7/10): very top-heavy with insane depth; never got a big reprint and SM print runs were small. Box ~$15,867; he expects the next update ~$17k, maybe $18–19k, as other SM sets (Hidden Fates, Unbroken Bonds, Unified Minds) keep rising. "Should you be buying Team Up? I can't answer that for you." | data: Team Up box price now vs a year ago | used: 2026-11-29
 - [oldmodern] Old-modern sealed (XY, Sun & Moon) has dominated the past year; many products are up 100%+. | used: 2026-11-25
-- [deflationary] Sealed is deflationary: supply only shrinks. Money can be made even in "dead" markets (Ancient Origins boxes doubled 2021–2023 while Pokemon was cold). | data: Ancient Origins box price now
+- [deflationary] Sealed is deflationary: supply only shrinks. Money can be made even in "dead" markets (Ancient Origins boxes doubled 2021–2023 while Pokemon was cold). | data: Ancient Origins box price now | used: 2026-12-01
 - [popular] Buy the most popular characters and the best artwork. Buying the 10th–18th most valuable card in a set is generally a bad idea. | data: a set's #1 vs #15 card 12-month change
 - [diversify] Never go all in on one set. Diversify. Boom-era return expectations are inflated; slow and steady growth is fine. | data: spread of 12-month returns across boxes
 - [timing] Long-term investors should still use short-term data (eBay supply under market +20%, sales per day) to time their buys. | data: a product whose supply just dropped

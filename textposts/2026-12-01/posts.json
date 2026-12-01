@@ -1,0 +1,53 @@
+[
+  {
+    "slot": "mover",
+    "time": "15:00",
+    "x": "Stellar Crown Pokemon Center ETBs fell 9.3% this week, from $182.23 to $165.27 TCGplayer market.\n\nThat's the biggest 7-day drop of any sealed product we track, and its lowest price since mid-May. Still 2.75x its $60 MSRP. #PokemonTCG",
+    "tag": "Pokemon Threads",
+    "img": "1-stellar-crown-pc-etb.jpg",
+    "poll": null,
+    "key": "stellar-crown-pc-etb",
+    "status": "pending"
+  },
+  {
+    "slot": "card",
+    "time": "17:00",
+    "x": "Monkey.D.Luffy Red Super Alternate Art (OP13-118): 463 graded by PSA, 358 tens: a 77.3% gem rate.\n\nRaw: $9,058\nPSA 9: $18,071\nPSA 10: $30,619\n\nA PSA 10 sells for about 3.4x raw, and even a 9 for about 2x. #OnePieceTCG",
+    "tag": "One Piece",
+    "img": "2-luffy-op13-118.jpg",
+    "poll": null,
+    "key": "op13-luffy-red-saa-118",
+    "status": "pending"
+  },
+  {
+    "slot": "value",
+    "time": "19:00",
+    "x": "A year ago, an OP-07 500 Years in the Future booster box was $122.42 TCGplayer market.\n\nToday it's $325.46: up 166% in 12 months, about 2.7x its $120 MSRP. #OnePieceTCG",
+    "tag": "One Piece",
+    "img": null,
+    "poll": null,
+    "key": "op07-bb",
+    "status": "pending"
+  },
+  {
+    "slot": "hottake",
+    "time": "21:00",
+    "x": "An Ancient Origins booster box was $5,988 a year ago. Today: $8,619 TCGplayer market (+44%).\n\nHot take: sealed is deflationary. Supply only shrinks, and money can be made even in \"dead\" markets: AOR boxes doubled from 2021 to 2023 while Pokemon was cold. #PokemonTCG",
+    "tag": "Pokemon Threads",
+    "img": null,
+    "poll": null,
+    "key": "deflationary",
+    "status": "pending"
+  },
+  {
+    "slot": "ranking",
+    "time": "23:00",
+    "x": "12-month gains, Sun & Moon booster boxes:\n\nTeam Up: $8,092 → $15,867 (+96%)\nGuardians Rising: $893 → $1,576 (+76%)\nLost Thunder: $1,306 → $2,180 (+67%)\nCosmic Eclipse: $2,825 → $4,653 (+65%)\nCelestial Storm: $2,000 → $2,929 (+46%)\n\nAll 12 we track are up. #PokemonTCG",
+    "threads": "Biggest 12-month gains among Sun & Moon booster boxes (TCGplayer market):\n\nTeam Up: $8,092 → $15,867 (+96%)\nGuardians Rising: $893 → $1,576 (+76%)\nLost Thunder: $1,306 → $2,180 (+67%)\nCosmic Eclipse: $2,825 → $4,653 (+65%)\nCelestial Storm: $2,000 → $2,929 (+46%)\n\nAll 12 Sun & Moon boxes we track are up over the year. The smallest gain: Burning Shadows, +0.5%. #PokemonTCG",
+    "tag": "Pokemon Threads",
+    "img": null,
+    "poll": null,
+    "key": "sm-bb-1y-gainers",
+    "status": "pending"
+  }
+]

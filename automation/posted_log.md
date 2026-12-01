@@ -29,3 +29,8 @@
 2026-11-30 | value | op05-bb
 2026-11-30 | hottake | gold-mhr
 2026-11-30 | ranking | upc-1y-gainers
+2026-12-01 | mover | stellar-crown-pc-etb
+2026-12-01 | card | op13-luffy-red-saa-118
+2026-12-01 | value | op07-bb
+2026-12-01 | hottake | deflationary
+2026-12-01 | ranking | sm-bb-1y-gainers
