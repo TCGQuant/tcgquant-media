@@ -35,7 +35,11 @@
     "img": null,
     "poll": null,
     "key": "op07-bb",
-    "status": "pending"
+    "status": "posted",
+    "urls": {
+      "x": "https://x.com/GetTCGQuant/status/2127946550005367141"
+    },
+    "note": "Threads failed: account_reauth_required (token expired; reconnect at https://app.upload-post.com/manage-users?reconnect=threads&profile=TCGQuant). Retry failed too."
   },
   {
     "slot": "hottake",
