@@ -34,3 +34,8 @@
 2026-12-01 | value | op07-bb
 2026-12-01 | hottake | deflationary
 2026-12-01 | ranking | sm-bb-1y-gainers
+2026-12-02 | mover | burning-shadows-bb
+2026-12-02 | card | ros-m-rayquaza-ex-105
+2026-12-02 | value | op09-bb
+2026-12-02 | hottake | sv-trainers
+2026-12-02 | ranking | xy-bb-1y-gainers

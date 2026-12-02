@@ -1,0 +1,54 @@
+[
+  {
+    "slot": "mover",
+    "time": "15:00",
+    "x": "Sun & Moon Burning Shadows booster boxes jumped 32.6% this week, from $1,084 to $1,437.\n\nThe biggest 7-day move of any sealed product we track, and the box's highest price in at least 18 months. A year ago it was $1,039 (+38%). #PokemonTCG",
+    "tag": "Pokemon Threads",
+    "img": null,
+    "poll": null,
+    "key": "burning-shadows-bb",
+    "status": "pending"
+  },
+  {
+    "slot": "card",
+    "time": "17:00",
+    "x": "M Rayquaza EX Full Art (Roaring Skies 105/108): 5,128 graded by PSA, only 116 tens. A 2.3% gem rate.\n\nRaw: $697.01 (was $315.60 a year ago)\nPSA 9: $1,877\nPSA 10: $22,500\n\nA PSA 10 sells for about 32x raw. #PokemonTCG",
+    "tag": "Pokemon Threads",
+    "img": "2-m-rayquaza-ex-105.jpg",
+    "poll": null,
+    "key": "ros-m-rayquaza-ex-105",
+    "status": "pending"
+  },
+  {
+    "slot": "value",
+    "time": "19:00",
+    "x": "A year ago, an OP-09 Emperors in the New World booster box was $240.41 TCGplayer market.\n\nToday it's $603.31: up 151% in 12 months, about 5x its $120 MSRP. #OnePieceTCG",
+    "tag": "One Piece",
+    "img": "3-op09-bb.jpg",
+    "poll": null,
+    "key": "op09-bb",
+    "status": "pending"
+  },
+  {
+    "slot": "hottake",
+    "time": "21:00",
+    "x": "All 10 most valuable modern trainers are Sun & Moon full arts, led by Lillie (Ultra Prism) at $452.56.\n\nHot take: no SV trainer will catch up (less popular characters, higher pops). Perrin SIR at $123.87 might be one of the only ones with a chance at the top 10. #PokemonTCG",
+    "threads": "All 10 of the most valuable modern trainer cards are Sun & Moon full arts, from Lillie (Ultra Prism) at $452.56 to Professor Elm's Lecture at $188.69.\n\nHot take: no SV trainer will catch up. Less popular characters, higher pops. Perrin SIR ($123.87) might be one of the only ones with a chance to crack the top 10. #PokemonTCG",
+    "tag": "Pokemon Threads",
+    "img": null,
+    "poll": null,
+    "key": "sv-trainers",
+    "status": "pending"
+  },
+  {
+    "slot": "ranking",
+    "time": "23:00",
+    "x": "12-month gains, XY booster boxes:\n\nPhantom Forces: $10,929 → $22,000 (+101%)\nFates Collide: $2,093 → $4,111 (+96%)\nEvolutions: $1,721 → $3,380 (+96%)\nBreakpoint: $2,653 → $4,600 (+73%)\nBreakthrough: $2,933 → $4,917 (+68%)\n\nAll 12 we track are up. #PokemonTCG",
+    "threads": "Biggest 12-month gains among XY booster boxes (TCGplayer market):\n\nPhantom Forces: $10,929 → $22,000 (+101%)\nFates Collide: $2,093 → $4,111 (+96%)\nEvolutions: $1,721 → $3,380 (+96%)\nBreakpoint: $2,653 → $4,600 (+73%)\nBreakthrough: $2,933 → $4,917 (+68%)\n\nAll 12 XY booster boxes we track are up over the year. The smallest gain: Furious Fists, +19%. #PokemonTCG",
+    "tag": "Pokemon Threads",
+    "img": null,
+    "poll": null,
+    "key": "xy-bb-1y-gainers",
+    "status": "pending"
+  }
+]
