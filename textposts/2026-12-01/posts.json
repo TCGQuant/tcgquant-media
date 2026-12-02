@@ -21,7 +21,11 @@
     "img": "2-luffy-op13-118.jpg",
     "poll": null,
     "key": "op13-luffy-red-saa-118",
-    "status": "pending"
+    "status": "posted",
+    "urls": {
+      "x": "https://x.com/GetTCGQuant/status/2127916442066547038"
+    },
+    "note": "Threads failed: account_reauth_required (token expired; reconnect at https://app.upload-post.com/manage-users?reconnect=threads&profile=TCGQuant). Retry failed too."
   },
   {
     "slot": "value",
