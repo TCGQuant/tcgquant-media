@@ -7,7 +7,11 @@
     "img": null,
     "poll": null,
     "key": "burning-shadows-bb",
-    "status": "pending"
+    "status": "posted",
+    "urls": {
+      "x": "https://x.com/GetTCGQuant/status/2128248627994722555"
+    },
+    "note": "Threads failed: token expired (account_reauth_required); retry also failed. Reconnect Threads in Upload-Post."
   },
   {
     "slot": "card",
