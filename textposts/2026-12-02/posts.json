@@ -21,7 +21,11 @@
     "img": "2-m-rayquaza-ex-105.jpg",
     "poll": null,
     "key": "ros-m-rayquaza-ex-105",
-    "status": "pending"
+    "status": "posted",
+    "urls": {
+      "x": "https://x.com/GetTCGQuant/status/2128278885338931312"
+    },
+    "note": "Threads failed: token expired (account_reauth_required); retry also failed. Reconnect Threads in Upload-Post."
   },
   {
     "slot": "value",
