@@ -7,7 +7,11 @@
     "img": "1-lost-thunder-bb.jpg",
     "poll": null,
     "key": "lost-thunder-bb",
-    "status": "pending"
+    "status": "posted",
+    "urls": {
+      "x": "https://x.com/GetTCGQuant/status/2128610978463944897"
+    },
+    "note": "Threads failed: token expired (account_reauth_required); retried once, same error. Reconnect: https://app.upload-post.com/manage-users?reconnect=threads&profile=TCGQuant"
   },
   {
     "slot": "card",
