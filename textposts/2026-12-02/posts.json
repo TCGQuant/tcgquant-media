@@ -35,7 +35,11 @@
     "img": "3-op09-bb.jpg",
     "poll": null,
     "key": "op09-bb",
-    "status": "pending"
+    "status": "posted",
+    "urls": {
+      "x": "https://x.com/GetTCGQuant/status/2128309054384509220"
+    },
+    "note": "Threads failed: token expired (account_reauth_required); retry also failed. Reconnect Threads in Upload-Post."
   },
   {
     "slot": "hottake",
