@@ -65,6 +65,10 @@
     "img": null,
     "poll": null,
     "key": "xy-bb-1y-gainers",
-    "status": "pending"
+    "status": "posted",
+    "urls": {
+      "x": "https://x.com/GetTCGQuant/status/2128369476143808681"
+    },
+    "note": "Threads failed: token expired (account_reauth_required); retry also failed. Reconnect Threads in Upload-Post."
   }
 ]
