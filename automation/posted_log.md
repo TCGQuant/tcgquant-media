@@ -39,3 +39,8 @@
 2026-12-02 | value | op09-bb
 2026-12-02 | hottake | sv-trainers
 2026-12-02 | ranking | xy-bb-1y-gainers
+2026-12-03 | mover | lost-thunder-bb
+2026-12-03 | card | op11-luffy-sp-gold-op05-119
+2026-12-03 | value | shining-legends-etb
+2026-12-03 | hottake | prb01
+2026-12-03 | ranking | swsh-bb-1y-gainers
