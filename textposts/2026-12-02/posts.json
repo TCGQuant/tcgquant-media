@@ -50,7 +50,11 @@
     "img": null,
     "poll": null,
     "key": "sv-trainers",
-    "status": "pending"
+    "status": "posted",
+    "urls": {
+      "x": "https://x.com/GetTCGQuant/status/2128339092152668527"
+    },
+    "note": "Threads failed: token expired (account_reauth_required); retry also failed. Reconnect Threads in Upload-Post."
   },
   {
     "slot": "ranking",
