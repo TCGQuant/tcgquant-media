@@ -1,0 +1,53 @@
+[
+  {
+    "slot": "mover",
+    "time": "15:00",
+    "x": "Sun & Moon Team Up booster boxes fell 13.9% this week, from $15,867 to $13,662.\n\nThe biggest drop of any sealed product we track this week. A year ago the box was $8,311, so it's still up 64% in 12 months.\n\n#PokemonTCG",
+    "tag": "Pokemon Threads",
+    "img": null,
+    "poll": null,
+    "key": "team-up-bb",
+    "status": "pending"
+  },
+  {
+    "slot": "card",
+    "time": "17:00",
+    "x": "Charizard GX Secret (Burning Shadows 150/147): 6,956 graded by PSA, only 835 tens. A 12.0% gem rate.\n\nRaw: $856.57 (was $540.57 a year ago)\nPSA 9: $582.35\nPSA 10: $4,625.50\n\nA PSA 9 sells for less than a raw copy. #PokemonTCG",
+    "tag": "Pokemon Threads",
+    "img": "2-bus-charizard-gx-150.jpg",
+    "poll": null,
+    "key": "bus-charizard-gx-150",
+    "status": "pending"
+  },
+  {
+    "slot": "value",
+    "time": "19:00",
+    "x": "OP-01 Romance Dawn (Blue) booster box: $120 MSRP.\n\nToday: $4,299 TCGplayer market. That's about 36x MSRP.\n\nA year ago it was $3,021, so it's up 42% in the last 12 months.\n\n#OnePieceTCG",
+    "tag": "One Piece",
+    "img": "3-op01-blue-bb.jpg",
+    "poll": null,
+    "key": "op01-blue-bb",
+    "status": "pending"
+  },
+  {
+    "slot": "hottake",
+    "time": "21:00",
+    "x": "Pack EV vs pack price (box ÷ 24):\nOP-15: $7.13 vs $8.84 (81%)\nOP-14: $6.83 vs $9.17 (74%)\nOP-17: $7.60 vs $11.02 (69%)\nOP-05: $10.39 vs $40.50 (26%)\n\nHot take: OP-15, OP-17 and OP-14 are the better One Piece sets to open, not hold. OP-05 is a hold box.\n\n#OnePieceTCG",
+    "tag": "One Piece",
+    "img": null,
+    "poll": null,
+    "key": "op-open",
+    "status": "pending"
+  },
+  {
+    "slot": "ranking",
+    "time": "23:00",
+    "x": "Most valuable Pokemon Center ETBs vs $60 MSRP:\n\n151: $1,054 (17.6x)\nObsidian Flames: $641.09 (10.7x)\nPaldea Evolved: $560.70 (9.3x)\nPaldean Fates: $537.80 (9.0x)\nPrismatic Evolutions: $367.93 (6.1x)\n\nObsidian Flames and Paldea Evolved are down 7% and 6% in a year. #PokemonTCG",
+    "threads": "Most valuable Pokemon Center ETBs vs their $60 MSRP:\n\n151: $1,054 (17.6x)\nObsidian Flames: $641.09 (10.7x)\nPaldea Evolved: $560.70 (9.3x)\nPaldean Fates: $537.80 (9.0x)\nPrismatic Evolutions: $367.93 (6.1x)\n\nObsidian Flames and Paldea Evolved are below their price a year ago (-7%, -6%). #PokemonTCG",
+    "tag": "Pokemon Threads",
+    "img": null,
+    "poll": null,
+    "key": "pc-etb-vs-msrp",
+    "status": "pending"
+  }
+]

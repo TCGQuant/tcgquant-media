@@ -44,3 +44,8 @@
 2026-12-03 | value | shining-legends-etb
 2026-12-03 | hottake | prb01
 2026-12-03 | ranking | swsh-bb-1y-gainers
+2026-12-04 | mover | team-up-bb
+2026-12-04 | card | bus-charizard-gx-150
+2026-12-04 | value | op01-blue-bb
+2026-12-04 | hottake | op-open
+2026-12-04 | ranking | pc-etb-vs-msrp
