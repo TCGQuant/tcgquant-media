@@ -35,7 +35,11 @@
     "img": null,
     "poll": null,
     "key": "shining-legends-etb",
-    "status": "pending"
+    "status": "posted",
+    "urls": {
+      "x": "https://x.com/GetTCGQuant/status/2128671307919200730"
+    },
+    "note": "Threads failed: token expired (account_reauth_required); retried once, same error. Reconnect: https://app.upload-post.com/manage-users?reconnect=threads&profile=TCGQuant"
   },
   {
     "slot": "hottake",
