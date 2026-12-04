@@ -21,7 +21,11 @@
     "img": "2-op05-119-luffy-gold.jpg",
     "poll": null,
     "key": "op11-luffy-sp-gold-op05-119",
-    "status": "pending"
+    "status": "posted",
+    "urls": {
+      "x": "https://x.com/GetTCGQuant/status/2128641112541720780"
+    },
+    "note": "Threads failed: token expired (account_reauth_required); retried once, same error. Reconnect: https://app.upload-post.com/manage-users?reconnect=threads&profile=TCGQuant"
   },
   {
     "slot": "value",
