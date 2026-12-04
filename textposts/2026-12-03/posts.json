@@ -63,6 +63,10 @@
     "img": null,
     "poll": null,
     "key": "swsh-bb-1y-gainers",
-    "status": "pending"
+    "status": "posted",
+    "urls": {
+      "x": "https://x.com/GetTCGQuant/status/2128731726469845111"
+    },
+    "note": "Threads failed: token expired (account_reauth_required); retried once, same error. Reconnect: https://app.upload-post.com/manage-users?reconnect=threads&profile=TCGQuant"
   }
 ]
