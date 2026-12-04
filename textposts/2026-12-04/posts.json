@@ -7,7 +7,11 @@
     "img": null,
     "poll": null,
     "key": "team-up-bb",
-    "status": "pending"
+    "status": "posted",
+    "urls": {
+      "x": "https://x.com/GetTCGQuant/status/2128973507681726956"
+    },
+    "note": "Threads failed: account_reauth_required (token expired; reconnect Threads at https://app.upload-post.com/manage-users). Retried once, same error."
   },
   {
     "slot": "card",
