@@ -64,6 +64,10 @@
     "img": null,
     "poll": null,
     "key": "pc-etb-vs-msrp",
-    "status": "pending"
+    "status": "posted",
+    "urls": {
+      "x": "https://x.com/GetTCGQuant/status/2129094026276004259"
+    },
+    "note": "Threads failed: account_reauth_required (token expired; reconnect Threads at https://app.upload-post.com/manage-users). Retried once, same error."
   }
 ]
