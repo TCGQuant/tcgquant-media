@@ -21,7 +21,11 @@
     "img": "2-bus-charizard-gx-150.jpg",
     "poll": null,
     "key": "bus-charizard-gx-150",
-    "status": "pending"
+    "status": "posted",
+    "urls": {
+      "x": "https://x.com/GetTCGQuant/status/2129003407310455206"
+    },
+    "note": "Threads failed: account_reauth_required (token expired; reconnect Threads at https://app.upload-post.com/manage-users). Retried once, same error."
   },
   {
     "slot": "value",
