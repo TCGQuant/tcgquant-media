@@ -35,7 +35,11 @@
     "img": "3-op01-blue-bb.jpg",
     "poll": null,
     "key": "op01-blue-bb",
-    "status": "pending"
+    "status": "posted",
+    "urls": {
+      "x": "https://x.com/GetTCGQuant/status/2129033608958546235"
+    },
+    "note": "Threads failed: account_reauth_required (token expired; reconnect Threads at https://app.upload-post.com/manage-users). Retried once, same error."
   },
   {
     "slot": "hottake",
