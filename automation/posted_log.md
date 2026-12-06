@@ -54,3 +54,8 @@
 2026-12-05 | value | eb02-bb
 2026-12-05 | hottake | evs
 2026-12-05 | ranking | sv-bb-1y-gainers
+2026-12-06 | mover | celebrations-upc
+2026-12-06 | card | sls-mewtwo-gx-78
+2026-12-06 | value | op10-bb
+2026-12-06 | hottake | 151
+2026-12-06 | ranking | specialty-bundles-vs-msrp

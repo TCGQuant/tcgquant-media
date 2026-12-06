@@ -21,13 +21,15 @@ New takes from his daily answers are added at the top.
 - [evs] Evolving Skies is by far the best set of Sword & Shield (thesis 9/10), and the most opened Pokemon set ever. | data: ES box price now vs 6 months ago | used: 2026-12-05
 - [fusion] Fusion Strike is top-heavy (Gengar VMAX), thesis 7/10. "I don't hate buying Fusion Strike at a percentage of market." | data: FS box price, Gengar VMAX price
 - [brilliant] Brilliant Stars is his largest booster box position and a 5+ year hold. Its weakness: no massive chase (Charizard V only +23% in 4 years). Trainer Gallery cards did best. | data: BRS box price | used: 2026-11-28
-- [151] 151 (thesis 9/10): the ETB is ~$486 from $50 MSRP; expected ETB reprints never came; the Pokemon Center ETB was never restocked and is the premier 151 collectible. He's holding, not adding, not selling. | data: 151 ETB / PC ETB price
+- [151] 151 (thesis 9/10): the ETB is ~$486 from $50 MSRP; expected ETB reprints never came; the Pokemon Center ETB was never restocked and is the premier 151 collectible. He's holding, not adding, not selling. | data: 151 ETB / PC ETB price | used: 2026-12-06
 - [ancient] Ancient Origins: old sets grade poorly, so graded premiums are huge. | data: AOR box price, a card's PSA 10 vs raw
 - [mega-grading] Mega era and 30th Celebration classic cards grade very easily (70–90%+ PSA 10). | data: a Mega era card's gem rate
 - [op13] OP-13 is a generational set, the best Bandai has released (thesis 8/10). If he owned no One Piece sealed, it's the first and only box he'd buy right now. The mid-2026 reprint was normal and good for DCA. | data: OP-13 box price (was ~$400 when he said it; skip if far lower)
 - [op05] OP-05 is one of the most important One Piece sets: two of about four S-tier Luffys (Oda signature, Gear 5 manga). The Law manga is an undervalued dark horse. It's a collector/hold box, not one to open (28% EV). | data: OP-05 box price, supply
 - [op-manip] Be careful with TCGplayer price spikes on thin One Piece cards: the market is small and easy to push (OP-13 Luffy alt-art secret spike, Dec 2025: "anyone buying at this high hates money"). | data: a thin OP card's spike
 - [op-open] Better One Piece sets to open (not hold): OP-15, OP-17, OP-14. | data: EV per pack for those sets | used: 2026-12-04
+
+- [eb02] (Dec 5 video) EB-02 (thesis 7/10) is "a very strong hold": only 89 cards but very deep, low print run (2nd least opened OP set), unusually high pack EV (~66%). If you own it and believe in One Piece long term, "it's not worth moving off of EB-02"; he wouldn't be shocked if it becomes a $1,000 or $2,000 box in 3-5+ years. Holds a case, zero plans to sell. | data: EB-02 box price now vs a year ago, EV per pack
 
 - [prb01] (Nov 25 video) PRB-01 is "the best premium booster": insane depth, only one print run (reprint risk under 1% in his view), and an unmatched God Pack. More supply lately, so "in the short term not the best buy", but good long-term exposure for a large One Piece position; don't put a small budget ($1,000 or less) into one box. | data: PRB-01 box price now vs a year ago | used: 2026-12-03
 
