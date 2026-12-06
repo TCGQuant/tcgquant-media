@@ -49,3 +49,8 @@
 2026-12-04 | value | op01-blue-bb
 2026-12-04 | hottake | op-open
 2026-12-04 | ranking | pc-etb-vs-msrp
+2026-12-05 | mover | crimson-invasion-bb
+2026-12-05 | card | dcr-team-magma-groudon-ex-15
+2026-12-05 | value | eb02-bb
+2026-12-05 | hottake | evs
+2026-12-05 | ranking | sv-bb-1y-gainers
