@@ -41,7 +41,11 @@
     "img": null,
     "poll": null,
     "key": "evs",
-    "status": "pending"
+    "status": "posted",
+    "urls": {
+      "x": "https://x.com/GetTCGQuant/status/2129426159481799095"
+    },
+    "note": "Threads failed twice: token expired (account_reauth_required). Reconnect: https://app.upload-post.com/manage-users?reconnect=threads&profile=TCGQuant"
   },
   {
     "slot": "ranking",
