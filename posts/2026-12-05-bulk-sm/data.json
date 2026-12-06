@@ -1,0 +1,72 @@
+[
+ {
+  "name": "GENGAR",
+  "pid": "b_gengar",
+  "label": "RARE \u00b7 70/214",
+  "set_name": "UNBROKEN BONDS",
+  "price": 59.13
+ },
+ {
+  "name": "DEDENNE",
+  "pid": "b_dedenne",
+  "label": "UNCOMMON \u00b7 88/131",
+  "set_name": "FORBIDDEN LIGHT",
+  "price": 39.29
+ },
+ {
+  "name": "CLEFFA",
+  "pid": "b_cleffa",
+  "label": "UNCOMMON \u00b7 131/214",
+  "set_name": "UNBROKEN BONDS",
+  "price": 29.24
+ },
+ {
+  "name": "MIMIKYU",
+  "pid": "b_mimikyu",
+  "label": "RARE \u00b7 97/236",
+  "set_name": "COSMIC ECLIPSE",
+  "price": 28.0
+ },
+ {
+  "name": "ALOLAN VULPIX",
+  "pid": "b_vulpix",
+  "label": "COMMON \u00b7 30/156",
+  "set_name": "ULTRA PRISM",
+  "price": 27.61
+ },
+ {
+  "name": "CHARMANDER",
+  "pid": "b_charmander",
+  "label": "COMMON \u00b7 1/70",
+  "set_name": "DRAGON MAJESTY",
+  "price": 25.72
+ },
+ {
+  "name": "SYLVEON",
+  "pid": "b_sylveon",
+  "label": "RARE \u00b7 87/131",
+  "set_name": "FORBIDDEN LIGHT",
+  "price": 25.49
+ },
+ {
+  "name": "UMBREON",
+  "pid": "b_umbreon",
+  "label": "RARE \u00b7 120/214",
+  "set_name": "LOST THUNDER",
+  "price": 25.09
+ },
+ {
+  "name": "PSYDUCK",
+  "pid": "b_psyduck",
+  "label": "COMMON \u00b7 40/236",
+  "set_name": "COSMIC ECLIPSE",
+  "price": 24.55
+ },
+ {
+  "name": "SLOWPOKE",
+  "pid": "b_slowpoke",
+  "label": "COMMON \u00b7 54/214",
+  "set_name": "LOST THUNDER",
+  "price": 23.48
+ }
+]
