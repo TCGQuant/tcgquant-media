@@ -21,7 +21,11 @@
     "img": "2-sls-mewtwo-gx-78.jpg",
     "poll": null,
     "key": "sls-mewtwo-gx-78",
-    "status": "pending"
+    "status": "posted",
+    "urls": {
+      "x": "https://x.com/GetTCGQuant/status/2129728397215469916"
+    },
+    "note": "Threads failed: account_reauth_required (token expired; reconnect at https://app.upload-post.com/manage-users?reconnect=threads&profile=TCGQuant). Retried once, same error."
   },
   {
     "slot": "value",
