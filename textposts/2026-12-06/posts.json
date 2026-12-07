@@ -50,7 +50,11 @@
     "img": null,
     "poll": null,
     "key": "151",
-    "status": "pending"
+    "status": "posted",
+    "urls": {
+      "x": "https://x.com/GetTCGQuant/status/2129788613487432003"
+    },
+    "note": "Threads failed: account_reauth_required (token expired; reconnect at https://app.upload-post.com/manage-users?reconnect=threads&profile=TCGQuant). Retried once, same error."
   },
   {
     "slot": "ranking",
