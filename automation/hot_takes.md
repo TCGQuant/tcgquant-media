@@ -25,7 +25,7 @@ New takes from his daily answers are added at the top.
 - [ancient] Ancient Origins: old sets grade poorly, so graded premiums are huge. | data: AOR box price, a card's PSA 10 vs raw
 - [mega-grading] Mega era and 30th Celebration classic cards grade very easily (70–90%+ PSA 10). | data: a Mega era card's gem rate
 - [op13] OP-13 is a generational set, the best Bandai has released (thesis 8/10). If he owned no One Piece sealed, it's the first and only box he'd buy right now. The mid-2026 reprint was normal and good for DCA. | data: OP-13 box price (was ~$400 when he said it; skip if far lower)
-- [op05] OP-05 is one of the most important One Piece sets: two of about four S-tier Luffys (Oda signature, Gear 5 manga). The Law manga is an undervalued dark horse. It's a collector/hold box, not one to open (28% EV). | data: OP-05 box price, supply
+- [op05] OP-05 is one of the most important One Piece sets: two of about four S-tier Luffys (Oda signature, Gear 5 manga). The Law manga is an undervalued dark horse. It's a collector/hold box, not one to open (28% EV). | data: OP-05 box price, supply | used: 2026-12-07
 - [op-manip] Be careful with TCGplayer price spikes on thin One Piece cards: the market is small and easy to push (OP-13 Luffy alt-art secret spike, Dec 2025: "anyone buying at this high hates money"). | data: a thin OP card's spike
 - [op-open] Better One Piece sets to open (not hold): OP-15, OP-17, OP-14. | data: EV per pack for those sets | used: 2026-12-04
 

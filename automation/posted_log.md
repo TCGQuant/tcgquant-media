@@ -59,3 +59,8 @@
 2026-12-06 | value | op10-bb
 2026-12-06 | hottake | 151
 2026-12-06 | ranking | specialty-bundles-vs-msrp
+2026-12-07 | mover | shining-legends-etb
+2026-12-07 | card | team-up-gengar-mimikyu-gx-165
+2026-12-07 | value | op02-bb
+2026-12-07 | hottake | op05
+2026-12-07 | ranking | sm-bb-7d-gainers
