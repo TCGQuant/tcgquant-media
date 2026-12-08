@@ -23,7 +23,11 @@
   "img": "2-team-up-gengar-mimikyu-gx-165.jpg",
   "key": "team-up-gengar-mimikyu-gx-165",
   "poll": null,
-  "status": "pending"
+  "status": "posted",
+  "urls": {
+   "x": "https://x.com/GetTCGQuant/status/2130090585826496929"
+  },
+  "note": "Threads failed: account_reauth_required (token expired; reconnect at https://app.upload-post.com/manage-users?reconnect=threads&profile=TCGQuant). Retried once, same error."
  },
  {
   "slot": "value",
