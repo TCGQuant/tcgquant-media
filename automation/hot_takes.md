@@ -29,7 +29,7 @@ New takes from his daily answers are added at the top.
 - [op-manip] Be careful with TCGplayer price spikes on thin One Piece cards: the market is small and easy to push (OP-13 Luffy alt-art secret spike, Dec 2025: "anyone buying at this high hates money"). | data: a thin OP card's spike
 - [op-open] Better One Piece sets to open (not hold): OP-15, OP-17, OP-14. | data: EV per pack for those sets | used: 2026-12-04
 
-- [eb02] (Dec 5 video) EB-02 (thesis 7/10) is "a very strong hold": only 89 cards but very deep, low print run (2nd least opened OP set), unusually high pack EV (~66%). If you own it and believe in One Piece long term, "it's not worth moving off of EB-02"; he wouldn't be shocked if it becomes a $1,000 or $2,000 box in 3-5+ years. Holds a case, zero plans to sell. | data: EB-02 box price now vs a year ago, EV per pack
+- [eb02] (Dec 5 video) EB-02 (thesis 7/10) is "a very strong hold": only 89 cards but very deep, low print run (2nd least opened OP set), unusually high pack EV (~66%). If you own it and believe in One Piece long term, "it's not worth moving off of EB-02"; he wouldn't be shocked if it becomes a $1,000 or $2,000 box in 3-5+ years. Holds a case, zero plans to sell. | data: EB-02 box price now vs a year ago, EV per pack | used: 2026-12-08
 
 - [prb01] (Nov 25 video) PRB-01 is "the best premium booster": insane depth, only one print run (reprint risk under 1% in his view), and an unmatched God Pack. More supply lately, so "in the short term not the best buy", but good long-term exposure for a large One Piece position; don't put a small budget ($1,000 or less) into one box. | data: PRB-01 box price now vs a year ago | used: 2026-12-03
 

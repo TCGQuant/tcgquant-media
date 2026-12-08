@@ -64,3 +64,8 @@
 2026-12-07 | value | op02-bb
 2026-12-07 | hottake | op05
 2026-12-07 | ranking | sm-bb-7d-gainers
+2026-12-08 | mover | shrouded-fable-bundle
+2026-12-08 | card | team-up-latias-latios-gx-170
+2026-12-08 | value | op08-bb
+2026-12-08 | hottake | eb02
+2026-12-08 | ranking | sealed-1y-decliners
