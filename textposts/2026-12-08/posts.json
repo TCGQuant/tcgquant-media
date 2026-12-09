@@ -19,7 +19,11 @@
   "img": "2-team-up-latias-latios-gx-170.jpg",
   "key": "team-up-latias-latios-gx-170",
   "poll": null,
-  "status": "pending"
+  "status": "posted",
+  "urls": {
+   "x": "https://x.com/GetTCGQuant/status/2130452980092575816"
+  },
+  "note": "Threads failed (token expired, account_reauth_required; retry also failed). Reconnect Threads at app.upload-post.com/manage-users."
  },
  {
   "slot": "value",
