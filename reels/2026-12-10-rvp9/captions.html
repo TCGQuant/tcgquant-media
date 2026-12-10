@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Manual Posts</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"><style>
+/* Layout: one column of video cards, a sticky platform switch on top; every text block is a tap-to-copy button. */
+:root {
+  --bg: #f3f6f5; --surface: #ffffff; --fg: #0d1a17; --muted: #5b6b67; --line: #dde5e2;
+  --accent: #14915f; --accent-ink: #ffffff; --accent-soft: #e2f3eb; --done: #8a9a96;
+  --yt: #d92c20; --ig: #c1358a; --tt: #0d1a17;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #070d0c; --surface: #0f1917; --fg: #e8f0ed; --muted: #93a6a1; --line: #1f2d2a;
+  --accent: #3ad68a; --accent-ink: #04140d; --accent-soft: #10291f; --done: #5f706b;
+  --yt: #ff6b5f; --ig: #f07ac0; --tt: #e8f0ed; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #070d0c; --surface: #0f1917; --fg: #e8f0ed; --muted: #93a6a1; --line: #1f2d2a;
+  --accent: #3ad68a; --accent-ink: #04140d; --accent-soft: #10291f; --done: #5f706b;
+  --yt: #ff6b5f; --ig: #f07ac0; --tt: #e8f0ed; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg) }
+.wrap { max-width: 720px; margin: 0 auto }
+header.top { padding-block: 22px 6px }
+h1 { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.02em; margin: 0; text-wrap: balance }
+.sub { color: var(--muted); margin: 6px 0 0; font-size: .92rem }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 12px; display: grid; gap: 10px; border-bottom: 1px solid var(--line) }
+.bar > * { min-width: 0 }
+.seg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px }
+.seg button { font: 600 .84rem var(--font); min-width: 0; border: 0; background: transparent; color: var(--muted); padding: 9px 4px; border-radius: 9px; cursor: pointer }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink) }
+.row { display: flex; gap: 8px }
+#q { flex: 1; min-width: 0; font: 500 .95rem var(--font); padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg) }
+.toggle { font: 600 .82rem var(--font); border: 1px solid var(--line); background: var(--surface); color: var(--muted); border-radius: 10px; padding: 0 12px; cursor: pointer; white-space: nowrap }
+.toggle[aria-pressed="true"] { color: var(--accent); border-color: var(--accent) }
+h2 { font-size: .74rem; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin: 26px 0 10px; font-weight: 700 }
+.list { display: grid; gap: 12px }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: grid; gap: 10px; min-width: 0 }
+.card.done { opacity: .55 }
+.chead { display: flex; align-items: flex-start; gap: 10px }
+.rank { font-variant-numeric: tabular-nums; font-weight: 800; font-size: .8rem; color: var(--accent); background: var(--accent-soft); border-radius: 8px; padding: 4px 7px; white-space: nowrap }
+.ctitle { flex: 1; min-width: 0 }
+.ctitle b { display: block; font-size: 1.05rem; font-weight: 700 }
+.ctitle span { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums }
+.posted { font: 600 .78rem var(--font); display: flex; align-items: center; gap: 6px; color: var(--muted); cursor: pointer; white-space: nowrap }
+.posted input { width: 18px; height: 18px; accent-color: var(--accent) }
+.field { display: grid; gap: 5px; min-width: 0 }
+.label { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; display: flex; justify-content: space-between; align-items: center }
+.label .p-yt { color: var(--yt) } .label .p-ig { color: var(--ig) } .label .p-tt { color: var(--tt) }
+.label .n { color: var(--muted); font-weight: 600; letter-spacing: 0; text-transform: none; font-variant-numeric: tabular-nums }
+.tbox { display: grid; gap: 6px }
+textarea.txt { display: block; width: 100%; resize: none; overflow: hidden; font: 400 .95rem/1.45 var(--font); color: var(--fg);
+  background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; -webkit-user-select: text; user-select: text }
+textarea.txt:focus { outline: 2px solid var(--accent); outline-offset: 1px }
+button.copybtn { justify-self: end; font: 700 .85rem var(--font); background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 9px; padding: 9px 18px; cursor: pointer }
+button.copybtn.ok { background: var(--accent-soft); color: var(--accent) }
+button.copybtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); background: var(--fg); color: var(--bg); font-weight: 600; padding: 10px 16px; border-radius: 999px; font-size: .88rem; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 20 }
+.toast.show { opacity: 1 }
+.empty { color: var(--muted); text-align: center; padding: 30px 0 }
+.foot { color: var(--muted); font-size: .82rem; margin-top: 26px }
+@media (prefers-reduced-motion: reduce) { .toast { transition: none } }
+.thumb{width:84px;height:105px;border-radius:8px;object-fit:cover;flex:none;border:1px solid var(--line)}
+.label .p-cap{color:var(--accent)} .label .p-fb{color:#1877f2}
+@media (prefers-color-scheme: dark){.label .p-fb{color:#6ea8ff}}
+.how{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.9rem;color:var(--muted);margin-top:12px}
+.how b{color:var(--fg)}
+</style><style>.label .p-cap{color:var(--accent)} .label .p-fb{color:#1877f2}</style></head><body><div class="wrap"><h1>Raw vs PSA 10 #9</h1><div class="field"><div class="label"><span class="p-tt">TikTok</span><span class="n">592 chars</span></div><div class="tbox"><textarea class="txt" readonly rows="1">Raw vs PSA 10 #9 🔥
+
+Pikachu &amp; Zekrom GX (Team Up 184/181): $236 raw → $850 PSA 10 (4x)
+Lillie Full Art (Ultra Prism 151/156): $328 raw → $1,350 PSA 10 (4x)
+Mewtwo &amp; Mew GX Alt Art (Unified Minds 222/236): $159 raw → $1,475 PSA 10 (9x)
+Gengar &amp; Mimikyu GX Alt Art (Team Up 165/181): $1,649 raw → $5,200 PSA 10 (3x)
+Charizard EX Full Art (Flashfire 100/106): $176 raw → $13,800 PSA 10 (78x)
+
+PSA 10 = most recent sale. Charizard EX: $176 raw, $13,800 graded 🤯
+
+Raw or graded, which are you holding? 👇
+
+Price data updated daily at TCGQuant.com
+
+#pokemon #pokemontcg #psa10 #charizard #pokemontok</textarea><button type="button" class="copybtn">Copy</button></div></div><div class="field"><div class="label"><span class="p-ig">Instagram Reels</span><span class="n">610 chars</span></div><div class="tbox"><textarea class="txt" readonly rows="1">Raw vs PSA 10 #9 🔥
+
+Pikachu &amp; Zekrom GX (Team Up 184/181): $236 raw → $850 PSA 10 (4x)
+Lillie Full Art (Ultra Prism 151/156): $328 raw → $1,350 PSA 10 (4x)
+Mewtwo &amp; Mew GX Alt Art (Unified Minds 222/236): $159 raw → $1,475 PSA 10 (9x)
+Gengar &amp; Mimikyu GX Alt Art (Team Up 165/181): $1,649 raw → $5,200 PSA 10 (3x)
+Charizard EX Full Art (Flashfire 100/106): $176 raw → $13,800 PSA 10 (78x)
+
+PSA 10 = most recent sale. Charizard EX: $176 raw, $13,800 graded 🤯
+
+Raw or graded, which are you holding? 👇
+
+Invest on data, not hype. Comment "DATA" to get started!
+
+#pokemon #pokemontcg #psa10 #charizard #tcginvesting</textarea><button type="button" class="copybtn">Copy</button></div></div><div class="field"><div class="label"><span class="p-yt">YouTube Shorts title</span><span class="n">39 chars</span></div><div class="tbox"><textarea class="txt" readonly rows="1">Raw vs PSA 10: $176 → $13,800 🤯 #shorts</textarea><button type="button" class="copybtn">Copy</button></div></div><div class="field"><div class="label"><span class="p-yt">YouTube Shorts description</span><span class="n">555 chars</span></div><div class="tbox"><textarea class="txt" readonly rows="1">How much is a PSA 10 worth vs raw? 5 popular Pokemon cards: raw price vs their most recent PSA 10 sale.
+
+Pikachu &amp; Zekrom GX (Team Up 184/181): $236 raw → $850 PSA 10 (4x)
+Lillie Full Art (Ultra Prism 151/156): $328 raw → $1,350 PSA 10 (4x)
+Mewtwo &amp; Mew GX Alt Art (Unified Minds 222/236): $159 raw → $1,475 PSA 10 (9x)
+Gengar &amp; Mimikyu GX Alt Art (Team Up 165/181): $1,649 raw → $5,200 PSA 10 (3x)
+Charizard EX Full Art (Flashfire 100/106): $176 raw → $13,800 PSA 10 (78x)
+
+Price data updated daily at TCGQuant.com
+
+#pokemon #pokemontcg #psa10 #charizard</textarea><button type="button" class="copybtn">Copy</button></div></div><div class="field"><div class="label"><span class="p-cap">Threads</span><span class="n">117 chars</span></div><div class="tbox"><textarea class="txt" readonly rows="1">Raw vs PSA 10 🔥
+
+Charizard EX Full Art (Flashfire): $176 raw. PSA 10: $13,800.
+
+Raw or graded? 👇 #pokemon #pokemontcg</textarea><button type="button" class="copybtn">Copy</button></div></div></div><div class="toast" id="toast" role="status" aria-live="polite"></div><script>
+const t=document.getElementById("toast");let tt;function say(m){t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),1400)}
+function grow(a){a.style.height="auto";a.style.height=a.scrollHeight+2+"px"}
+document.querySelectorAll("textarea.txt").forEach(a=>{requestAnimationFrame(()=>grow(a))});
+window.addEventListener("resize",()=>document.querySelectorAll("textarea.txt").forEach(grow));
+document.querySelectorAll(".copybtn").forEach(b=>b.onclick=async()=>{const a=b.previousElementSibling;let ok=false;try{await navigator.clipboard.writeText(a.value);ok=true}catch(e){}
+if(!ok){a.focus();a.select();a.setSelectionRange(0,a.value.length);try{ok=document.execCommand("copy")}catch(e){}}
+if(ok){b.textContent="Copied";b.classList.add("ok");setTimeout(()=>{b.textContent="Copy";b.classList.remove("ok")},1500);say("Copied")}else say("Select the text and copy it")});
+</script></body></html>
