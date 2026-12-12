@@ -4,6 +4,8 @@ Approved, transparent product cutouts. Reuse these before cutting a product agai
 
 - `sealed/{tcgplayer_product_id}.png` - transparent PNG, already checked.
 - `sealed/index.json` - name, game, source photo, date approved.
+- `cards/{tcgplayer_product_id}.png` - transparent card cutout at full scan resolution (rounded corners, full border kept, corners checked on black).
+- `cards/index.json` - name, set, source, date approved.
 
 Workflow for a new product:
 1. Get the cleanest full-product photo (no frame cropping; prefer transparent or non-white backgrounds).
