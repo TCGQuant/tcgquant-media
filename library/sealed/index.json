@@ -75,5 +75,12 @@
   "file": "283389.png",
   "approved": "2026-12-12",
   "source": "Common Lands (2000px transparent render); white inner back-wall strip between header and pack tops restored across full width, checked on pink + dark backgrounds"
+ },
+ "654137": {
+  "name": "Phantasmal Flames Booster Box",
+  "game": "pokemon",
+  "file": "654137.png",
+  "approved": "2026-12-12",
+  "source": "Stomping Grounds TCG (1080px transparent render), edges checked"
  }
 }

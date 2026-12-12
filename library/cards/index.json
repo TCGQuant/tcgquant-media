@@ -6,5 +6,37 @@
   "file": "451834.png",
   "approved": "2026-12-12",
   "source": "TCGplayer 1000px scan; rounded-corner mask, all 4 corners checked on black, full silver border kept"
+ },
+ "567429": {
+  "name": "Squirtle (Illustration Rare) 148/142",
+  "set": "Stellar Crown",
+  "game": "pokemon",
+  "file": "567429.png",
+  "approved": "2026-12-12",
+  "source": "TCGplayer 1000px scan; rounded-corner mask, corners checked on black, full border kept"
+ },
+ "550258": {
+  "name": "Greninja ex (Special Illustration Rare) 214/167",
+  "set": "Twilight Masquerade",
+  "game": "pokemon",
+  "file": "550258.png",
+  "approved": "2026-12-12",
+  "source": "TCGplayer 1000px scan; rounded-corner mask, corners checked on black, full border kept"
+ },
+ "633031": {
+  "name": "Team Rocket's Mewtwo ex (Special Illustration Rare) 231/182",
+  "set": "Destined Rivals",
+  "game": "pokemon",
+  "file": "633031.png",
+  "approved": "2026-12-12",
+  "source": "TCGplayer 1000px scan; rounded-corner mask, corners checked on black, full border kept"
+ },
+ "662184": {
+  "name": "Mega Charizard X ex (Special Illustration Rare) 125/094",
+  "set": "Phantasmal Flames",
+  "game": "pokemon",
+  "file": "662184.png",
+  "approved": "2026-12-12",
+  "source": "TCGplayer 1000px scan; rounded-corner mask, corners checked on black, full border kept"
  }
 }
