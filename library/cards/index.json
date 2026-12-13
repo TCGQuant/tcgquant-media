@@ -54,5 +54,45 @@
   "file": "610516.png",
   "approved": "2026-12-12",
   "source": "TCGplayer 1000px scan; rounded-corner mask, corners checked on black, full border kept"
+ },
+ "246704": {
+  "name": "Sylveon VMAX (Alt Art) 212/203",
+  "set": "Evolving Skies",
+  "game": "pokemon",
+  "file": "246704.png",
+  "approved": "2026-12-13",
+  "source": "TCGplayer 1000px scan; rounded-corner mask, corners checked on black, full border kept"
+ },
+ "253265": {
+  "name": "Espeon VMAX (Alt Art) 270/264",
+  "set": "Fusion Strike",
+  "game": "pokemon",
+  "file": "253265.png",
+  "approved": "2026-12-13",
+  "source": "TCGplayer 1000px scan; rounded-corner mask, corners checked on black, full border kept"
+ },
+ "246728": {
+  "name": "Rayquaza V (Alt Art) 194/203",
+  "set": "Evolving Skies",
+  "game": "pokemon",
+  "file": "246728.png",
+  "approved": "2026-12-13",
+  "source": "TCGplayer 1000px scan; rounded-corner mask, corners checked on black, full border kept"
+ },
+ "246758": {
+  "name": "Dragonite V (Alt Art) 192/203",
+  "set": "Evolving Skies",
+  "game": "pokemon",
+  "file": "246758.png",
+  "approved": "2026-12-13",
+  "source": "TCGplayer 1000px scan; rounded-corner mask, corners checked on black, full border kept"
+ },
+ "84709": {
+  "name": "Darkrai EX (Full Art) 107/108",
+  "set": "Dark Explorers",
+  "game": "pokemon",
+  "file": "84709.png",
+  "approved": "2026-12-13",
+  "source": "TCGplayer 1000px scan; rounded-corner mask, corners checked on black, full border kept"
  }
 }
