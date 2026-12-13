@@ -38,5 +38,21 @@
   "file": "662184.png",
   "approved": "2026-12-12",
   "source": "TCGplayer 1000px scan; rounded-corner mask, corners checked on black, full border kept"
+ },
+ "85680": {
+  "name": "Gengar ex (Holo Rare ex) 108/112",
+  "set": "EX FireRed & LeafGreen",
+  "game": "pokemon",
+  "file": "85680.png",
+  "approved": "2026-12-12",
+  "source": "TCGplayer 1000px scan; rounded-corner mask, corners checked on black, full border kept"
+ },
+ "610516": {
+  "name": "Umbreon ex (Special Illustration Rare) 161/131",
+  "set": "Prismatic Evolutions",
+  "game": "pokemon",
+  "file": "610516.png",
+  "approved": "2026-12-12",
+  "source": "TCGplayer 1000px scan; rounded-corner mask, corners checked on black, full border kept"
  }
 }
