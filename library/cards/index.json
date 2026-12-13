@@ -94,5 +94,13 @@
   "file": "84709.png",
   "approved": "2026-12-13",
   "source": "TCGplayer 1000px scan; rounded-corner mask, corners checked on black, full border kept"
+ },
+ "113771": {
+  "name": "Pikachu (Full Art) RC29/RC32",
+  "set": "Generations: Radiant Collection",
+  "game": "pokemon",
+  "file": "113771.png",
+  "approved": "2026-12-13",
+  "source": "TCGplayer 1000px scan; rounded-corner mask, corners checked, full border kept"
  }
 }
