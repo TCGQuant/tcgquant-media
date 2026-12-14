@@ -110,5 +110,45 @@
   "file": "183830.png",
   "approved": "2026-12-14",
   "source": "TCGplayer 1000px scan; rounded-corner mask, corners checked on black, full border kept"
+ },
+ "246756": {
+  "name": "Glaceon VMAX (Alt Art) 209/203",
+  "set": "Evolving Skies",
+  "game": "pokemon",
+  "file": "246756.png",
+  "approved": "2026-12-14",
+  "source": "TCGplayer 1000px scan; rounded-corner mask, corners checked on black, full border kept"
+ },
+ "246696": {
+  "name": "Leafeon VMAX (Alt Art) 205/203",
+  "set": "Evolving Skies",
+  "game": "pokemon",
+  "file": "246696.png",
+  "approved": "2026-12-14",
+  "source": "TCGplayer 1000px scan; rounded-corner mask, corners checked on black, full border kept"
+ },
+ "246719": {
+  "name": "Umbreon V (Alt Art) 189/203",
+  "set": "Evolving Skies",
+  "game": "pokemon",
+  "file": "246719.png",
+  "approved": "2026-12-14",
+  "source": "TCGplayer 1000px scan; rounded-corner mask, corners checked on black, full border kept"
+ },
+ "194998": {
+  "name": "Mewtwo & Mew GX (Alt Art) 222/236",
+  "set": "Unified Minds",
+  "game": "pokemon",
+  "file": "194998.png",
+  "approved": "2026-12-14",
+  "source": "TCGplayer 1000px scan; rounded-corner mask, corners checked on black, full border kept"
+ },
+ "84193": {
+  "name": "Charizard (Shiny Secret Rare) 136/135",
+  "set": "Plasma Storm",
+  "game": "pokemon",
+  "file": "84193.png",
+  "approved": "2026-12-14",
+  "source": "TCGplayer 1000px scan; rounded-corner mask, corners checked on black, full border kept"
  }
 }
