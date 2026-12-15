@@ -82,5 +82,26 @@
   "file": "654137.png",
   "approved": "2026-12-12",
   "source": "Stomping Grounds TCG (1080px transparent render), edges checked"
+ },
+ "668541": {
+  "name": "Ascended Heroes Booster Bundle",
+  "game": "pokemon",
+  "file": "668541.png",
+  "approved": "2026-12-15",
+  "source": "TCGplayer"
+ },
+ "532106": {
+  "name": "OP-07 500 Years in the Future Booster Box",
+  "game": "onepiece",
+  "file": "532106.png",
+  "approved": "2026-12-15",
+  "source": "TCGplayer"
+ },
+ "644300": {
+  "name": "Mega Evolution Enhanced Booster Box",
+  "game": "pokemon",
+  "file": "644300.png",
+  "approved": "2026-12-15",
+  "source": "TCGplayer"
  }
 }
