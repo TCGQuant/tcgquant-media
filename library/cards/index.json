@@ -150,5 +150,21 @@
   "file": "84193.png",
   "approved": "2026-12-14",
   "source": "TCGplayer 1000px scan; rounded-corner mask, corners checked on black, full border kept"
+ },
+ "713258": {
+  "name": "Espeon ex 108 (30th Celebration Day UPC promo)",
+  "set": "ME: Mega Evolution Promo",
+  "game": "pokemon",
+  "file": "713258.png",
+  "approved": "2026-12-15",
+  "source": "TCGplayer 1000px scan; rounded-corner mask, all 4 corners checked, full silver border kept"
+ },
+ "713259": {
+  "name": "Umbreon ex 110 (30th Celebration Night UPC promo)",
+  "set": "ME: Mega Evolution Promo",
+  "game": "pokemon",
+  "file": "713259.png",
+  "approved": "2026-12-15",
+  "source": "TCGplayer 1000px scan; rounded-corner mask, all 4 corners checked, full silver border kept"
  }
 }
