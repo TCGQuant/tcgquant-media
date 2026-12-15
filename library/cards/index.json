@@ -166,5 +166,37 @@
   "file": "713259.png",
   "approved": "2026-12-15",
   "source": "TCGplayer 1000px scan; rounded-corner mask, all 4 corners checked, full silver border kept"
+ },
+ "523932": {
+  "name": "Roaring Moon ex 251/182 (SIR)",
+  "set": "SV04: Paradox Rift",
+  "game": "pokemon",
+  "file": "523932.png",
+  "approved": "2026-12-15",
+  "source": "TCGplayer 1000px scan; rounded-corner mask, all 4 corners checked, full border kept"
+ },
+ "497689": {
+  "name": "Iono 269/193 (SIR)",
+  "set": "SV02: Paldea Evolved",
+  "game": "pokemon",
+  "file": "497689.png",
+  "approved": "2026-12-15",
+  "source": "TCGplayer 1000px scan; rounded-corner mask, all 4 corners checked, full border kept"
+ },
+ "486623": {
+  "name": "Gardevoir ex 245/198 (SIR)",
+  "set": "SV01: Scarlet & Violet Base Set",
+  "game": "pokemon",
+  "file": "486623.png",
+  "approved": "2026-12-15",
+  "source": "TCGplayer 1000px scan; rounded-corner mask, all 4 corners checked, full border kept"
+ },
+ "497606": {
+  "name": "Magikarp 203/193 (IR)",
+  "set": "SV02: Paldea Evolved",
+  "game": "pokemon",
+  "file": "497606.png",
+  "approved": "2026-12-15",
+  "source": "TCGplayer 1000px scan; rounded-corner mask, all 4 corners checked, full border kept"
  }
 }
