@@ -198,5 +198,45 @@
   "file": "497606.png",
   "approved": "2026-12-15",
   "source": "TCGplayer 1000px scan; rounded-corner mask, all 4 corners checked, full border kept"
+ },
+ "86916": {
+  "name": "Lugia EX 134/135 (Full Art)",
+  "set": "Plasma Storm",
+  "game": "pokemon",
+  "file": "86916.png",
+  "approved": "2026-12-16",
+  "source": "TCGplayer 1000px scan; rounded-corner mask, corners checked, full border kept"
+ },
+ "502549": {
+  "name": "Squirtle 170/165 (IR)",
+  "set": "151",
+  "game": "pokemon",
+  "file": "502549.png",
+  "approved": "2026-12-16",
+  "source": "TCGplayer 1000px scan; rounded-corner mask, corners checked, full border kept"
+ },
+ "516997": {
+  "name": "Bulbasaur 166/165 (IR)",
+  "set": "151",
+  "game": "pokemon",
+  "file": "516997.png",
+  "approved": "2026-12-16",
+  "source": "TCGplayer 1000px scan; rounded-corner mask, corners checked, full border kept"
+ },
+ "502556": {
+  "name": "Charmander 168/165 (IR)",
+  "set": "151",
+  "game": "pokemon",
+  "file": "502556.png",
+  "approved": "2026-12-16",
+  "source": "TCGplayer 1000px scan; rounded-corner mask, corners checked, full border kept"
+ },
+ "517051": {
+  "name": "Mew ex 205/165 (Gold)",
+  "set": "151",
+  "game": "pokemon",
+  "file": "517051.png",
+  "approved": "2026-12-16",
+  "source": "TCGplayer 1000px scan; rounded-corner mask, corners checked, full border kept"
  }
 }
