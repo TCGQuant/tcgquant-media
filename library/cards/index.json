@@ -238,5 +238,45 @@
   "file": "517051.png",
   "approved": "2026-12-16",
   "source": "TCGplayer 1000px scan; rounded-corner mask, corners checked, full border kept"
+ },
+ "257299": {
+  "name": "Charizard V 017/172",
+  "set": "Brilliant Stars",
+  "game": "pokemon",
+  "file": "257299.png",
+  "approved": "2026-12-16",
+  "source": "TCGplayer scan; rounded-corner mask (newreels/cutout.py), used in Dec 16 Grading Arbitrage reel"
+ },
+ "283926": {
+  "name": "Pikachu 052/196",
+  "set": "Lost Origin",
+  "game": "pokemon",
+  "file": "283926.png",
+  "approved": "2026-12-16",
+  "source": "TCGplayer scan; rounded-corner mask (newreels/cutout.py), used in Dec 16 Grading Arbitrage reel"
+ },
+ "226588": {
+  "name": "Lugia (Holo) 132/185",
+  "set": "Vivid Voltage",
+  "game": "pokemon",
+  "file": "226588.png",
+  "approved": "2026-12-16",
+  "source": "TCGplayer scan; rounded-corner mask (newreels/cutout.py), used in Dec 16 Grading Arbitrage reel"
+ },
+ "478173": {
+  "name": "Mewtwo (Holo) 059/159",
+  "set": "Crown Zenith",
+  "game": "pokemon",
+  "file": "478173.png",
+  "approved": "2026-12-16",
+  "source": "TCGplayer scan; rounded-corner mask (newreels/cutout.py), used in Dec 16 Grading Arbitrage reel"
+ },
+ "283941": {
+  "name": "Gengar (Holo) 066/196",
+  "set": "Lost Origin",
+  "game": "pokemon",
+  "file": "283941.png",
+  "approved": "2026-12-16",
+  "source": "TCGplayer scan; rounded-corner mask (newreels/cutout.py), used in Dec 16 Grading Arbitrage reel"
  }
 }

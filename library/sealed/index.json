@@ -123,5 +123,12 @@
   "approved": "2026-12-16",
   "source": "TCGplayer 1000px",
   "notes": "Dec 16 finish pass: white tray-wall wedges removed, smoothed AA outline, 1px pull-in + edge colour bleed (automation/finish.py)"
+ },
+ "evolutions-bb": {
+  "name": "XY Evolutions Booster Box",
+  "game": "pokemon",
+  "file": "evolutions-bb.png",
+  "approved": "2026-12-16",
+  "source": "PriceCharting 1600px"
  }
 }
