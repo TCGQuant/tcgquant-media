@@ -3,8 +3,9 @@
   "name": "Scarlet & Violet Booster Box",
   "game": "pokemon",
   "file": "476452.png",
-  "approved": "2026-11-27",
-  "source": "TCGplayer"
+  "approved": "2026-12-16",
+  "source": "TCGplayer",
+  "notes": "Dec 16 finish pass: white tray-wall wedges removed, smoothed AA outline, 1px pull-in + edge colour bleed (automation/finish.py)"
  },
  "493975": {
   "name": "Paldea Evolved Booster Box",
@@ -17,8 +18,9 @@
   "name": "Obsidian Flames Booster Box",
   "game": "pokemon",
   "file": "501257.png",
-  "approved": "2026-11-27",
-  "source": "TCGplayer"
+  "approved": "2026-12-16",
+  "source": "TCGplayer",
+  "notes": "Dec 16 finish pass: white tray-wall wedges removed, smoothed AA outline, 1px pull-in + edge colour bleed (automation/finish.py)"
  },
  "512821": {
   "name": "Paradox Rift Booster Box",
@@ -31,8 +33,9 @@
   "name": "Temporal Forces Booster Box",
   "game": "pokemon",
   "file": "536225.png",
-  "approved": "2026-11-27",
-  "source": "TCGplayer"
+  "approved": "2026-12-16",
+  "source": "TCGplayer",
+  "notes": "Dec 16 finish pass: white tray-wall wedges removed, smoothed AA outline, 1px pull-in + edge colour bleed (automation/finish.py)"
  },
  "543846": {
   "name": "Twilight Masquerade Booster Box",
@@ -80,8 +83,9 @@
   "name": "Phantasmal Flames Booster Box",
   "game": "pokemon",
   "file": "654137.png",
-  "approved": "2026-12-12",
-  "source": "Stomping Grounds TCG (1080px transparent render), edges checked"
+  "approved": "2026-12-16",
+  "source": "Stomping Grounds TCG (1080px transparent render), edges checked",
+  "notes": "Dec 16 finish pass: white tray-wall wedges removed, smoothed AA outline, 1px pull-in + edge colour bleed (automation/finish.py)"
  },
  "668541": {
   "name": "Ascended Heroes Booster Bundle",
@@ -103,5 +107,21 @@
   "file": "644300.png",
   "approved": "2026-12-15",
   "source": "TCGplayer"
+ },
+ "256141": {
+  "name": "Brilliant Stars Booster Box",
+  "game": "pokemon",
+  "file": "256141.png",
+  "approved": "2026-12-16",
+  "source": "PriceCharting 1280px (box top/bottom tips clipped in the official render itself)",
+  "notes": "Dec 16 finish pass: white tray-wall wedges removed, smoothed AA outline, 1px pull-in + edge colour bleed (automation/finish.py)"
+ },
+ "221313": {
+  "name": "Vivid Voltage Booster Box",
+  "game": "pokemon",
+  "file": "221313.png",
+  "approved": "2026-12-16",
+  "source": "TCGplayer 1000px",
+  "notes": "Dec 16 finish pass: white tray-wall wedges removed, smoothed AA outline, 1px pull-in + edge colour bleed (automation/finish.py)"
  }
 }
