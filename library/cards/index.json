@@ -278,5 +278,47 @@
   "file": "283941.png",
   "approved": "2026-12-16",
   "source": "TCGplayer scan; rounded-corner mask (newreels/cutout.py), used in Dec 16 Grading Arbitrage reel"
+ },
+ "704843": {
+  "name": "Armarouge 086/084 IR",
+  "set": "Pitch Black",
+  "game": "pokemon",
+  "file": "704843.png",
+  "approved": "2026-12-17"
+ },
+ "704873": {
+  "name": "Mega Darkrai ex 116/084 SIR",
+  "set": "Pitch Black",
+  "game": "pokemon",
+  "file": "704873.png",
+  "approved": "2026-12-17"
+ },
+ "717605": {
+  "name": "Mew ex 152/128 SIR",
+  "set": "30th Celebration",
+  "game": "pokemon",
+  "file": "717605.png",
+  "approved": "2026-12-17"
+ },
+ "717610": {
+  "name": "Gengar ex 154/128 SIR",
+  "set": "30th Celebration",
+  "game": "pokemon",
+  "file": "717610.png",
+  "approved": "2026-12-17"
+ },
+ "234039": {
+  "name": "Victini V 144/163 Full Art",
+  "set": "Battle Styles",
+  "game": "pokemon",
+  "file": "234039.png",
+  "approved": "2026-12-17"
+ },
+ "108589": {
+  "name": "Ancient Mew",
+  "set": "2000 Movie Promo",
+  "game": "pokemon",
+  "file": "108589.png",
+  "approved": "2026-12-17"
  }
 }
