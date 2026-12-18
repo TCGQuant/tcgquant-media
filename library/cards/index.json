@@ -542,5 +542,45 @@
   "game": "pokemon",
   "file": "mewtwo-gs.png",
   "approved": "2026-12-17"
+ },
+ "op-oda": {
+  "name": "Monkey.D.Luffy ST01-012 Gold-Stamped Oda Signature",
+  "set": "OP05",
+  "game": "one piece",
+  "file": "op-oda.png",
+  "approved": "2026-12-17",
+  "source": "real BGS slab scan (Alt), warped flat; no SAMPLE watermark"
+ },
+ "op-crew": {
+  "name": "Monkey.D.Luffy EB04-061 Pirate Crew Super Alt Art",
+  "set": "OP17",
+  "game": "one piece",
+  "file": "op-crew.png",
+  "approved": "2026-12-17",
+  "source": "real BGS slab scan (Alt), warped flat; no SAMPLE watermark"
+ },
+ "op-sabo": {
+  "name": "Sabo OP13-120 Red Manga",
+  "set": "OP13",
+  "game": "one piece",
+  "file": "op-sabo.png",
+  "approved": "2026-12-17",
+  "source": "real BGS slab scan (Alt), warped flat; no SAMPLE watermark"
+ },
+ "op-chopper": {
+  "name": "Tony Tony.Chopper EB01-006 Manga",
+  "set": "EB01",
+  "game": "one piece",
+  "file": "op-chopper.png",
+  "approved": "2026-12-17",
+  "source": "real BGS slab scan (Alt), warped flat; no SAMPLE watermark"
+ },
+ "op-zoro": {
+  "name": "Roronoa Zoro OP06-118 Manga",
+  "set": "OP06",
+  "game": "one piece",
+  "file": "op-zoro.png",
+  "approved": "2026-12-17",
+  "source": "real BGS slab scan (Alt), warped flat; no SAMPLE watermark"
  }
 }
