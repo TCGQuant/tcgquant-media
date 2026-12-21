@@ -51,7 +51,7 @@ def make(style,png,items,line2,out,erase=(),fs=.68):
         put(bg,tile(1,200),130,1090,10); put(bg,tile(10,200),950,1090,-10); fade(bg,1200); text(bg,'BLIND RANKING',1405,215,'white'); text(bg,line2,1575,130,GREEN)
     bg.convert('RGB').save(out,quality=94)
 if __name__=='__main__':
-    E=[(928,0,1080,1290)]
+    E=[(928,0,1080,1290),(0,1175,305,1400)]
     make('A','frames/c1.png',['565606','644298','199261'],'BOOSTER BOXES','coverA.jpg',E)
     make('B','frames/c1.png',['565606'],'BOOSTER BOXES','coverB.jpg',E)
     make('C',None,['565606','536225','199261'],'BOOSTER BOXES','coverC.jpg')
