@@ -42,6 +42,8 @@ input[type=search],input[type=text],select{width:100%;height:50px;border-radius:
 #count{flex:1;font-weight:700;font-size:15px;line-height:1.25}
 #start{min-height:54px;font-size:17px;padding:0 26px}
 .note{overflow-wrap:anywhere;-webkit-user-select:text;user-select:text;background:#3a2a10;border:1px solid #7c5a1c;border-radius:12px;padding:14px;margin:14px 0;font-size:15px}
+.lv{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:10px}.lv i{display:block;height:100%;width:0;background:var(--acc)}
+#ab audio{width:100%;display:block;margin-bottom:8px}#ab [aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#04241a}
 #mine{display:grid;gap:8px;margin-top:12px}
 .row{display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:12px;padding:8px 10px}
 .row img{width:48px;height:56px;object-fit:contain}
@@ -66,6 +68,15 @@ input[type=search],input[type=text],select{width:100%;height:50px;border-radius:
   <select id="min"><option value="0">Any price</option><option value="20">$20 and up</option><option value="50">$50 and up</option><option value="100">$100 and up</option><option value="250">$250 and up</option><option value="500">$500 and up</option><option value="1000">$1,000 and up</option></select>
   <label class="f" for="size">Item size on screen</label>
   <select id="size"><option value="1">Normal</option><option value="1.25" selected>Large</option><option value="1.5">Extra large</option></select>
+  <h2>Sound</h2>
+  <label class="f" for="mic">Microphone</label><select id="mic"><option value="">Phone's own microphone (best)</option></select>
+  <p style="margin:14px 0 0"><button id="test">Test my mic</button></p>
+  <p id="tmsg" class="mute" role="status" style="margin-top:10px">Records you two ways, 6 seconds each. Hold the phone like you would in a video and keep talking.</p>
+  <div id="lvbox" class="lv" hidden><i id="lv"></i></div>
+  <div id="ab" hidden>
+    <span class="f">A: natural sound</span><audio id="t-natural" controls></audio><button id="use-natural"></button>
+    <span class="f">B: voice mode</span><audio id="t-voice" controls></audio><button id="use-voice"></button>
+  </div>
   <p style="margin:18px 0 0;display:flex;gap:8px;flex-wrap:wrap"><button id="clear">Clear everything</button><button id="see" aria-expanded="false">See what's in the pool</button></p>
   <div id="poolbox" hidden><p class="mute" style="margin-top:12px">Tap an item to leave it out. Tap again to bring it back.</p><div id="pool"></div></div>
 
@@ -93,6 +104,7 @@ input[type=search],input[type=text],select{width:100%;height:50px;border-radius:
 #ui button{pointer-events:auto;background:rgba(8,14,28,.66);border:0}
 #x{position:absolute;top:10px;left:10px;width:46px;padding:0;font-size:20px}
 #time{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:var(--red);border-radius:8px;padding:4px 10px;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
+#lv2b{position:absolute;top:28px;right:14px;width:84px;margin:0;background:rgba(8,14,28,.6)}
 #foot{position:absolute;inset:auto 0 14px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:0 14px}
 #foot>:first-child{justify-self:start}#foot>:last-child{justify-self:end}
 #ui #shot{width:74px;height:74px;border-radius:50%;padding:0;background:#fff;border:6px solid rgba(255,255,255,.45);background-clip:padding-box;display:grid;place-items:center}
@@ -107,6 +119,7 @@ input[type=search],input[type=text],select{width:100%;height:50px;border-radius:
   <div id="ui">
     <button id="x" aria-label="Close">✕</button>
     <span id="time" hidden>0:00</span>
+    <div id="lv2b" class="lv" hidden><i id="lv2"></i></div>
     <div id="cd" hidden></div>
     <span id="say" hidden role="status"></span>
     <button id="first" hidden>Show first item</button>
@@ -193,45 +206,87 @@ const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n
 let round=[],pos=0,slots=[],hist=[],cur=null,fly=[],shown=0,phase='idle';
 async function pic(i){ if(i.bmp)return i.bmp; i.bmp=i.b?await cutOut(i):await load(await(await fetch(url0(i))).blob());
 return i.bmp}
+async function loadAll(list){const by={};for(const i of list)if(!i.bmp)(by[i.b?i.b[0]:'u'+i.id]??=[]).push(i);
+  await Promise.all(Object.values(by).filter(l=>l[0].b).map(l=>sheet(l[0].b[0])));
+  for(const l of Object.values(by)){if(!l[0].b){await pic(l[0]);continue}
+    const m=await load(await sheet(l[0].b[0]));for(const i of l){const[,x,y,w,h]=i.b,c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(m,x,y,w,h,0,0,w,h);i.bmp=c}m.close?.()}}
 async function deal(){
   let p=pool();const fresh=p.filter(i=>!recent.includes(i.id));if(fresh.length>=10)p=fresh;
   for(let i=p.length-1;i>0;i--){const j=rnd(i+1);[p[i],p[j]]=[p[j],p[i]]}
-  const pick=[];await Promise.all(p.slice(0,10).map(i=>pic(i).then(()=>pick.push(i),()=>{})));for(const i of p.slice(10)){if(pick.length>=10)break;try{await pic(i);pick.push(i)}catch{}}
-  for(let i=9;i>0;i--){const j=rnd(i+1);[pick[i],pick[j]]=[pick[j],pick[i]]}
-  if(pick.length<10)throw Error('Some pictures did not load. Check your connection and try again.');
+  const pick=p.slice(0,10),ids=new Set(pick.map(i=>i.id)),k=new Set(pick.map(i=>i.k+i.g));
+  /* shuffle pictures: other items from this topic, or the same kind of item if the topic is small */
+  let ex=pool().filter(i=>!ids.has(i.id));if(ex.length<14)ex=ex.concat(lib.filter(i=>k.has(i.k+i.g)&&!ids.has(i.id)&&!ex.includes(i)).sort(()=>Math.random()-.5).slice(0,40));
+  const near=new Set(pick.filter(i=>i.b).map(i=>i.b[0]));ex.sort((x,y)=>(near.has(y.b?.[0])-near.has(x.b?.[0]))||Math.random()-.5);
+  await loadAll(pick);decoys=ex.slice(0,14);await loadAll(decoys).catch(()=>{});decoys=decoys.filter(i=>i.bmp);spin=null;
+  if(pick.some(i=>!i.bmp))throw Error('Some pictures did not load. Check your connection and try again.');
   round=pick;pos=0;slots=Array(10).fill(null);hist=[];cur=null;fly=[];$('undo').disabled=true;
 }
-function reveal(){if(pos<10){cur=round[pos++];shown=performance.now();$('first').hidden=true}}
+/* the quick shuffle before each item lands: about half a second, slowing at the end */
+const STEPS=[42,42,42,42,46,52,62,78,100];let decoys=[],spin=null;
+function reveal(){if(pos>=10||spin)return;$('first').hidden=true;const next=round[pos++];
+  if(decoys.length<3){cur=next;shown=performance.now();return}
+  const seq=[];while(seq.length<STEPS.length){const d=decoys[rnd(decoys.length)];if(d!==seq.at(-1)&&(decoys.length<6||d!==seq.at(-2)))seq.push(d)}
+  spin={seq,next,t:performance.now()}}
 function place(n){
-  if(!cur||slots[n]||fly.length)return;
+  if(spin||!cur||slots[n]||fly.length)return;
   const f={i:cur,n,t:performance.now(),from:{...now}};fly=[f];slots[n]=cur;hist.push(n);cur=null;$('undo').disabled=false;
   setTimeout(()=>{fly=[];if(phase==='idle')return;if(pos<10&&!cur)reveal();else if(pos>=10&&!cur)say(recorder?'All 10 placed. Tap red to stop.':'All 10 placed.')},330);
 }
-$('undo').onclick=()=>{if(!hist.length||fly.length)return;const n=hist.pop();if(cur)pos--;cur=slots[n];slots[n]=null;shown=performance.now();$('undo').disabled=!hist.length;say('')};
+$('undo').onclick=()=>{if(!hist.length||fly.length||spin)return;const n=hist.pop();if(cur)pos--;cur=slots[n];slots[n]=null;shown=performance.now();$('undo').disabled=!hist.length;say('')};
 let sayT;function say(t){clearTimeout(sayT);$('say').textContent=t;$('say').hidden=!t;if(t)sayT=setTimeout(()=>$('say').hidden=true,5000)}
 
 /* ---------- camera and face tracking ---------- */
 const cv=$('cv'),g=cv.getContext('2d',{alpha:false}),vid=document.createElement('video');vid.playsInline=true;vid.muted=true;vid.setAttribute('playsinline','');
 const small=document.createElement('canvas');small.width=216;small.height=384;const sg=small.getContext('2d',{willReadFrequently:true});
-let stream=null,facing='user',det=null,face=null,faceT=0,now={x:600,y:760,a:0,s:347},logo=new Image(),tick=0,raf=0,lastTs=0;logo.src='logo.png';
+let stream=null,facing='user',det=null,face=null,faceT=0,now={x:600,y:760,a:0,s:347},tick=0,raf=0,lastTs=0;
 async function tracker(){ if(det!==null)return; det=false;
   try{const V=await import('./mp/vision_bundle.js');const o=new URL('.',document.baseURI).href;
     det=await V.FaceDetector.createFromOptions({wasmLoaderPath:o+'mp/vision_wasm_internal.js',wasmBinaryPath:o+'mp/vision_wasm_internal.wasm'},{baseOptions:{modelAssetPath:o+'mp/face.tflite',delegate:'CPU'},runningMode:'VIDEO',minDetectionConfidence:.5});
   }catch(e){console.warn('no face tracking',e);det=false}}
 async function camera(){
   stopCam();
-  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}},audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:true}});
-  vid.srcObject=stream;await vid.play();
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}},audio:wantAudio()});
+  vid.srcObject=stream;await vid.play();await setMic(stream);
 }
-function stopCam(){stream?.getTracks().forEach(t=>t.stop());stream=null;vid.srcObject=null}
+/* ---------- sound: the phone's own mic, unprocessed, levelled, in both ears ---------- */
+/* natural = raw mic; voice = the phone's own voice processing, which can use its other mics */
+let mode=LS.get('mode','natural');
+let ac=null,chain=null,micName='',level=-90;
+const BAD=/air ?pod|head(phone|set)|ear(phone|bud|piece)|blue ?tooth|hands.?free|beats|bose|sony|jbl/i,GOOD=/iphone|ipad|built.?in|internal|speakerphone|phone|bottom/i;
+const wantAudio=id=>({echoCancellation:mode==='voice',noiseSuppression:mode==='voice',autoGainControl:mode==='voice',sampleRate:{ideal:48000},...(id?{deviceId:{exact:id}}:{})});
+function wakeAudio(){try{ac??=new(window.AudioContext||window.webkitAudioContext)({sampleRate:48000,latencyHint:'playback'});ac.resume()}catch{ac=null}}
+async function listMics(){let d=[];try{d=(await navigator.mediaDevices.enumerateDevices()).filter(x=>x.kind==='audioinput'&&x.label)}catch{}
+  if(d.length){const S=$('mic'),v=LS.get('mic','');S.textContent='';S.append(new Option("Phone's own microphone (best)",''),...d.map(x=>new Option(x.label,x.deviceId)));S.value=d.some(x=>x.deviceId===v)?v:''}return d}
+async function setMic(st){
+  const d=await listMics(),pickId=$('mic').value;let t=st.getAudioTracks()[0];
+  const want=pickId?d.find(x=>x.deviceId===pickId):d.find(x=>GOOD.test(x.label)&&!BAD.test(x.label))||d.find(x=>!BAD.test(x.label));
+  if(want&&t?.getSettings?.().deviceId!==want.deviceId&&t?.label!==want.label){try{const n=(await navigator.mediaDevices.getUserMedia({audio:wantAudio(want.deviceId)})).getAudioTracks()[0];t?.stop();if(t)st.removeTrack(t);st.addTrack(n);t=n}catch(e){console.warn('mic',e)}}
+  micName=t?.label||'microphone';unchain();if(!t||!ac)return;
+  try{const src=ac.createMediaStreamSource(new MediaStream([t])),hp=ac.createBiquadFilter(),gain=ac.createGain(),lim=ac.createDynamicsCompressor(),an=ac.createAnalyser(),dest=ac.createMediaStreamDestination();
+    /* one channel in, same sound to left and right */
+    hp.type='highpass';hp.frequency.value=80;hp.channelCount=1;hp.channelCountMode='explicit';dest.channelCount=2;an.fftSize=4096;
+    lim.threshold.value=-10;lim.knee.value=6;lim.ratio.value=12;lim.attack.value=.003;lim.release.value=.18;
+    const md=mode;let g0=LS.get('gain-'+mode,mode==='voice'?1.5:4);gain.gain.value=g0;src.connect(hp);hp.connect(gain);gain.connect(lim);lim.connect(dest);hp.connect(an);
+    const buf=new Float32Array(4096);let floor=-70,low=0;
+    const timer=setInterval(()=>{an.getFloatTimeDomainData(buf);let q=0;for(const v of buf)q+=v*v;const r=10*Math.log10(q/4096+1e-10);
+      floor=r<floor?r:Math.min(floor+.05,-45);const talking=r>floor+12&&r>-72;
+      if(talking){const want=Math.min(40,Math.max(1,10**((-19-r)/20)));g0+=(want-g0)*(want<g0?.12:.035);gain.gain.setTargetAtTime(g0,ac.currentTime,.15)}
+      level=r+20*Math.log10(g0);meter(talking?level:Math.min(level,-42));
+      low=talking?0:low+1;if(phase==='rec'&&low===80)say("I can't hear you. Check the microphone.")},90);
+    chain={src,dest,timer,save:()=>LS.set('gain-'+md,+g0.toFixed(2)),out:()=>ac.state==='running'?dest.stream.getAudioTracks()[0]:t};
+  }catch(e){console.warn('sound chain',e);chain=null}
+}
+function unchain(){if(!chain)return;clearInterval(chain.timer);chain.save();try{chain.src.disconnect()}catch{}chain=null}
+function meter(v){const w=Math.max(0,Math.min(100,(v+48)/36*100))+'%';$('lv').style.width=w;$('lv2').style.width=w}
+function stopCam(){unchain();stream?.getTracks().forEach(t=>t.stop());stream=null;vid.srcObject=null}
 function cover(c,w,h){const vw=vid.videoWidth,vh=vid.videoHeight,s=Math.max(w/vw,h/vh),dw=vw*s,dh=vh*s;c.save();if(facing==='user'){c.translate(w,0);c.scale(-1,1)}c.drawImage(vid,(w-dw)/2,(h-dh)/2,dw,dh);c.restore()}
 
 /* Slot column: same place and look as the reference, kept inside the 4:5 middle so feed crops keep all ten */
-const SX=88,SY=292,SS=118,SP=134;
+const SX=70,SY=283,SS=130,SP=136;
 const fit=(b,bw,bh)=>{const w=b.width||b.naturalWidth,h=b.height||b.naturalHeight,s=Math.min(bw/w,bh/h);return[w*s,h*s]};
 const ease=t=>1-Math.pow(1-t,3),back=t=>1+2.4*Math.pow(t-1,3)+1.4*Math.pow(t-1,2);
 function tile(n){const y=SY+n*SP;g.globalAlpha=.93;g.fillStyle='#1c2b50';g.beginPath();g.roundRect(SX,y,SS,SS,7);g.fill();g.globalAlpha=1;
-  g.fillStyle='#fff';g.font='800 68px Montserrat, Arial';g.textAlign='center';g.textBaseline='alphabetic';g.fillText(n+1,SX+SS/2,y+SS/2+24)}
+  g.fillStyle='#fff';g.font='800 86px Montserrat, Arial';g.textAlign='center';g.textBaseline='alphabetic';g.fillText(n+1,SX+SS/2,y+SS/2+31)}
 function itemSize(b,s){const w=b.width||b.naturalWidth,h=b.height||b.naturalHeight,k=s/Math.sqrt(w*h);return[w*k,h*k]}
 function frame(ts){
   raf=requestAnimationFrame(frame);tick++;const live=stream&&vid.readyState>=2&&vid.videoWidth;
@@ -239,16 +294,18 @@ function frame(ts){
   if(live&&det&&tick%2===0){cover(sg,216,384);try{const t=Math.max(performance.now(),lastTs+1);lastTs=t;const d=det.detectForVideo(small,t).detections;
     if(d.length){const best=d.reduce((a,b)=>b.boundingBox.width>a.boundingBox.width?b:a),k=best.keypoints;let l=k[0],r=k[1];if(l.x>r.x)[l,r]=[r,l];
       face={x:(l.x+r.x)/2*W,y:(l.y+r.y)/2*H,a:Math.atan2((r.y-l.y)*H,(r.x-l.x)*W),d:Math.max(Math.hypot((r.x-l.x)*W,(r.y-l.y)*H),best.boundingBox.width/216*W*.42)};faceT=performance.now()}}catch{}}
-  const zoom=+$('size').value,okFace=face&&performance.now()-faceT<900;
+  const zoom=.7*$('size').value,okFace=face&&performance.now()-faceT<900;
   /* anchor = bottom middle of the item, resting on the forehead and tilting with the head */
   const tgt=okFace?{x:face.x+Math.sin(face.a)*face.d*.75,y:face.y-Math.cos(face.a)*face.d*.75,a:face.a,s:Math.min(480,Math.max(310,face.d*1.5))}:{x:620,y:940,a:0,s:347};
   const k=okFace?.38:.08;for(const q of['x','y','a','s'])now[q]+=(tgt[q]-now[q])*(q==='s'?.12:q==='a'?k*.7:k);
-  if(logo.width){const h=62,w=logo.width*h/logo.height;g.drawImage(logo,W-70-w,SY+4,w,h)}
-  slots.forEach((i,n)=>{if(!i){tile(n);return}if(fly[0]?.n===n)return;const[w,h]=fit(i.bmp,150,SP-6);g.drawImage(i.bmp,SX+SS/2-w/2,SY+n*SP+SS/2-h/2,w,h)});
+  slots.forEach((i,n)=>{if(!i){tile(n);return}if(fly[0]?.n===n)return;const[w,h]=fit(i.bmp,176,SP-4);g.drawImage(i.bmp,SX+SS/2-w/2,SY+n*SP+SS/2-h/2,w,h)});
   const put=(b,x,y,a,w,h)=>{g.save();g.translate(x,y);g.rotate(a);g.shadowColor='rgba(0,0,0,.4)';g.shadowBlur=22;g.shadowOffsetY=8;g.drawImage(b,-w/2,-h,w,h);g.restore()};
-  const spot=(b,p)=>{let[w,h]=itemSize(b,p.s*zoom);const x=Math.min(W-w/2-24,Math.max(SX+SS+34+w/2,p.x)),y=Math.min(H-60,Math.max(h+300,p.y));return[x,y,w,h]};
-  if(fly[0]){const f=fly[0],t=Math.min(1,(performance.now()-f.t)/300),e=ease(t),[x,y,w,h]=spot(f.i.bmp,f.from),[w2,h2]=fit(f.i.bmp,150,SP-6);const L=(a,b)=>a+(b-a)*e;put(f.i.bmp,L(x,SX+SS/2),L(y,SY+f.n*SP+SS/2+h2/2),f.from.a*(1-e),L(w,w2),L(h,h2))}
-  else if(cur){const t=Math.min(1,(performance.now()-shown)/320),z=Math.max(.01,back(t)),[x,y,w,h]=spot(cur.bmp,now);put(cur.bmp,x,y,now.a,w*z,h*z)}
+  const spot=(b,p)=>{let[w,h]=itemSize(b,p.s*zoom);const x=Math.min(W-w/2-24,Math.max(SX+SS+34+w/2,p.x)),y=Math.min(H-60,Math.max(h+150,p.y));return[x,y,w,h]};
+  if(fly[0]){const f=fly[0],t=Math.min(1,(performance.now()-f.t)/300),e=ease(t),[x,y,w,h]=spot(f.i.bmp,f.from),[w2,h2]=fit(f.i.bmp,176,SP-4);const L=(a,b)=>a+(b-a)*e;put(f.i.bmp,L(x,SX+SS/2),L(y,SY+f.n*SP+SS/2+h2/2),f.from.a*(1-e),L(w,w2),L(h,h2))}
+  else if(spin){let e=performance.now()-spin.t,j=0;while(j<STEPS.length&&e>=STEPS[j])e-=STEPS[j++];
+    if(j>=STEPS.length){cur=spin.next;spin=null;shown=performance.now()}
+    const b=(spin?spin.seq[j]:cur).bmp,[x,y,w,h]=spot(b,now),slide=spin?(1-Math.min(1,e/STEPS[j]))*h*.10:0;put(b,x,y-slide,now.a,w,h)}
+  else if(cur){const t=Math.min(1,(performance.now()-shown)/320),z=1+.14*Math.sin(Math.PI*t)*(1-t),[x,y,w,h]=spot(cur.bmp,now);put(cur.bmp,x,y,now.a,w*z,h*z)}
 }
 cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H,n=Math.floor((y-SY+(SP-SS)/2)/SP);if(x<SX+SS+80&&n>=0&&n<10)place(n)});
 
@@ -259,17 +316,31 @@ async function enter(cam){
   $('start').disabled=true;$('count').textContent='Picking 10 in secret…';
   try{
     if(cam)await camera();
-    await Promise.all([deal(),document.fonts.load('800 68px Montserrat','10')]);
+    await Promise.all([deal(),document.fonts.load('800 86px Montserrat','10')]);
   }catch(e){stopCam();draw();
     if(['NotAllowedError','NotFoundError','SecurityError','TypeError'].includes(e.name)&&cam){$('appnote').hidden=false;$('appnote').scrollIntoView({block:'center'});
       if(!$('prac')){const b=document.createElement('button');b.id='prac';b.textContent='Practise without camera';b.style.cssText='display:block;margin-top:12px';b.onclick=()=>enter(false);$('appnote').append(b)}}
     else $('count').textContent=e.message;return}
   tracker();phase='ready';face=null;$('rec').hidden=false;$('home').hidden=$('bar').hidden=true;$('done').hidden=true;$('first').hidden=!!cam;$('flip').style.visibility=cam?'':'hidden';
-  if(cam)say('Tap the red button when you are ready');
+  if(cam)say(BAD.test(micName)?`Using your headset mic (${micName}). Disconnect it for clear sound.`:`Mic: ${micName}`);$('lv2b').hidden=!cam||!chain;
   cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);try{wake=await navigator.wakeLock.request('screen')}catch{}
 }
 function leave(){phase='idle';cancelAnimationFrame(raf);stopCam();wake?.release?.();wake=null;clearInterval(clock);$('rec').hidden=true;$('home').hidden=$('bar').hidden=false;$('done').hidden=true;$('time').hidden=true;$('shot').classList.remove('on');say('');draw()}
-$('start').onclick=()=>enter(true);
+$('start').onclick=()=>{wakeAudio();enter(true)};
+$('mic').onchange=e=>LS.set('mic',e.target.value);
+const pickMode=m=>{mode=m;LS.set('mode',m);for(const k of['natural','voice']){const b=$('use-'+k);b.setAttribute('aria-pressed',k===m);b.textContent=k===m?'Using this one':'Use this one'}};pickMode(mode);
+$('use-natural').onclick=()=>pickMode('natural');$('use-voice').onclick=()=>pickMode('voice');
+$('test').onclick=async()=>{const m=$('tmsg'),B=$('test'),keep=mode;wakeAudio();B.disabled=true;let st,names=[];
+  try{for(const k of['natural','voice']){mode=k;
+      st=await navigator.mediaDevices.getUserMedia({audio:wantAudio($('mic').value)});await setMic(st);names.push(micName);
+      const at=chain?chain.out():st.getAudioTracks()[0],ty=['audio/mp4','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t)),r=new MediaRecorder(new MediaStream([at]),{mimeType:ty,audioBitsPerSecond:192e3}),c=[];
+      $('lvbox').hidden=false;r.ondataavailable=e=>c.push(e.data);r.start();
+      for(let n=6;n;n--){m.textContent=`Recording ${k==='natural'?'A':'B'}. Keep talking… ${n}`;await new Promise(q=>setTimeout(q,1000))}
+      await new Promise(q=>{r.onstop=q;r.stop()});$('t-'+k).src=URL.createObjectURL(new Blob(c,{type:ty}));
+      unchain();st.getTracks().forEach(t=>t.stop());await new Promise(q=>setTimeout(q,400))}
+    $('ab').hidden=false;m.textContent=`Done, using ${[...new Set(names)].join(' and ')}. Play both and keep the clearer one.`}
+  catch(e){m.textContent=e.name==='NotAllowedError'?'Allow the microphone, then tap Test again.':"That microphone didn't open. Try another one."}
+  unchain();st?.getTracks().forEach(t=>t.stop());mode=keep;$('lvbox').hidden=true;B.disabled=false};
 $('x').onclick=()=>{if(recorder){recorder.onstop=null;recorder.stop();recorder=null}leave()};
 $('first').onclick=reveal;
 $('flip').onclick=async()=>{if(recorder)return say('You can flip before you start recording');facing=facing==='user'?'environment':'user';try{await camera()}catch{facing='user';try{await camera()}catch{}}};
@@ -278,13 +349,13 @@ $('shot').onclick=async()=>{
   if(recorder){recorder.stop();return}
   if(!window.MediaRecorder||!cv.captureStream)return say("This browser can't record. Use your phone's screen recorder.");
   phase='count';say('');$('cd').hidden=false;for(const n of[3,2,1]){$('cd').textContent=n;await new Promise(r=>setTimeout(r,700));if($('rec').hidden){$('cd').hidden=true;return}}$('cd').hidden=true;
-  const s=cv.captureStream(30);stream?.getAudioTracks().forEach(t=>s.addTrack(t));
+  const s=cv.captureStream(30);const at=chain?chain.out():stream?.getAudioTracks()[0];if(at)s.addTrack(at);
   const type=TYPES.find(t=>MediaRecorder.isTypeSupported(t));chunks=[];
-  try{recorder=new MediaRecorder(s,{mimeType:type,videoBitsPerSecond:9e6,audioBitsPerSecond:16e4})}catch{recorder=new MediaRecorder(s)}
+  try{recorder=new MediaRecorder(s,{mimeType:type,videoBitsPerSecond:9e6,audioBitsPerSecond:192e3})}catch{recorder=new MediaRecorder(s)}
   ext=(recorder.mimeType||type||'').includes('webm')?'webm':'mp4';
   recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
   recorder.onstop=()=>{blob=new Blob(chunks,{type:ext==='mp4'?'video/mp4':'video/webm'});recorder=null;clearInterval(clock);recent=round.map(i=>i.id).concat(recent).slice(0,30);LS.set('recent',recent);
-    for(const i of round)i.bmp=null;leave();$('home').hidden=$('bar').hidden=true;$('done').hidden=false;$('out').src=URL.createObjectURL(blob);$('dmsg').textContent=''};
+    for(const i of round.concat(decoys))i.bmp=null;leave();$('home').hidden=$('bar').hidden=true;$('done').hidden=false;$('out').src=URL.createObjectURL(blob);$('dmsg').textContent=''};
   recorder.start(1000);phase='rec';t0=Date.now();$('time').hidden=false;$('time').textContent='0:00';$('shot').classList.add('on');$('shot').setAttribute('aria-label','Stop recording');
   if(!cur&&!hist.length)$('first').hidden=false;
   clock=setInterval(()=>{const q=Math.floor((Date.now()-t0)/1000);$('time').textContent=`${Math.floor(q/60)}:${String(q%60).padStart(2,'0')}`},250);
@@ -294,7 +365,7 @@ $('save').onclick=async()=>{const m=$('dmsg');if(!dl){m.textContent="Saving isn'
   try{await dl.save({filename:`blind-ranking-${stamp()}.${ext}`,data:blob});m.textContent='Saved. Look in Files or Downloads on your phone.'}
   catch(e){m.textContent=e.code==='declined'?'Not saved. Tap Save video to try again.':"Couldn't save: "+(e.message||e.code)}};
 const bye=()=>{const v=$('out');v.pause();URL.revokeObjectURL(v.src);v.removeAttribute('src');$('done').hidden=true};
-$('again').onclick=()=>{bye();$('home').hidden=$('bar').hidden=false;draw();enter(true)};
+$('again').onclick=()=>{wakeAudio();bye();$('home').hidden=$('bar').hidden=false;draw();enter(true)};
 $('home2').onclick=()=>{bye();$('home').hidden=$('bar').hidden=false;draw()};
 
 /* ---------- your own photos ---------- */
