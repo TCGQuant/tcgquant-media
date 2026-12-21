@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>TCG Quant blind ranking</title>
+<meta name="claude:search" content="A phone tool for recording blind ranking videos with the front camera. Choose what to rank from a library of Pokemon and One Piece cards and sealed boxes, and ten hidden items are picked at random. Each one floats above your head while you tap a slot from 1 to 10, like the TikTok blind ranking filter, and the finished vertical video is saved to the phone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d1830;--panel:#16243f;--line:#2b3d61;--ink:#f3f6fb;--mute:#a4b3cd;--acc:#2fe0a0;--red:#ff4155}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Montserrat,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:0 16px;font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.go{background:var(--acc);border-color:var(--acc);color:#04241a}
+button:disabled{opacity:.45;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#home{max-width:640px;margin:0 auto;padding:20px 16px 130px}
+#home h1{margin:14px 0 4px;font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.5px}
+#home h2{margin:28px 0 10px;font-size:19px;font-weight:800}
+.mute{color:var(--mute);font-size:15px;margin:0}
+#logo{height:26px;display:block}
+input[type=search],input[type=text],select{width:100%;height:50px;border-radius:12px;border:1px solid var(--line);background:var(--panel);padding:0 14px;font-size:16px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font-size:14px;padding:0 13px;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#04241a}
+.f{display:block;margin:14px 0 6px;font-weight:700;font-size:15px}
+#pool{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-top:10px}
+#pool button{padding:6px;height:auto;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;line-height:1.2;font-weight:600;overflow:hidden}
+#pool img{height:84px;max-width:100%;object-fit:contain}
+#pool button[aria-pressed=true]{opacity:.35;text-decoration:line-through}
+#bar{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px 18px;z-index:3}
+#bar div{max-width:608px;margin:auto;display:flex;gap:12px;align-items:center}
+#count{flex:1;font-weight:700;font-size:15px;line-height:1.25}
+#start{min-height:54px;font-size:17px;padding:0 26px}
+.note{overflow-wrap:anywhere;-webkit-user-select:text;user-select:text;background:#3a2a10;border:1px solid #7c5a1c;border-radius:12px;padding:14px;margin:14px 0;font-size:15px}
+#mine{display:grid;gap:8px;margin-top:12px}
+.row{display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:12px;padding:8px 10px}
+.row img{width:48px;height:56px;object-fit:contain}
+.row span,.row input{flex:1;overflow-wrap:anywhere;font-size:15px}
+</style>
+<main id="home">
+  <img id="logo" src="logo.png" alt="TCG Quant">
+  <h1>Blind ranking</h1>
+  <p class="mute">Say what you want to rank. Ten get picked at random and stay hidden until you record.</p>
+  <div id="appnote" class="note" hidden>The camera didn't open. If your phone just asked for permission, tap Allow, then Start again. If it never asked, you're in the Claude app: open <b>claude.ai/artifact/4sVsV9kYyEMtYbrCNf17k7</b> in Safari or Chrome instead.</div>
+
+  <label class="f" for="q">What are we ranking?</label>
+  <input type="search" id="q" placeholder="Charizard, Evolving Skies, waifu, manga…" autocomplete="off" enterkeyhint="done">
+  <h2>Quick picks</h2>
+  <div class="chips" id="presets"></div>
+
+  <h2>Narrow it down</h2>
+  <span class="f">Game</span><div class="chips" id="fg"></div>
+  <span class="f">Type</span><div class="chips" id="fk"></div>
+  <span class="f">Era</span><div class="chips" id="fe"></div>
+  <label class="f" for="min">Lowest price</label>
+  <select id="min"><option value="0">Any price</option><option value="20">$20 and up</option><option value="50">$50 and up</option><option value="100">$100 and up</option><option value="250">$250 and up</option><option value="500">$500 and up</option><option value="1000">$1,000 and up</option></select>
+  <label class="f" for="size">Item size on screen</label>
+  <select id="size"><option value="1">Normal</option><option value="1.25" selected>Large</option><option value="1.5">Extra large</option></select>
+  <p style="margin:18px 0 0;display:flex;gap:8px;flex-wrap:wrap"><button id="clear">Clear everything</button><button id="see" aria-expanded="false">See what's in the pool</button></p>
+  <div id="poolbox" hidden><p class="mute" style="margin-top:12px">Tap an item to leave it out. Tap again to bring it back.</p><div id="pool"></div></div>
+
+  <section id="up">
+    <h2>Your photos</h2>
+    <p class="mute" id="upnote">Add as many as you like. White backgrounds are removed for you.</p>
+    <div id="upform" hidden>
+      <label class="f" for="ug">Game</label><select id="ug"><option>Pokemon</option><option>One Piece</option><option>Other</option></select>
+      <label class="f" for="uk">Type</label><select id="uk"><option>Card</option><option>Booster box</option><option>Elite Trainer Box</option><option>Booster bundle</option><option>Collection box</option><option>Other</option></select>
+      <label class="f" for="us">Set or group name</label><input type="text" id="us" placeholder="So you can search for it later" autocomplete="off">
+      <label style="display:flex;gap:10px;align-items:center;margin:14px 0;font-weight:600"><input type="checkbox" id="ubg" checked style="width:22px;height:22px;accent-color:var(--acc)"> Remove white background</label>
+      <label class="f" for="uf">Photos</label><input type="file" id="uf" accept="image/*" multiple style="width:100%;padding:10px 0;min-height:44px">
+      <div id="draft" style="display:grid;gap:8px;margin:12px 0"></div>
+      <button id="usave" class="go" hidden>Save to library</button> <span id="umsg" class="mute" role="status"></span>
+    </div>
+    <div id="mine"></div>
+  </section>
+</main>
+<div id="bar"><div><span id="count" role="status">Loading the library…</span><button id="start" class="go" disabled>Start</button></div></div>
+
+<style>
+#rec{position:fixed;inset:0;background:#000;z-index:10;display:grid;place-items:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#cv{display:block;max-width:100vw;max-height:100dvh;width:min(100vw,100dvh*9/16);aspect-ratio:9/16;background:#0d1830}
+#ui{position:absolute;inset:0;margin:auto;width:min(100vw,100dvh*9/16);height:min(100dvh,100vw*16/9);pointer-events:none}
+#ui button{pointer-events:auto;background:rgba(8,14,28,.66);border:0}
+#x{position:absolute;top:10px;left:10px;width:46px;padding:0;font-size:20px}
+#time{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:var(--red);border-radius:8px;padding:4px 10px;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
+#foot{position:absolute;inset:auto 0 14px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:0 14px}
+#foot>:first-child{justify-self:start}#foot>:last-child{justify-self:end}
+#ui #shot{width:74px;height:74px;border-radius:50%;padding:0;background:#fff;border:6px solid rgba(255,255,255,.45);background-clip:padding-box;display:grid;place-items:center}
+#shot i{width:52px;height:52px;border-radius:50%;background:var(--red);transition:all .15s}
+#shot.on i{width:28px;height:28px;border-radius:6px}
+#ui #first{position:absolute;bottom:104px;right:16px;background:var(--acc);color:#04241a;font-size:18px;min-height:56px;white-space:nowrap;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+#say{position:absolute;top:62px;left:50%;transform:translateX(-50%);background:rgba(8,14,28,.78);border-radius:10px;padding:9px 14px;font-weight:700;font-size:15px;text-align:center;width:max-content;max-width:86%}
+#cd{position:absolute;inset:0;display:grid;place-items:center;font-size:150px;font-weight:800;text-shadow:0 6px 30px #000}
+</style>
+<div id="rec" hidden>
+  <canvas id="cv" width="1080" height="1920" aria-label="Camera with ranking slots 1 to 10"></canvas>
+  <div id="ui">
+    <button id="x" aria-label="Close">✕</button>
+    <span id="time" hidden>0:00</span>
+    <div id="cd" hidden></div>
+    <span id="say" hidden role="status"></span>
+    <button id="first" hidden>Show first item</button>
+    <div id="foot"><button id="flip">Flip</button><button id="shot" aria-label="Start recording"><i></i></button><button id="undo" disabled>Undo</button></div>
+  </div>
+</div>
+
+<style>
+#done{position:fixed;inset:0;background:var(--bg);z-index:12;overflow:auto;padding:16px;text-align:center}
+#done video{display:block;margin:0 auto 14px;max-height:62dvh;max-width:100%;border-radius:14px;background:#000}
+#done button{width:min(100%,360px);margin:5px auto;display:block;min-height:52px}
+</style>
+<div id="done" hidden>
+  <video id="out" controls playsinline></video>
+  <button id="save" class="go">Save video</button>
+  <button id="again">New round, same topic</button>
+  <button id="home2">Back to topics</button>
+  <p id="dmsg" class="mute" role="status"></p>
+</div>
+
+<script type="module">
+const $=i=>document.getElementById(i),W=1080,H=1920;
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem('br-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('br-'+k,JSON.stringify(v))}catch{}}};
+let lib=[],mine=[],packs=[],db=null,assets=null,dl=null;
+
+/* ---------- choosing what to rank ---------- */
+const ERAS=['Mega Evolution','Scarlet & Violet','Sword & Shield','Sun & Moon','XY','Black & White','HeartGold SoulSilver','Diamond & Pearl','EX era','WOTC vintage'];
+const PRE=[
+ ['XY to Mega booster boxes',{g:['Pokemon'],k:['Booster box'],e:ERAS.slice(0,5)}],
+ ['Vintage booster boxes',{g:['Pokemon'],k:['Booster box'],e:ERAS.slice(5)}],
+ ['One Piece booster boxes',{g:['One Piece'],k:['Booster box']}],
+ ['Elite Trainer Boxes',{k:['Elite Trainer Box']}],
+ ['Charizard',{q:'charizard',k:['Card']}],['Pikachu',{q:'pikachu',k:['Card']}],['Mewtwo',{q:'mewtwo',k:['Card']}],['Gengar',{q:'gengar',k:['Card']}],['Rayquaza',{q:'rayquaza',k:['Card']}],
+ ['Eeveelutions',{q:'eeveelution',k:['Card']}],['Pokemon waifus',{q:'waifu',g:['Pokemon'],k:['Card']}],
+ ['Scarlet & Violet chase cards',{g:['Pokemon'],k:['Card'],e:['Scarlet & Violet'],min:100}],['Sword & Shield chase cards',{g:['Pokemon'],k:['Card'],e:['Sword & Shield'],min:100}],
+ ['Vintage grails',{g:['Pokemon'],k:['Card'],e:['WOTC vintage'],min:250}],
+ ['Luffy',{q:'luffy',g:['One Piece']}],['Zoro',{q:'zoro',g:['One Piece']}],['One Piece manga cards',{q:'manga',g:['One Piece'],k:['Card']}],['One Piece waifus',{q:'waifu',g:['One Piece'],k:['Card']}],['One Piece $500+',{g:['One Piece'],k:['Card'],min:500}]];
+const blank=()=>({q:'',g:[],k:[],e:[],min:0,pack:null});
+let F={...blank(),...LS.get('filter',{g:['Pokemon'],k:['Booster box'],e:ERAS.slice(0,5)})},out=new Set(LS.get('out',[])),recent=LS.get('recent',[]);
+const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9$&' ]+/g,' ');
+const ALIAS={etb:'elite trainer box',etbs:'elite trainer box',upc:'ultra premium',boxes:'box',cards:'card',bundles:'bundle',waifus:'waifu',eeveelutions:'eeveelution',swsh:'sword & shield',sv:'scarlet & violet',sm:'sun & moon',bw:'black & white',alts:'alternate',alt:'alternate',vintage:'wotc vintage'};
+const STOP=new Set(['rank','blind','ranking','the','of','from','and','me','all','some','for','in','with']);
+const all=()=>lib.concat(mine);
+const hay=i=>i._h??=norm([i.n,i.s,i.e,i.g,i.k,i.t||'',i.c||''].join(' '));
+function hit(q,i){return !q.trim()||q.split(/,|\bor\b/i).some(part=>{const t=norm(part).split(' ').filter(w=>w&&!STOP.has(w));return t.length&&t.every(w=>hay(i).includes(ALIAS[w]||w)||hay(i).includes(w))})}
+function pool(raw){
+  if(F.pack){const p=packs.find(p=>p.id===F.pack);if(p){const s=new Set(p.ids);return all().filter(i=>s.has(i.id)&&(raw||!out.has(i.id)))}}
+  return all().filter(i=>(!F.g.length||F.g.includes(i.g))&&(!F.k.length||F.k.includes(i.k))&&(!F.e.length||i.g!=='Pokemon'||F.e.includes(i.e))&&(!F.min||(i.p||0)>=F.min)&&hit(F.q,i)&&(raw||!out.has(i.id)));
+}
+function chip(box,label,on,fn){const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',on);b.onclick=fn;box.append(b)}
+const same=(a,b)=>JSON.stringify({...blank(),...a})===JSON.stringify({...blank(),...b});
+function draw(){
+  LS.set('filter',F);
+  if(document.activeElement!==$('q'))$('q').value=F.q;$('min').value=F.min;
+  const P=$('presets');P.textContent='';
+  packs.forEach(p=>chip(P,p.name,F.pack===p.id,()=>{F={...blank(),pack:p.id};draw()}));
+  PRE.forEach(([n,f])=>chip(P,n,same(F,f),()=>{F={...blank(),...f};draw()}));
+  const tog=(box,key,vals)=>{const B=$(box);B.textContent='';vals.forEach(v=>chip(B,v,F[key].includes(v),()=>{F.pack=null;F[key]=F[key].includes(v)?F[key].filter(x=>x!==v):vals.filter(x=>x===v||F[key].includes(x));draw()}))};
+  tog('fg','g',['Pokemon','One Piece'].concat(mine.some(i=>i.g==='Other')?['Other']:[]));
+  tog('fk','k',[...new Set(all().map(i=>i.k))]);tog('fe','e',ERAS);
+  const n=pool().length;
+  $('count').textContent=!lib.length?'Loading the library…':n<10?`${n} match. You need at least 10.`:`${n} match, 10 picked at random`;
+  $('start').disabled=n<10;
+  if(!$('poolbox').hidden)drawPool();
+}
+/* library pictures live on sheets p/N.webp; i.b = [sheet, x, y, width, height] */
+const PK={};const sheet=n=>PK[n]??=(async()=>{const r=await fetch(`p/${n}.webp`);if(!r.ok)throw Error('sheet '+n);return r.blob()})().catch(e=>{delete PK[n];throw e});
+const load=async b=>{try{return await createImageBitmap(b)}catch{const m=new Image();m.src=URL.createObjectURL(b);await m.decode();return m}};
+const cutOut=async(i,k=1)=>{const m=await load(await sheet(i.b[0])),[,x,y,w,h]=i.b,c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(m,x,y,w,h,0,0,c.width,c.height);m.close?.();return c};
+let line=Promise.resolve();const thumb=i=>line=line.catch(()=>{}).then(()=>cutOut(i,.42)).then(c=>c.toDataURL('image/webp',.8));
+const eye=new IntersectionObserver(es=>es.forEach(async e=>{if(!e.isIntersecting)return;eye.unobserve(e.target);const m=e.target,i=m._i;try{i.src??=await thumb(i);m.src=i.src}catch{}}),{rootMargin:'300px'});
+const url0=i=>'/_blob/'+i.asset;
+const show=(m,i)=>{if(i.src)m.src=i.src;else if(i.asset)m.src=i.src='/_blob/'+i.asset;else{m._i=i;eye.observe(m)}};
+function drawPool(){const B=$('pool');B.textContent='';pool(true).slice(0,300).forEach(i=>{const b=document.createElement('button'),m=new Image();show(m,i);m.alt='';b.append(m,i.n);b.setAttribute('aria-pressed',out.has(i.id));b.onclick=()=>{out.has(i.id)?out.delete(i.id):out.add(i.id);LS.set('out',[...out]);b.setAttribute('aria-pressed',out.has(i.id));const n=pool().length;$('count').textContent=n<10?`${n} match. You need at least 10.`:`${n} match, 10 picked at random`;$('start').disabled=n<10};B.append(b)})}
+$('q').oninput=e=>{F.q=e.target.value;F.pack=null;draw()};
+$('q').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+$('min').onchange=e=>{F.min=+e.target.value;F.pack=null;draw()};
+$('size').value=LS.get('size','1.25');$('size').onchange=e=>LS.set('size',e.target.value);
+$('clear').onclick=()=>{F=blank();out.clear();LS.set('out',[]);draw()};
+$('see').onclick=()=>{const o=$('poolbox').hidden;$('poolbox').hidden=!o;$('see').setAttribute('aria-expanded',o);$('see').textContent=o?'Hide the pool':"See what's in the pool";draw()};
+
+/* ---------- the round ---------- */
+const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
+let round=[],pos=0,slots=[],hist=[],cur=null,fly=[],shown=0,phase='idle';
+async function pic(i){ if(i.bmp)return i.bmp; i.bmp=i.b?await cutOut(i):await load(await(await fetch(url0(i))).blob());
+return i.bmp}
+async function deal(){
+  let p=pool();const fresh=p.filter(i=>!recent.includes(i.id));if(fresh.length>=10)p=fresh;
+  for(let i=p.length-1;i>0;i--){const j=rnd(i+1);[p[i],p[j]]=[p[j],p[i]]}
+  const pick=[];await Promise.all(p.slice(0,10).map(i=>pic(i).then(()=>pick.push(i),()=>{})));for(const i of p.slice(10)){if(pick.length>=10)break;try{await pic(i);pick.push(i)}catch{}}
+  for(let i=9;i>0;i--){const j=rnd(i+1);[pick[i],pick[j]]=[pick[j],pick[i]]}
+  if(pick.length<10)throw Error('Some pictures did not load. Check your connection and try again.');
+  round=pick;pos=0;slots=Array(10).fill(null);hist=[];cur=null;fly=[];$('undo').disabled=true;
+}
+function reveal(){if(pos<10){cur=round[pos++];shown=performance.now();$('first').hidden=true}}
+function place(n){
+  if(!cur||slots[n]||fly.length)return;
+  const f={i:cur,n,t:performance.now(),from:{...now}};fly=[f];slots[n]=cur;hist.push(n);cur=null;$('undo').disabled=false;
+  setTimeout(()=>{fly=[];if(phase==='idle')return;if(pos<10&&!cur)reveal();else if(pos>=10&&!cur)say(recorder?'All 10 placed. Tap red to stop.':'All 10 placed.')},330);
+}
+$('undo').onclick=()=>{if(!hist.length||fly.length)return;const n=hist.pop();if(cur)pos--;cur=slots[n];slots[n]=null;shown=performance.now();$('undo').disabled=!hist.length;say('')};
+let sayT;function say(t){clearTimeout(sayT);$('say').textContent=t;$('say').hidden=!t;if(t)sayT=setTimeout(()=>$('say').hidden=true,5000)}
+
+/* ---------- camera and face tracking ---------- */
+const cv=$('cv'),g=cv.getContext('2d',{alpha:false}),vid=document.createElement('video');vid.playsInline=true;vid.muted=true;vid.setAttribute('playsinline','');
+const small=document.createElement('canvas');small.width=216;small.height=384;const sg=small.getContext('2d',{willReadFrequently:true});
+let stream=null,facing='user',det=null,face=null,faceT=0,now={x:600,y:760,a:0,s:347},logo=new Image(),tick=0,raf=0,lastTs=0;logo.src='logo.png';
+async function tracker(){ if(det!==null)return; det=false;
+  try{const V=await import('./mp/vision_bundle.js');const o=new URL('.',document.baseURI).href;
+    det=await V.FaceDetector.createFromOptions({wasmLoaderPath:o+'mp/vision_wasm_internal.js',wasmBinaryPath:o+'mp/vision_wasm_internal.wasm'},{baseOptions:{modelAssetPath:o+'mp/face.tflite',delegate:'CPU'},runningMode:'VIDEO',minDetectionConfidence:.5});
+  }catch(e){console.warn('no face tracking',e);det=false}}
+async function camera(){
+  stopCam();
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}},audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:true}});
+  vid.srcObject=stream;await vid.play();
+}
+function stopCam(){stream?.getTracks().forEach(t=>t.stop());stream=null;vid.srcObject=null}
+function cover(c,w,h){const vw=vid.videoWidth,vh=vid.videoHeight,s=Math.max(w/vw,h/vh),dw=vw*s,dh=vh*s;c.save();if(facing==='user'){c.translate(w,0);c.scale(-1,1)}c.drawImage(vid,(w-dw)/2,(h-dh)/2,dw,dh);c.restore()}
+
+/* Slot column: same place and look as the reference, kept inside the 4:5 middle so feed crops keep all ten */
+const SX=88,SY=292,SS=118,SP=134;
+const fit=(b,bw,bh)=>{const w=b.width||b.naturalWidth,h=b.height||b.naturalHeight,s=Math.min(bw/w,bh/h);return[w*s,h*s]};
+const ease=t=>1-Math.pow(1-t,3),back=t=>1+2.4*Math.pow(t-1,3)+1.4*Math.pow(t-1,2);
+function tile(n){const y=SY+n*SP;g.globalAlpha=.93;g.fillStyle='#1c2b50';g.beginPath();g.roundRect(SX,y,SS,SS,7);g.fill();g.globalAlpha=1;
+  g.fillStyle='#fff';g.font='800 68px Montserrat, Arial';g.textAlign='center';g.textBaseline='alphabetic';g.fillText(n+1,SX+SS/2,y+SS/2+24)}
+function itemSize(b,s){const w=b.width||b.naturalWidth,h=b.height||b.naturalHeight,k=s/Math.sqrt(w*h);return[w*k,h*k]}
+function frame(ts){
+  raf=requestAnimationFrame(frame);tick++;const live=stream&&vid.readyState>=2&&vid.videoWidth;
+  if(live)cover(g,W,H);else{const q=g.createLinearGradient(0,0,0,H);q.addColorStop(0,'#1d3a66');q.addColorStop(1,'#0b1630');g.fillStyle=q;g.fillRect(0,0,W,H)}
+  if(live&&det&&tick%2===0){cover(sg,216,384);try{const t=Math.max(performance.now(),lastTs+1);lastTs=t;const d=det.detectForVideo(small,t).detections;
+    if(d.length){const best=d.reduce((a,b)=>b.boundingBox.width>a.boundingBox.width?b:a),k=best.keypoints;let l=k[0],r=k[1];if(l.x>r.x)[l,r]=[r,l];
+      face={x:(l.x+r.x)/2*W,y:(l.y+r.y)/2*H,a:Math.atan2((r.y-l.y)*H,(r.x-l.x)*W),d:Math.max(Math.hypot((r.x-l.x)*W,(r.y-l.y)*H),best.boundingBox.width/216*W*.42)};faceT=performance.now()}}catch{}}
+  const zoom=+$('size').value,okFace=face&&performance.now()-faceT<900;
+  /* anchor = bottom middle of the item, resting on the forehead and tilting with the head */
+  const tgt=okFace?{x:face.x+Math.sin(face.a)*face.d*.75,y:face.y-Math.cos(face.a)*face.d*.75,a:face.a,s:Math.min(480,Math.max(310,face.d*1.5))}:{x:620,y:940,a:0,s:347};
+  const k=okFace?.38:.08;for(const q of['x','y','a','s'])now[q]+=(tgt[q]-now[q])*(q==='s'?.12:q==='a'?k*.7:k);
+  if(logo.width){const h=62,w=logo.width*h/logo.height;g.drawImage(logo,W-70-w,SY+4,w,h)}
+  slots.forEach((i,n)=>{if(!i){tile(n);return}if(fly[0]?.n===n)return;const[w,h]=fit(i.bmp,150,SP-6);g.drawImage(i.bmp,SX+SS/2-w/2,SY+n*SP+SS/2-h/2,w,h)});
+  const put=(b,x,y,a,w,h)=>{g.save();g.translate(x,y);g.rotate(a);g.shadowColor='rgba(0,0,0,.4)';g.shadowBlur=22;g.shadowOffsetY=8;g.drawImage(b,-w/2,-h,w,h);g.restore()};
+  const spot=(b,p)=>{let[w,h]=itemSize(b,p.s*zoom);const x=Math.min(W-w/2-24,Math.max(SX+SS+34+w/2,p.x)),y=Math.min(H-60,Math.max(h+300,p.y));return[x,y,w,h]};
+  if(fly[0]){const f=fly[0],t=Math.min(1,(performance.now()-f.t)/300),e=ease(t),[x,y,w,h]=spot(f.i.bmp,f.from),[w2,h2]=fit(f.i.bmp,150,SP-6);const L=(a,b)=>a+(b-a)*e;put(f.i.bmp,L(x,SX+SS/2),L(y,SY+f.n*SP+SS/2+h2/2),f.from.a*(1-e),L(w,w2),L(h,h2))}
+  else if(cur){const t=Math.min(1,(performance.now()-shown)/320),z=Math.max(.01,back(t)),[x,y,w,h]=spot(cur.bmp,now);put(cur.bmp,x,y,now.a,w*z,h*z)}
+}
+cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H,n=Math.floor((y-SY+(SP-SS)/2)/SP);if(x<SX+SS+80&&n>=0&&n<10)place(n)});
+
+/* ---------- recording ---------- */
+let recorder=null,chunks=[],blob=null,ext='mp4',t0=0,clock=0,wake=null;
+const TYPES=['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1.42E01F,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'];
+async function enter(cam){
+  $('start').disabled=true;$('count').textContent='Picking 10 in secret…';
+  try{
+    if(cam)await camera();
+    await Promise.all([deal(),document.fonts.load('800 68px Montserrat','10')]);
+  }catch(e){stopCam();draw();
+    if(['NotAllowedError','NotFoundError','SecurityError','TypeError'].includes(e.name)&&cam){$('appnote').hidden=false;$('appnote').scrollIntoView({block:'center'});
+      if(!$('prac')){const b=document.createElement('button');b.id='prac';b.textContent='Practise without camera';b.style.cssText='display:block;margin-top:12px';b.onclick=()=>enter(false);$('appnote').append(b)}}
+    else $('count').textContent=e.message;return}
+  tracker();phase='ready';face=null;$('rec').hidden=false;$('home').hidden=$('bar').hidden=true;$('done').hidden=true;$('first').hidden=!!cam;$('flip').style.visibility=cam?'':'hidden';
+  if(cam)say('Tap the red button when you are ready');
+  cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);try{wake=await navigator.wakeLock.request('screen')}catch{}
+}
+function leave(){phase='idle';cancelAnimationFrame(raf);stopCam();wake?.release?.();wake=null;clearInterval(clock);$('rec').hidden=true;$('home').hidden=$('bar').hidden=false;$('done').hidden=true;$('time').hidden=true;$('shot').classList.remove('on');say('');draw()}
+$('start').onclick=()=>enter(true);
+$('x').onclick=()=>{if(recorder){recorder.onstop=null;recorder.stop();recorder=null}leave()};
+$('first').onclick=reveal;
+$('flip').onclick=async()=>{if(recorder)return say('You can flip before you start recording');facing=facing==='user'?'environment':'user';try{await camera()}catch{facing='user';try{await camera()}catch{}}};
+$('shot').onclick=async()=>{
+  if(phase==='count')return;
+  if(recorder){recorder.stop();return}
+  if(!window.MediaRecorder||!cv.captureStream)return say("This browser can't record. Use your phone's screen recorder.");
+  phase='count';say('');$('cd').hidden=false;for(const n of[3,2,1]){$('cd').textContent=n;await new Promise(r=>setTimeout(r,700));if($('rec').hidden){$('cd').hidden=true;return}}$('cd').hidden=true;
+  const s=cv.captureStream(30);stream?.getAudioTracks().forEach(t=>s.addTrack(t));
+  const type=TYPES.find(t=>MediaRecorder.isTypeSupported(t));chunks=[];
+  try{recorder=new MediaRecorder(s,{mimeType:type,videoBitsPerSecond:9e6,audioBitsPerSecond:16e4})}catch{recorder=new MediaRecorder(s)}
+  ext=(recorder.mimeType||type||'').includes('webm')?'webm':'mp4';
+  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  recorder.onstop=()=>{blob=new Blob(chunks,{type:ext==='mp4'?'video/mp4':'video/webm'});recorder=null;clearInterval(clock);recent=round.map(i=>i.id).concat(recent).slice(0,30);LS.set('recent',recent);
+    for(const i of round)i.bmp=null;leave();$('home').hidden=$('bar').hidden=true;$('done').hidden=false;$('out').src=URL.createObjectURL(blob);$('dmsg').textContent=''};
+  recorder.start(1000);phase='rec';t0=Date.now();$('time').hidden=false;$('time').textContent='0:00';$('shot').classList.add('on');$('shot').setAttribute('aria-label','Stop recording');
+  if(!cur&&!hist.length)$('first').hidden=false;
+  clock=setInterval(()=>{const q=Math.floor((Date.now()-t0)/1000);$('time').textContent=`${Math.floor(q/60)}:${String(q%60).padStart(2,'0')}`},250);
+};
+const stamp=()=>{const d=new Date();return`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}-${d.getHours()}${String(d.getMinutes()).padStart(2,'0')}`};
+$('save').onclick=async()=>{const m=$('dmsg');if(!dl){m.textContent="Saving isn't available here. Open the page in Safari or Chrome.";return}
+  try{await dl.save({filename:`blind-ranking-${stamp()}.${ext}`,data:blob});m.textContent='Saved. Look in Files or Downloads on your phone.'}
+  catch(e){m.textContent=e.code==='declined'?'Not saved. Tap Save video to try again.':"Couldn't save: "+(e.message||e.code)}};
+const bye=()=>{const v=$('out');v.pause();URL.revokeObjectURL(v.src);v.removeAttribute('src');$('done').hidden=true};
+$('again').onclick=()=>{bye();$('home').hidden=$('bar').hidden=false;draw();enter(true)};
+$('home2').onclick=()=>{bye();$('home').hidden=$('bar').hidden=false;draw()};
+
+/* ---------- your own photos ---------- */
+let drafts=[];
+async function cut(file,rm,kind){
+  const u=URL.createObjectURL(file),m=new Image();m.src=u;await m.decode();const s=Math.min(1,900/Math.max(m.naturalWidth,m.naturalHeight)),w=Math.round(m.naturalWidth*s),h=Math.round(m.naturalHeight*s);
+  let c=document.createElement('canvas');c.width=w;c.height=h;let x=c.getContext('2d',{willReadFrequently:true});x.drawImage(m,0,0,w,h);URL.revokeObjectURL(u);
+  const d=x.getImageData(0,0,w,h),p=d.data,white=i=>p[i*4+3]<20||Math.min(p[i*4],p[i*4+1],p[i*4+2])>238;let box=[0,0,w,h];
+  if(rm){const bg=new Uint8Array(w*h),st=[];const push=i=>{if(!bg[i]&&white(i)){bg[i]=1;st.push(i)}};
+    for(let i=0;i<w;i++){push(i);push((h-1)*w+i)}for(let j=0;j<h;j++){push(j*w);push(j*w+w-1)}
+    while(st.length){const i=st.pop(),a=i%w;if(a)push(i-1);if(a<w-1)push(i+1);if(i>=w)push(i-w);if(i<w*(h-1))push(i+w)}
+    let n=0;for(const v of bg)n+=v;
+    if(n>w*h*.003&&n<w*h*.93){
+      for(let r=0;r<2;r++){const e=bg.slice();for(let j=1;j<h-1;j++)for(let i=1;i<w-1;i++){const q=j*w+i;if(!e[q]&&(e[q-1]||e[q+1]||e[q-w]||e[q+w]))bg[q]=1}}
+      let x0=w,y0=h,x1=0,y1=0;for(let j=0;j<h;j++)for(let i=0;i<w;i++){const q=j*w+i;if(bg[q])p[q*4+3]=0;else{if(i&&i<w-1&&j&&j<h-1&&(bg[q-1]+bg[q+1]+bg[q-w]+bg[q+w]))p[q*4+3]=150;x0=Math.min(x0,i);x1=Math.max(x1,i);y0=Math.min(y0,j);y1=Math.max(y1,j)}}
+      x.putImageData(d,0,0);if(x1>x0)box=[x0,y0,x1-x0+1,y1-y0+1]}}
+  const r=box[2]/box[3],o=document.createElement('canvas');o.width=box[2];o.height=box[3];const y=o.getContext('2d');
+  if(kind==='Card'&&r>.66&&r<.78){y.beginPath();y.roundRect(0,0,o.width,o.height,o.width*.046);y.clip()}
+  y.drawImage(c,...box,0,0,o.width,o.height);
+  let b=await new Promise(q=>o.toBlob(q,'image/webp',.86));if(!b)b=await new Promise(q=>o.toBlob(q,'image/png'));return{blob:b,w:o.width,h:o.height}
+}
+$('uf').onchange=async e=>{const f=[...e.target.files];$('usave').hidden=true;
+  for(let j=0;j<f.length;j++){$('umsg').textContent=`Preparing ${j+1} of ${f.length}…`;try{const c=await cut(f[j],$('ubg').checked,$('uk').value);c.n=f[j].name.replace(/\.\w+$/,'').replace(/[_-]+/g,' ');c.url=URL.createObjectURL(c.blob);drafts.push(c)}catch{}}
+  e.target.value='';$('umsg').textContent=drafts.length?`${drafts.length} ready. Fix any names, then save.`:"Those photos couldn't be read.";showDrafts()};
+function showDrafts(){const D=$('draft');D.textContent='';drafts.forEach((c,j)=>{const r=document.createElement('div'),m=new Image(),i=document.createElement('input'),b=document.createElement('button');r.className='row';m.src=c.url;m.alt='';i.type='text';i.value=c.n;i.setAttribute('aria-label','Name');i.oninput=()=>c.n=i.value;b.textContent='Remove';b.onclick=()=>{drafts.splice(j,1);showDrafts()};r.append(m,i,b);D.append(r)});$('usave').hidden=!drafts.length}
+$('usave').onclick=async()=>{$('usave').disabled=true;let ok=0;const total=drafts.length;
+  for(const c of drafts.slice()){$('umsg').textContent=`Saving ${ok+1} of ${total}…`;
+    try{const a=await assets.upload(c.blob),id='u'+Date.now().toString(36)+rnd(1e6).toString(36);await db.doc('items/'+id).set({n:c.n.trim()||'Untitled',g:$('ug').value,k:$('uk').value,s:$('us').value.trim(),asset:a.id,w:c.w,h:c.h,at:Date.now()});drafts.splice(drafts.indexOf(c),1);ok++}
+    catch(e){$('umsg').textContent=`Saved ${ok} of ${total}. ${e.message||'The rest did not save.'}`;$('usave').disabled=false;showDrafts();return}}
+  $('umsg').textContent=`Saved ${ok}.`;$('usave').disabled=false;showDrafts()};
+function drawMine(){const M=$('mine');M.textContent='';mine.slice(0,400).forEach(i=>{const r=document.createElement('div'),m=new Image(),s=document.createElement('span'),b=document.createElement('button');r.className='row';show(m,i);m.alt='';s.textContent=i.n+(i.s?' · '+i.s:'');b.textContent='Delete';b.onclick=async()=>{if(b.dataset.sure){b.disabled=true;try{await db.doc('items/'+i.id).delete();await assets.delete(i.asset)}catch{}}else{b.dataset.sure=1;b.textContent='Sure?';setTimeout(()=>{delete b.dataset.sure;b.textContent='Delete'},3000)}};r.append(m,s,b);M.append(r)})}
+
+/* ---------- start up ---------- */
+draw();
+fetch('items.json').then(r=>r.json()).then(d=>{lib=d;draw()}).catch(()=>{$('count').textContent="The library didn't load. Refresh the page."});
+const use=async n=>{try{return await window.claude?.use(n)||null}catch{return null}};
+use('downloads').then(d=>dl=d);
+Promise.all([use('db'),use('assets')]).then(([d,a])=>{db=d;assets=a;
+  if(!db){$('up').hidden=true;return}
+  $('upform').hidden=!assets;
+  db.collection('items').onSnapshot(s=>{mine=s.docs.map(x=>({...x.data(),id:x.id,e:''}));drawMine();draw()},()=>{});
+  db.collection('packs').onSnapshot(s=>{packs=s.docs.map(x=>({...x.data(),id:x.id})).filter(p=>Array.isArray(p.ids)).sort((a,b)=>(b.at||0)-(a.at||0));draw()},()=>{});
+});
+</script>
+</body>
+</html>
