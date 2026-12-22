@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>TCG Quant blind ranking</title>
 <meta name="claude:search" content="A phone tool for recording blind ranking videos with the front camera. Choose what to rank from a library of Pokemon and One Piece cards and sealed boxes, and ten hidden items are picked at random. Each one floats above your head while you tap a slot from 1 to 10, like the TikTok blind ranking filter, and the finished vertical video is saved to the phone.">
+<script type="importmap">{"imports":{"mediabunny":"./mp/mediabunny.js"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -128,17 +129,47 @@ input[type=search],input[type=text],select{width:100%;height:50px;border-radius:
 </div>
 
 <style>
-#done{position:fixed;inset:0;background:var(--bg);z-index:12;overflow:auto;padding:16px;text-align:center}
-#done video{display:block;margin:0 auto 14px;max-height:62dvh;max-width:100%;border-radius:14px;background:#000}
-#done button{width:min(100%,360px);margin:5px auto;display:block;min-height:52px}
+#done{position:fixed;inset:0;background:var(--bg);z-index:12;overflow:auto;padding:16px 16px 60px}
+#done>div{max-width:520px;margin:auto}
+#done video{display:block;margin:0 auto 12px;max-height:56dvh;max-width:100%;border-radius:14px;background:#000}
+#done h2{margin:30px 0 8px;font-size:21px;font-weight:800}
+#done .wide{width:100%;min-height:52px;margin-top:8px}
+#strip{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px}
+#strip button{flex:none;padding:0;min-height:0;width:84px;height:149px;border-width:3px;overflow:hidden}
+#strip img{width:100%;height:100%;object-fit:cover;display:block}
+#strip [aria-pressed=true]{border-color:var(--acc)}
+#cvr{display:block;width:210px;max-width:60%;border-radius:12px;margin:12px auto}
+#done textarea{width:100%;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 16px/1.4 Montserrat,sans-serif;padding:12px 14px;resize:vertical}
+.seg{display:flex;gap:8px;margin-bottom:8px}.seg button{flex:1}.seg [aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#04241a}
 </style>
-<div id="done" hidden>
+<div id="done" hidden><div>
   <video id="out" controls playsinline></video>
-  <button id="save" class="go">Save video</button>
-  <button id="again">New round, same topic</button>
-  <button id="home2">Back to topics</button>
+  <div class="seg" id="ab2"><button id="s-new" aria-pressed="false" disabled>Better sound</button><button id="s-old" aria-pressed="true">Original</button></div>
+  <p id="smsg" class="mute" role="status"></p><div class="lv" id="sbar"><i id="sprog"></i></div>
+  <button id="save" class="go wide">Save video</button>
   <p id="dmsg" class="mute" role="status"></p>
-</div>
+
+  <h2>Cover</h2>
+  <p class="mute">Pick a frame. Or pause the video anywhere and use that.</p>
+  <div id="strip"></div>
+  <button id="useframe">Use the paused frame</button>
+  <label class="f" for="ct">Title on the cover</label><textarea id="ct" rows="2"></textarea>
+  <img id="cvr" alt="Cover preview">
+  <button id="savec" class="go wide">Save cover</button>
+
+  <h2>Captions</h2>
+  <label class="f" for="cap-tt">TikTok</label><textarea id="cap-tt" rows="7"></textarea><button data-copy="cap-tt">Copy TikTok caption</button>
+  <label class="f" for="cap-ig">Instagram</label><textarea id="cap-ig" rows="7"></textarea><button data-copy="cap-ig">Copy Instagram caption</button>
+
+  <h2>Send to Claude</h2>
+  <p class="mute">Sends Claude a copy of this video, the cover and your ranking, so it can check the sound and post to Facebook and YouTube once you say so. Keep this page open until it finishes.</p>
+  <button id="send" class="wide">Send to Claude</button>
+  <p id="xmsg" class="mute" role="status" style="margin-top:8px"></p>
+
+  <h2>Next</h2>
+  <button id="again" class="wide">New round, same topic</button>
+  <button id="home2" class="wide">Back to topics</button>
+</div></div>
 
 <script type="module">
 const $=i=>document.getElementById(i),W=1080,H=1920;
@@ -227,10 +258,11 @@ async function deal(){
 }
 /* the quick shuffle before each item lands: about half a second, slowing at the end */
 const STEPS=[42,42,42,42,46,52,62,78,100];let decoys=[],spin=null;
+let shots=[];const grab=()=>{if(phase==='rec'&&cur&&!spin&&shots.length<30)cv.toBlob(b=>b&&shots.push(b),'image/jpeg',.93)};
 function reveal(){if(pos>=10||spin)return;$('first').hidden=true;const next=round[pos++];
   if(decoys.length<3){cur=next;shown=performance.now();return}
   const seq=[];while(seq.length<STEPS.length){const d=decoys[rnd(decoys.length)];if(d!==seq.at(-1)&&(decoys.length<6||d!==seq.at(-2)))seq.push(d)}
-  spin={seq,next,t:performance.now()}}
+  spin={seq,next,t:performance.now()};setTimeout(grab,1500);setTimeout(grab,3200)}
 function place(n){
   if(spin||!cur||slots[n]||fly.length)return;
   const f={i:cur,n,t:performance.now(),from:{...now}};fly=[f];slots[n]=cur;hist.push(n);cur=null;$('undo').disabled=false;
@@ -354,21 +386,54 @@ $('shot').onclick=async()=>{
   if(!window.MediaRecorder||!cv.captureStream)return say("This browser can't record. Use your phone's screen recorder.");
   phase='count';say('');$('cd').hidden=false;for(const n of[3,2,1]){$('cd').textContent=n;await new Promise(r=>setTimeout(r,700));if($('rec').hidden){$('cd').hidden=true;return}}$('cd').hidden=true;
   const s=cv.captureStream(30);const at=chain?chain.out():stream?.getAudioTracks()[0];if(at)s.addTrack(at);
-  const type=TYPES.find(t=>MediaRecorder.isTypeSupported(t));chunks=[];
+  const type=TYPES.find(t=>MediaRecorder.isTypeSupported(t));chunks=[];shots=[];
   try{recorder=new MediaRecorder(s,{mimeType:type,videoBitsPerSecond:9e6,audioBitsPerSecond:192e3})}catch{recorder=new MediaRecorder(s)}
   ext=(recorder.mimeType||type||'').includes('webm')?'webm':'mp4';
   recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
   recorder.onstop=()=>{blob=new Blob(chunks,{type:ext==='mp4'?'video/mp4':'video/webm'});recorder=null;clearInterval(clock);recent=round.map(i=>i.id).concat(recent).slice(0,30);LS.set('recent',recent);
-    for(const i of round.concat(decoys))i.bmp=null;leave();$('home').hidden=$('bar').hidden=true;$('done').hidden=false;$('out').src=URL.createObjectURL(blob);$('dmsg').textContent=''};
+    for(const i of round.concat(decoys))i.bmp=null;leave();$('home').hidden=$('bar').hidden=true;$('done').hidden=false;finish()};
   recorder.start(1000);phase='rec';t0=Date.now();$('time').hidden=false;$('time').textContent='0:00';$('shot').classList.add('on');$('shot').setAttribute('aria-label','Stop recording');
   if(!cur&&!hist.length)$('first').hidden=false;
   clock=setInterval(()=>{const q=Math.floor((Date.now()-t0)/1000);$('time').textContent=`${Math.floor(q/60)}:${String(q%60).padStart(2,'0')}`},250);
 };
 const stamp=()=>{const d=new Date();return`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}-${d.getHours()}${String(d.getMinutes()).padStart(2,'0')}`};
-$('save').onclick=async()=>{const m=$('dmsg');if(!dl){m.textContent="Saving isn't available here. Open the page in Safari or Chrome.";return}
-  try{await dl.save({filename:`blind-ranking-${stamp()}.${ext}`,data:blob});m.textContent='Saved. Look in Files or Downloads on your phone.'}
-  catch(e){m.textContent=e.code==='declined'?'Not saved. Tap Save video to try again.':"Couldn't save: "+(e.message||e.code)}};
-const bye=()=>{const v=$('out');v.pause();URL.revokeObjectURL(v.src);v.removeAttribute('src');$('done').hidden=true};
+const store=async(name,data,m)=>{if(!dl){m.textContent="Saving isn't available here. Open the page in Safari or Chrome.";return}
+  try{await dl.save({filename:name,data});m.textContent='Saved.'}catch(e){m.textContent=e.code==='declined'?'Not saved. Tap to try again.':"Couldn't save: "+(e.message||e.code)}};
+let fin=null,better=null,coverBlob=null,still=null,job=0,topic='';
+const title=()=>{const p=F.pack?packs.find(p=>p.id===F.pack)?.name:PRE.find(([n,f])=>same(F,f))?.[0];if(p)return p;const q=F.q.trim();if(q)return q;const k=F.k.length===1?({'Card':'cards','Booster box':'booster boxes','Elite Trainer Box':'Elite Trainer Boxes','Pokemon Center ETB':'Pokemon Center ETBs','Booster bundle':'booster bundles'}[F.k[0]]||F.k[0]):'items';return(F.g.length===1?F.g[0]+' ':'')+k};
+function swap(b){const v=$('out'),t=v.currentTime,o=v.src;v.src=URL.createObjectURL(b);if(o)URL.revokeObjectURL(o);v.onloadedmetadata=()=>{v.currentTime=t||0}}
+function which(n){$('s-new').setAttribute('aria-pressed',n);$('s-old').setAttribute('aria-pressed',!n);swap(n?better:blob)}
+$('s-new').onclick=()=>better&&which(true);$('s-old').onclick=()=>which(false);
+async function finish(){
+  const me=++job;better=null;coverBlob=null;still=null;topic=title();const rank=slots.map((i,n)=>i?{place:n+1,id:i.id,name:i.n}:null).filter(Boolean),game=[...new Set(round.map(i=>i.g))];
+  $('dmsg').textContent=$('xmsg').textContent='';$('send').disabled=!(db&&assets);$('send').textContent='Send to Claude';if(!(db&&assets))$('xmsg').textContent='Sending works when you are signed in to Claude.';
+  $('s-new').disabled=true;which(false);$('sbar').hidden=false;$('save').textContent='Save video (original sound)';
+  $('ct').value='BLIND RANKING\n'+topic.toUpperCase();
+  const tag=game.includes('One Piece')?(game.length>1?'#onepiecetcg #pokemontcg':'#onepiece #onepiecetcg #onepiececardgame'):'#pokemon #pokemontcg #pokemoncards',ask='Agree with my list? Tell me what you would move 👇';
+  $('cap-tt').value=`Blind ranking ${topic} 👀 Once it's placed, it can't move.\n\n${ask}\n\nPrice data updated daily at TCGQuant.com\n\n#blindranking ${tag}`;
+  $('cap-ig').value=`Blind ranking ${topic} 👀 Once it's placed, it can't move.\n\n${ask}\n\n💬 Comment "DATA" and we'll send you the link to our live price data 📊\n\n#blindranking ${tag}`;
+  fin={rank,game,topic};
+  const S=$('strip');S.textContent='';const list=shots.slice();list.forEach((b,j)=>{const k=document.createElement('button'),m=new Image();m.src=URL.createObjectURL(b);m.alt='Frame '+(j+1);k.append(m);k.onclick=()=>{for(const o of S.children)o.setAttribute('aria-pressed',o===k);still=m;paint()};S.append(k)});
+  if(S.children.length)S.children[Math.floor(S.children.length/2)].click();
+  const T=await import('./finish.js');
+  try{const r=await T.betterSound(blob,(p,m)=>{if(me!==job)return;$('sprog').style.width=p*100+'%';$('smsg').textContent=m+'…'});if(me!==job)return;better=r.blob;$('s-new').disabled=false;which(true);$('smsg').textContent='Sound cleaned up. Tap Original to compare.';$('save').textContent='Save video'}
+  catch(e){if(me!==job)return;console.warn('sound',e);$('smsg').textContent="Couldn't clean the sound on this phone ("+(e.message||e)+'). Tap Send to Claude and it can do it there.'}
+  $('sbar').hidden=true;
+}
+async function paint(){if(!still)return;try{await still.decode?.()}catch{}const T=await import('./finish.js');coverBlob=await T.cover(still,$('ct').value.split('\n'));const o=$('cvr').src;$('cvr').src=URL.createObjectURL(coverBlob);if(o)URL.revokeObjectURL(o)}
+let pt;$('ct').oninput=()=>{clearTimeout(pt);pt=setTimeout(paint,350)};
+$('useframe').onclick=()=>{const v=$('out'),c=document.createElement('canvas');if(!v.videoWidth)return;v.pause();c.width=1080;c.height=1920;c.getContext('2d').drawImage(v,0,0,1080,1920);still=c;for(const o of $('strip').children)o.setAttribute('aria-pressed',false);paint()};
+$('save').onclick=()=>{const n=$('s-new').getAttribute('aria-pressed')==='true';store(`blind-ranking-${stamp()}.${n?'mp4':ext}`,n?better:blob,$('dmsg'))};
+$('savec').onclick=()=>coverBlob&&store(`blind-ranking-cover-${stamp()}.jpg`,coverBlob,$('dmsg'));
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const t=$(b.dataset.copy),o=b.textContent;try{await navigator.clipboard.writeText(t.value);b.textContent='Copied'}catch{t.focus();t.select();b.textContent='Selected. Press copy.'}setTimeout(()=>b.textContent=o,1800)});
+$('send').onclick=async()=>{const m=$('xmsg'),B=$('send'),me=job;B.disabled=true;
+  try{const T=await import('./finish.js'),id='r'+Date.now().toString(36);const {parts,duration}=await T.lightParts(blob,p=>m.textContent=`Making a smaller copy… ${Math.round(p*100)}%`);
+    const ids=[];for(let i=0;i<parts.length;i++){m.textContent=`Sending part ${i+1} of ${parts.length}…`;ids.push((await assets.upload(parts[i])).id)}
+    const c=coverBlob?(await assets.upload(coverBlob)).id:null;
+    await db.doc('reels/'+id).set({at:Date.now(),topic:fin.topic,game:fin.game,ranking:fin.rank,duration,parts:ids,cover:c,title:$('ct').value,captions:{tiktok:$('cap-tt').value,instagram:$('cap-ig').value},mode,mic:micName,better:!!better,status:'sent'});
+    m.textContent='Sent. Now tell Claude in the chat, for example: "I sent a reel."';B.textContent='Sent'}
+  catch(e){console.warn('send',e);m.textContent="Couldn't send: "+(e.code==='quota_or_state'?'storage is full. Ask Claude to clear old reels.':e.message||e.code||e);if(me===job)B.disabled=false}};
+const bye=()=>{job++;const v=$('out');v.pause();v.onloadedmetadata=null;if(v.src)URL.revokeObjectURL(v.src);v.removeAttribute('src');better=null;shots=[];$('strip').textContent='';$('done').hidden=true};
 $('again').onclick=()=>{wakeAudio();bye();$('home').hidden=$('bar').hidden=false;draw();enter(true)};
 $('home2').onclick=()=>{bye();$('home').hidden=$('bar').hidden=false;draw()};
 
