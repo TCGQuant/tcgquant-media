@@ -129,7 +129,10 @@ input[type=search],input[type=text],select{width:100%;height:50px;border-radius:
 </div>
 
 <style>
-#done{position:fixed;inset:0;background:var(--bg);z-index:12;overflow:auto;padding:16px 16px 60px}
+#acts{position:fixed;inset:auto 0 0;z-index:13;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px calc(16px + env(safe-area-inset-bottom))}
+#acts div{max-width:520px;margin:auto;display:flex;gap:10px}#acts button{flex:1;min-height:54px;padding:0 8px;font-size:16px}
+#acts p{max-width:520px;margin:0 auto 8px;color:var(--ink)}#acts p:empty{display:none}
+#done{position:fixed;inset:0;background:var(--bg);z-index:12;overflow:auto;padding:16px 16px 190px}
 #done>div{max-width:520px;margin:auto}
 #done video{display:block;margin:0 auto 12px;max-height:56dvh;max-width:100%;border-radius:14px;background:#000}
 #done h2{margin:30px 0 8px;font-size:21px;font-weight:800}
@@ -147,30 +150,26 @@ input[type=search],input[type=text],select{width:100%;height:50px;border-radius:
 </style>
 <div id="done" hidden><div>
   <video id="out" controls playsinline></video>
-  <button id="save" class="go wide">Save video</button>
-  <p id="dmsg" class="mute" role="status"></p>
 
   <h2>Cover</h2>
   <canvas id="cvr" width="1080" height="1920" aria-label="Cover preview"></canvas>
   <div id="film"><div id="cells"></div><input type="range" id="scrub" min="0" max="1" step="0.01" value="0" aria-label="Slide to choose the cover frame"></div>
   <div class="seg" id="fine"><button id="fb">◀ Back</button><span id="ftime">0:00.0</span><button id="ff">Next ▶</button></div>
   <label class="f" for="ct">Title on the cover</label><textarea id="ct" rows="2"></textarea>
-  <button id="savec" class="go wide">Save cover</button>
+  <button id="savec" class="wide">Set this cover</button>
   <p id="cmsg" class="mute" role="status"></p>
 
   <h2>Captions</h2>
   <label class="f" for="cap-tt">TikTok</label><textarea id="cap-tt" rows="7"></textarea><button data-copy="cap-tt">Copy TikTok caption</button>
   <label class="f" for="cap-ig">Instagram</label><textarea id="cap-ig" rows="7"></textarea><button data-copy="cap-ig">Copy Instagram caption</button>
 
-  <h2>Send to Claude</h2>
-  <p class="mute">Sends Claude a copy of this video, the cover and your ranking, so it can post to Facebook and YouTube once you say so. Keep this page open until it finishes.</p>
-  <button id="send" class="wide">Send to Claude</button>
-  <p id="xmsg" class="mute" role="status" style="margin-top:8px"></p>
-
   <h2>Next</h2>
+  <button id="save" class="wide">Save a copy to this phone</button><p id="dmsg" class="mute" role="status"></p>
   <button id="again" class="wide">New round, same topic</button>
   <button id="home2" class="wide">Back to topics</button>
 </div></div>
+
+<div id="acts" hidden><p id="xmsg" class="mute" role="status"></p><div><button id="send" class="go">Send to Claude</button></div></div>
 
 <script type="module">
 const $=i=>document.getElementById(i),W=1080,H=1920;
@@ -357,11 +356,11 @@ async function enter(cam){
     if(['NotAllowedError','NotFoundError','SecurityError','TypeError'].includes(e.name)&&cam){$('appnote').hidden=false;$('appnote').scrollIntoView({block:'center'});
       if(!$('prac')){const b=document.createElement('button');b.id='prac';b.textContent='Practise without camera';b.style.cssText='display:block;margin-top:12px';b.onclick=()=>enter(false);$('appnote').append(b)}}
     else $('count').textContent=e.message;return}
-  tracker();phase='ready';face=null;$('rec').hidden=false;$('home').hidden=$('bar').hidden=true;$('done').hidden=true;$('first').hidden=!!cam;$('flip').style.visibility=cam?'':'hidden';
+  tracker();phase='ready';face=null;$('rec').hidden=false;$('home').hidden=$('bar').hidden=true;$('done').hidden=$('acts').hidden=true;$('first').hidden=!!cam;$('flip').style.visibility=cam?'':'hidden';
   if(cam)say(BAD.test(micName)?`Using your headset mic (${micName}). Disconnect it for clear sound.`:`Mic: ${micName}`);$('lv2b').hidden=!cam||!chain;
   cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);try{wake=await navigator.wakeLock.request('screen')}catch{}
 }
-function leave(){phase='idle';cancelAnimationFrame(raf);stopCam();wake?.release?.();wake=null;clearInterval(clock);$('rec').hidden=true;$('home').hidden=$('bar').hidden=false;$('done').hidden=true;$('time').hidden=true;$('shot').classList.remove('on');say('');draw()}
+function leave(){phase='idle';cancelAnimationFrame(raf);stopCam();wake?.release?.();wake=null;clearInterval(clock);$('rec').hidden=true;$('home').hidden=$('bar').hidden=false;$('done').hidden=$('acts').hidden=true;$('time').hidden=true;$('shot').classList.remove('on');say('');draw()}
 $('start').onclick=()=>{wakeAudio();enter(true)};
 $('mic').onchange=e=>LS.set('mic',e.target.value);
 const pickMode=m=>{mode=m;LS.set('mode',m);for(const k of['natural','voice']){const b=$('use-'+k);b.setAttribute('aria-pressed',k===m);b.textContent=k===m?'Using this one':'Use this one'}};pickMode(mode);
@@ -391,7 +390,7 @@ $('shot').onclick=async()=>{
   ext=(recorder.mimeType||type||'').includes('webm')?'webm':'mp4';
   recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
   recorder.onstop=()=>{blob=new Blob(chunks,{type:ext==='mp4'?'video/mp4':'video/webm'});recorder=null;clearInterval(clock);recent=round.map(i=>i.id).concat(recent).slice(0,30);LS.set('recent',recent);
-    for(const i of round.concat(decoys))i.bmp=null;leave();$('home').hidden=$('bar').hidden=true;$('done').hidden=false;finish()};
+    for(const i of round.concat(decoys))i.bmp=null;leave();$('home').hidden=$('bar').hidden=true;$('done').hidden=$('acts').hidden=false;finish()};
   recorder.start(1000);phase='rec';t0=Date.now();$('time').hidden=false;$('time').textContent='0:00';$('shot').classList.add('on');$('shot').setAttribute('aria-label','Stop recording');
   if(!cur&&!hist.length)$('first').hidden=false;
   clock=setInterval(()=>{const q=Math.floor((Date.now()-t0)/1000);$('time').textContent=`${Math.floor(q/60)}:${String(q%60).padStart(2,'0')}`},250);
@@ -406,46 +405,43 @@ async function finish(){
   $('dmsg').textContent=$('xmsg').textContent='';$('send').disabled=!(db&&assets);$('send').textContent='Send to Claude';if(!(db&&assets))$('xmsg').textContent='Sending works when you are signed in to Claude.';
   $('out').src=URL.createObjectURL(blob);
   $('ct').value='BLIND RANKING\n'+topic.toUpperCase();
-  const tag=game.includes('One Piece')?(game.length>1?'#onepiecetcg #pokemontcg':'#onepiece #onepiecetcg #onepiececardgame'):'#pokemon #pokemontcg #pokemoncards',ask='Agree with my list? Tell me what you would move 👇';
-  $('cap-tt').value=`Blind ranking ${topic} 👀 Once it's placed, it can't move.\n\n${ask}\n\nPrice data updated daily at TCGQuant.com\n\n#blindranking ${tag}`;
-  $('cap-ig').value=`Blind ranking ${topic} 👀 Once it's placed, it can't move.\n\n${ask}\n\n💬 Comment "DATA" and we'll send you the link to our live price data 📊\n\n#blindranking ${tag}`;
+  const T1=topic.replace(/^(Booster|Vintage|Cards)/,m=>m.toLowerCase());const tag=game.includes('One Piece')?(game.length>1?'#onepiecetcg #pokemontcg':'#onepiece #onepiecetcg #onepiececardgame'):'#pokemon #pokemontcg #pokemoncards',ask='Agree with my list? Tell me what you would move 👇';
+  $('cap-tt').value=`Blind ranking ${T1} 👀 Once it's placed, it can't move.\n\n${ask}\n\nPrice data updated daily at TCGQuant.com\n\n#blindranking ${tag}`;
+  $('cap-ig').value=`Blind ranking ${T1} 👀 Once it's placed, it can't move.\n\n${ask}\n\n💬 Comment "DATA" and we'll send you the link to our live price data 📊\n\n#blindranking ${tag}`;
   fin={rank,game,topic};
   setupFrames(me);
 }
 /* ---- cover frame: slide through the whole reel ---- */
-const fv=document.createElement('video');fv.muted=true;fv.playsInline=true;fv.setAttribute('playsinline','');fv.preload='auto';
-let dur=0,want=null,busy=false,clean=document.createElement('canvas'),lab=null;clean.width=1080;clean.height=1920;
-const once=(el,ev,ms)=>new Promise(r=>{const t=setTimeout(r,ms);el.addEventListener(ev,()=>{clearTimeout(t);r()},{once:true})});
-async function seek(v,t){const paint=v.requestVideoFrameCallback?new Promise(r=>v.requestVideoFrameCallback(r)):null,s=once(v,'seeked',2500);v.currentTime=t;await s;if(paint)await Promise.race([paint,new Promise(r=>setTimeout(r,160))])}
-function show2(){const g=$('cvr').getContext('2d');g.drawImage(clean,0,0);lab?.label(g,$('ct').value.split('\n'))}
+let dur=0,want=null,busy=false,src=null,clean=document.createElement('canvas'),lab=null,setAt=null,coverSet=null;clean.width=1080;clean.height=1920;
+function show2(){const g=$('cvr').getContext('2d');g.drawImage(clean,0,0);lab?.label(g,$('ct').value.split('\n'));const s=setAt!==null;$('savec').textContent=s?'Cover set ✓':'Set this cover'}
 const mmss=t=>`${Math.floor(t/60)}:${(t%60).toFixed(1).padStart(4,'0')}`;
 async function go(t){want=Math.max(0,Math.min(dur-.05,t));$('ftime').textContent=mmss(want);if(busy)return;busy=true;
-  while(want!==null){const x=want;want=null;await seek(fv,x);if(fv.videoWidth){clean.getContext('2d').drawImage(fv,0,0,1080,1920);ready=true;show2()}}busy=false}
+  try{while(want!==null){const x=want;want=null;const c=await src?.at(x);if(c){clean.getContext('2d').drawImage(c,0,0,1080,1920);ready=true;show2()}}}catch(e){console.warn('frame',e)}busy=false}
 async function setupFrames(me){
-  lab=await import('./finish.js');await lab.font();const u=URL.createObjectURL(blob);if(fv.src)URL.revokeObjectURL(fv.src);fv.src=u;fv.load();await once(fv,'loadeddata',6000);
-  try{await fv.play();fv.pause()}catch{}
-  dur=isFinite(fv.duration)&&fv.duration>0?fv.duration:await lab.length(blob).catch(()=>10);if(me!==job)return;
-  const S=$('scrub');S.max=dur-.05;S.value=dur*.5;const C=$('cells');C.textContent='';
-  for(let i=0;i<9;i++){const c=document.createElement('canvas');c.width=80;c.height=142;C.append(c)}
-  for(let i=0;i<9;i++){if(me!==job)return;await seek(fv,dur*(i+.5)/9);C.children[i].getContext('2d').drawImage(fv,0,0,80,142)}
-  if(me===job)go(+S.value)
+  src=null;setAt=null;coverSet=null;$('cmsg').textContent='Loading frames…';$('savec').textContent='Set this cover';lab=await import('./finish.js');await lab.font();
+  try{const f=await lab.frames(blob);if(me!==job)return;src=f;dur=f.duration;
+    const S=$('scrub'),C=$('cells');S.max=dur-.05;S.value=dur*.5;C.textContent='';const N=9;for(let i=0;i<N;i++){const c=document.createElement('canvas');c.width=80;c.height=142;C.append(c)}
+    await go(+S.value);$('cmsg').textContent='';let i=0;
+    for await(const w of f.strip(Array.from({length:N},(_,k)=>dur*(k+.5)/N))){if(me!==job)return;if(w)C.children[i].getContext('2d').drawImage(w.canvas,0,0);i++}
+  }catch(e){console.warn('frames',e);if(me===job)$('cmsg').textContent="The frames didn't load on this phone. Send the reel anyway and tell Claude which moment you want."}
 }
-$('scrub').oninput=e=>go(+e.target.value);
-const nudge=d=>{const v=Math.max(0,Math.min(dur-.05,+$('scrub').value+d));$('scrub').value=v;go(v)};
+$('scrub').oninput=e=>{setAt=null;go(+e.target.value)};
+const nudge=d=>{const v=Math.max(0,Math.min(dur-.05,+$('scrub').value+d));$('scrub').value=v;setAt=null;go(v)};
 $('fb').onclick=()=>nudge(-.1);$('ff').onclick=()=>nudge(.1);
 const coverJpg=()=>ready?new Promise(q=>$('cvr').toBlob(q,'image/jpeg',.94)):null;
-$('ct').oninput=()=>ready&&show2();
+$('ct').oninput=()=>{setAt=null;ready&&show2()};
 $('save').onclick=()=>store(`blind-ranking-${stamp()}.${ext}`,blob,$('dmsg'));
-$('savec').onclick=async()=>{const b=await coverJpg();b?store(`blind-ranking-cover-${stamp()}.jpg`,b,$('cmsg')):$('cmsg').textContent='The frames are still loading.'};
+$('savec').onclick=async()=>{if(!ready){$('cmsg').textContent='The frames are still loading.';return}
+  while(busy)await new Promise(r=>setTimeout(r,40));coverSet=await coverJpg();setAt=+$('scrub').value;show2();$('cmsg').textContent='This cover goes to Claude with your reel. Slide again to change it.'};
 document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const t=$(b.dataset.copy),o=b.textContent;try{await navigator.clipboard.writeText(t.value);b.textContent='Copied'}catch{t.focus();t.select();b.textContent='Selected. Press copy.'}setTimeout(()=>b.textContent=o,1800)});
 $('send').onclick=async()=>{const m=$('xmsg'),B=$('send'),me=job;B.disabled=true;
-  try{const T=await import('./finish.js'),id='r'+Date.now().toString(36);const {parts,duration}=await T.lightParts(blob,p=>m.textContent=`Making a smaller copy… ${Math.round(p*100)}%`);
+  try{m.textContent='Getting your reel ready. Keep this page open.';const T=await import('./finish.js'),id='r'+Date.now().toString(36);const {parts,duration}=await T.lightParts(blob,p=>m.textContent=`Making a smaller copy… ${Math.round(p*100)}%`);
     const ids=[];for(let i=0;i<parts.length;i++){m.textContent=`Sending part ${i+1} of ${parts.length}…`;ids.push((await assets.upload(parts[i])).id)}
-    const cb=await coverJpg(),c=cb?(await assets.upload(cb)).id:null;
+    const cb=(setAt!==null&&coverSet)||await coverJpg(),c=cb?(await assets.upload(cb)).id:null;
     await db.doc('reels/'+id).set({at:Date.now(),topic:fin.topic,game:fin.game,ranking:fin.rank,duration,parts:ids,cover:c,title:$('ct').value,captions:{tiktok:$('cap-tt').value,instagram:$('cap-ig').value},mode,mic:micName,coverAt:+$('scrub').value,status:'sent'});
     m.textContent='Sent. Now tell Claude in the chat, for example: "I sent a reel."';B.textContent='Sent'}
   catch(e){console.warn('send',e);m.textContent="Couldn't send: "+(e.code==='quota_or_state'?'storage is full. Ask Claude to clear old reels.':e.message||e.code||e);if(me===job)B.disabled=false}};
-const bye=()=>{job++;const v=$('out');v.pause();v.onloadedmetadata=null;if(v.src)URL.revokeObjectURL(v.src);v.removeAttribute('src');ready=false;want=null;$('done').hidden=true};
+const bye=()=>{job++;const v=$('out');v.pause();v.onloadedmetadata=null;if(v.src)URL.revokeObjectURL(v.src);v.removeAttribute('src');ready=false;want=null;src=null;$('done').hidden=$('acts').hidden=true};
 $('again').onclick=()=>{wakeAudio();bye();$('home').hidden=$('bar').hidden=false;draw();enter(true)};
 $('home2').onclick=()=>{bye();$('home').hidden=$('bar').hidden=false;draw()};
 
