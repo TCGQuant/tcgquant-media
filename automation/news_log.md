@@ -1,0 +1,18 @@
+# News watch log
+
+Stories the TCG news watch has already flagged to Grayson or ruled out. One line per story. Lines older than 21 days get deleted.
+Format: `- <date time PT> | FLAGGED or SKIP | <headline> | <main source URL>`
+
+## Seeded Dec 23, 2026 (already known or already old, never flag these)
+- 2026-12-01 | SKIP | PSA reopened Bulk grading (already posted as a carousel Dec 1) | https://www.psacard.com
+- 2026-12-22 | SKIP | Gold Mega Hyper Rare grading halts: PSA (Nov 25), CGC (Dec 3), Beckett (Dec 15-16), TAG, and PSA's later extension. Grayson ruled this old news | https://icv2.com/articles/news/view/64118/another-company-just-banned-grading-certain-high-end-pokemon-tcg-cards
+- 2026-12-12 | SKIP | Heritage Dec 11-12 TCG auction: Pikachu Illustrator PSA 8 $1,687,500, 1st Edition Base Set box $1,375,000 | https://pregradecards.com/blog/this-week-in-the-hobby-december-18-2026
+- 2026-12-17 | SKIP | Goldin Fall Pop Culture Elite (Dec 16-17): Art Academy Gourgeist PSA 10 $884,500, Gold Star Pikachu PSA 10 $286,700 | https://whattheslab.com/pokemon-card-auction-report/
+- 2026-12-17 | SKIP | Dec 17 PSA 10 sales of BW full arts (Zekrom EX $173,626, Black Kyurem EX $169,200, White Kyurem EX $162,000, Celebi EX $97,126), used in the Dec 23 reel | https://alt.xyz
+- 2026-12-18 | SKIP | Fanatics December Premier: Art Academy Pikamania Pikachu PSA 10 $2,040,000 | https://www.si.com/collectibles/art-academy-cards-dominate-another-5-million-week-in-pokemon-sales
+- 2026-12-17 | SKIP | Product reveals of Dec 17: Mega Lucario Z ex Premium Collection, Prize Pack Series Ten, Q1 2027 stacking tin, Enhanced 2-Pack Blister | https://www.pokeguardian.com/
+- 2026-12-18 | SKIP | Mega Evolution: Flowing Fists release date (Feb 6, 2027) already announced | https://pregradecards.com/blog/this-week-in-the-hobby-december-18-2026
+- 2026-12-15 | SKIP | PSA UK receiving centre announcement and PSA Vault return-shipping change | https://pregradecards.com/blog/this-week-in-the-hobby-december-18-2026
+- 2026-12-15 | SKIP | Costco Pokemon Ultra-Premium 2-pack sold out | https://pregradecards.com/blog/this-week-in-the-hobby-december-18-2026
+
+## Log
