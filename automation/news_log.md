@@ -17,3 +17,4 @@ Format: `- <date time PT> | FLAGGED or SKIP | <headline> | <main source URL>`
 
 ## Log
 - 2026-12-23 06:10 PT | SKIP | Best Buy Canada first Pokemon card drop (30th anniversary product, 10 stores, Dec 22): single-outlet report, routine retail | https://www.iphoneincanada.ca/2026/12/23/best-buy-canada-pokemon-cards-30th-anniversary-drop/
+- 2026-12-23 12:05 PT | SKIP | Base Set 2 Charizard PSA 10 sold for record $96,000 at Fanatics Collect (prev $57,600): first reported Dec 21, older than 24h | https://stupiddope.com/2026/12/record-no-5-of-2027-the-reprint-charizard-just-outran-its-own-record-by-two-thirds-in-91-days/
