@@ -16,3 +16,4 @@ Format: `- <date time PT> | FLAGGED or SKIP | <headline> | <main source URL>`
 - 2026-12-15 | SKIP | Costco Pokemon Ultra-Premium 2-pack sold out | https://pregradecards.com/blog/this-week-in-the-hobby-december-18-2026
 
 ## Log
+- 2026-12-23 06:10 PT | SKIP | Best Buy Canada first Pokemon card drop (30th anniversary product, 10 stores, Dec 22): single-outlet report, routine retail | https://www.iphoneincanada.ca/2026/12/23/best-buy-canada-pokemon-cards-30th-anniversary-drop/
