@@ -4,7 +4,6 @@ Stories the TCG news watch has already flagged to Grayson or ruled out. One line
 Format: `- <date time PT> | FLAGGED or SKIP | <headline> | <main source URL>`
 
 ## Seeded Dec 23, 2026 (already known or already old, never flag these)
-- 2026-12-01 | SKIP | PSA reopened Bulk grading (already posted as a carousel Dec 1) | https://www.psacard.com
 - 2026-12-22 | SKIP | Gold Mega Hyper Rare grading halts: PSA (Nov 25), CGC (Dec 3), Beckett (Dec 15-16), TAG, and PSA's later extension. Grayson ruled this old news | https://icv2.com/articles/news/view/64118/another-company-just-banned-grading-certain-high-end-pokemon-tcg-cards
 - 2026-12-12 | SKIP | Heritage Dec 11-12 TCG auction: Pikachu Illustrator PSA 8 $1,687,500, 1st Edition Base Set box $1,375,000 | https://pregradecards.com/blog/this-week-in-the-hobby-december-18-2026
 - 2026-12-17 | SKIP | Goldin Fall Pop Culture Elite (Dec 16-17): Art Academy Gourgeist PSA 10 $884,500, Gold Star Pikachu PSA 10 $286,700 | https://whattheslab.com/pokemon-card-auction-report/
@@ -18,3 +17,4 @@ Format: `- <date time PT> | FLAGGED or SKIP | <headline> | <main source URL>`
 ## Log
 - 2026-12-23 06:10 PT | SKIP | Best Buy Canada first Pokemon card drop (30th anniversary product, 10 stores, Dec 22): single-outlet report, routine retail | https://www.iphoneincanada.ca/2026/12/23/best-buy-canada-pokemon-cards-30th-anniversary-drop/
 - 2026-12-23 12:05 PT | SKIP | Base Set 2 Charizard PSA 10 sold for record $96,000 at Fanatics Collect (prev $57,600): first reported Dec 21, older than 24h | https://stupiddope.com/2026/12/record-no-5-of-2027-the-reprint-charizard-just-outran-its-own-record-by-two-thirds-in-91-days/
+- 2026-12-23 15:05 PT | SKIP | Dragons Exalted (2012) sealed booster boxes reported selling for $20,000+ (Wargamer, relayed by GameRant, Dec 23): gradual climb since 2025 rather than a 24h event, single original source, sales data not verifiable | https://www.wargamer.com/pokemon-trading-card-game/dragons-exalted-price-spikes
