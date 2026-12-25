@@ -686,5 +686,109 @@
   "file": "153100.png",
   "approved": "2026-12-24",
   "source": "TCGplayer (499px, low resolution)"
+ },
+ "charizard-base-1st-edition": {
+  "name": "Charizard 4/102 1st Edition (Base Set)",
+  "set": "Base Set",
+  "game": "pokemon",
+  "file": "charizard-base-1st-edition.png",
+  "approved": "2026-12-25",
+  "source": "Alt scan of the PSA 10 sold Oct 8 2026 (cert 63636681), card face cropped from the slab"
+ },
+ "charizard-jp-no-rarity": {
+  "name": "Charizard No.006 No Rarity (Japanese Base Set, Arita-signed case)",
+  "set": "Japanese Expansion Pack",
+  "game": "pokemon",
+  "file": "charizard-jp-no-rarity.png",
+  "approved": "2026-12-25",
+  "source": "Goldin lot photo (PSA 10 sold Mar 7 2026), card face cropped from the slab; signature on the case shows across the card"
+ },
+ "charizard-jp-base": {
+  "name": "Charizard No.006 (Japanese Base Set)",
+  "set": "Japanese Expansion Pack",
+  "game": "pokemon",
+  "file": "charizard-jp-base.png",
+  "approved": "2026-12-25",
+  "source": "Goldin lot photo (BGS 10 Black Label sold Aug 9 2026), card face cropped from the slab"
+ },
+ "charizard-lc-reverse": {
+  "name": "Charizard 3/110 Reverse Holo (Legendary Collection)",
+  "set": "Legendary Collection",
+  "game": "pokemon",
+  "file": "charizard-lc-reverse.png",
+  "approved": "2026-12-25",
+  "source": "PriceCharting 1600px"
+ },
+ "84198": {
+  "name": "Charizard Star 100/101 (Delta Species)",
+  "set": "EX Dragon Frontiers",
+  "game": "pokemon",
+  "file": "84198.png",
+  "approved": "2026-12-25",
+  "source": "TCGplayer 1000px"
+ },
+ "478067": {
+  "name": "Suicune V GG38/GG70",
+  "set": "Crown Zenith: Galarian Gallery",
+  "game": "pokemon",
+  "file": "478067.png",
+  "approved": "2026-12-25",
+  "source": "TCGplayer 1000px"
+ },
+ "478065": {
+  "name": "Entei V GG36/GG70",
+  "set": "Crown Zenith: Galarian Gallery",
+  "game": "pokemon",
+  "file": "478065.png",
+  "approved": "2026-12-25",
+  "source": "TCGplayer 1000px"
+ },
+ "op-cn-worlds-1st-display": {
+  "name": "Chinese Year One World Championship 1st Place Luffy trophy (8x8 display)",
+  "set": "One Piece promo",
+  "game": "one piece",
+  "file": "op-cn-worlds-1st-display.png",
+  "approved": "2026-12-25",
+  "source": "Goldin lot photo of the item sold in 2026"
+ },
+ "op-cn-worlds-1st-card": {
+  "name": "Chinese Year One World Championship 1st Place Luffy (card only, cropped from the display)",
+  "set": "One Piece promo",
+  "game": "one piece",
+  "file": "op-cn-worlds-1st-card.png",
+  "approved": "2026-12-25",
+  "source": "Goldin lot photo of the item sold in 2026"
+ },
+ "op-kr-top-prize-display": {
+  "name": "Korean Championship Top Prize Luffy ST01-001 001/077 (winner display)",
+  "set": "One Piece promo",
+  "game": "one piece",
+  "file": "op-kr-top-prize-display.png",
+  "approved": "2026-12-25",
+  "source": "Goldin lot photo of the item sold in 2026"
+ },
+ "op-cn-top-prize-bgs95": {
+  "name": "Simplified Chinese Championship Top Prize Luffy ST01-001 001/248 (BGS 9.5 slab)",
+  "set": "One Piece promo",
+  "game": "one piece",
+  "file": "op-cn-top-prize-bgs95.png",
+  "approved": "2026-12-25",
+  "source": "Goldin lot photo of the item sold in 2026"
+ },
+ "op-flame-fruit-na-psa10": {
+  "name": "Flame-Flame Fruit Coliseum North America Champion 1/1 (PSA 10 slab)",
+  "set": "One Piece promo",
+  "game": "one piece",
+  "file": "op-flame-fruit-na-psa10.png",
+  "approved": "2026-12-25",
+  "source": "Goldin lot photo of the item sold in 2026"
+ },
+ "op-worlds-2nd-luffy-tag10": {
+  "name": "'23 World Championship Finals 2nd Place Silver Luffy OP05-119 (TAG 10 slab)",
+  "set": "One Piece promo",
+  "game": "one piece",
+  "file": "op-worlds-2nd-luffy-tag10.png",
+  "approved": "2026-12-25",
+  "source": "Goldin lot photo of the item sold in 2026"
  }
 }
