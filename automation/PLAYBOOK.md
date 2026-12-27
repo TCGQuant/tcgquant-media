@@ -115,3 +115,7 @@ Matches the Nov 17 Gengar and Nov 22 PSA 10 carousels. Template: automation/card
 
 ## Covers: waifu cards when possible (Grayson, Nov 28 2026)
 - For reel and carousel covers/intros, use waifu (female character) cards when possible.
+
+## Reel destinations (Grayson, Dec 27 2026)
+- Do NOT upload reels to YouTube (no YouTube Shorts). A Short got a Content ID claim on its music while the channel is in review for the YouTube Partner Program.
+- Reels go to Facebook and X (music version) after Grayson approves; he uploads Instagram and TikTok himself.
