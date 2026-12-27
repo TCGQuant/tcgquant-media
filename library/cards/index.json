@@ -790,5 +790,349 @@
   "file": "op-worlds-2nd-luffy-tag10.png",
   "approved": "2026-12-25",
   "source": "Goldin lot photo of the item sold in 2026"
+ },
+ "623611": {
+  "name": "Lillie's Clefairy ex SIR 184/159",
+  "set": "Journey Together",
+  "game": "pokemon",
+  "file": "623611.png",
+  "approved": "2026-12-26",
+  "source": "TCGplayer 1000px"
+ },
+ "589985": {
+  "name": "Latias ex SIR 239/191",
+  "set": "Surging Sparks",
+  "game": "pokemon",
+  "file": "589985.png",
+  "approved": "2026-12-26",
+  "source": "pokemontcg.io hi-res"
+ },
+ "644350": {
+  "name": "Victini Black White Rare 172/086",
+  "set": "White Flare",
+  "game": "pokemon",
+  "file": "644350.png",
+  "approved": "2026-12-26",
+  "source": "pokemontcg.io hi-res"
+ },
+ "717609": {
+  "name": "Mew B/RGB (RGB Rare)",
+  "set": "30th Celebration",
+  "game": "pokemon",
+  "file": "717609.png",
+  "approved": "2026-12-26",
+  "source": "TCGplayer (660px)"
+ },
+ "146698": {
+  "name": "Mewtwo GX Secret 78/73",
+  "set": "Shining Legends",
+  "game": "pokemon",
+  "file": "146698.png",
+  "approved": "2026-12-26",
+  "source": "pokemontcg.io hi-res"
+ },
+ "201338": {
+  "name": "Arceus & Dialga & Palkia GX Alt Art 221/236",
+  "set": "Cosmic Eclipse",
+  "game": "pokemon",
+  "file": "201338.png",
+  "approved": "2026-12-26",
+  "source": "TCGplayer 1000px"
+ },
+ "178982": {
+  "name": "Lugia GX Secret (rainbow) 227/214",
+  "set": "Lost Thunder",
+  "game": "pokemon",
+  "file": "178982.png",
+  "approved": "2026-12-26",
+  "source": "TCGplayer 1000px"
+ },
+ "201339": {
+  "name": "Reshiram & Zekrom GX Alt Full Art 222/236",
+  "set": "Cosmic Eclipse",
+  "game": "pokemon",
+  "file": "201339.png",
+  "approved": "2026-12-26",
+  "source": "TCGplayer 1000px"
+ },
+ "201250": {
+  "name": "Solgaleo & Lunala GX Alt Full Art 216/236",
+  "set": "Cosmic Eclipse",
+  "game": "pokemon",
+  "file": "201250.png",
+  "approved": "2026-12-26",
+  "source": "TCGplayer 1000px"
+ },
+ "170938": {
+  "name": "Rayquaza GX Secret (rainbow) 177/168",
+  "set": "Celestial Storm",
+  "game": "pokemon",
+  "file": "170938.png",
+  "approved": "2026-12-26",
+  "source": "TCGplayer 1000px"
+ },
+ "183900": {
+  "name": "Latias & Latios GX Secret (rainbow) 190/181",
+  "set": "Team Up",
+  "game": "pokemon",
+  "file": "183900.png",
+  "approved": "2026-12-26",
+  "source": "TCGplayer 1000px"
+ },
+ "178869": {
+  "name": "Suicune GX Secret (rainbow) 220/214",
+  "set": "Lost Thunder",
+  "game": "pokemon",
+  "file": "178869.png",
+  "approved": "2026-12-26",
+  "source": "TCGplayer 1000px"
+ },
+ "241719": {
+  "name": "Galarian Articuno V Alt Art 170/198",
+  "set": "Chilling Reign",
+  "game": "pokemon",
+  "file": "241719.png",
+  "approved": "2026-12-26",
+  "source": "TCGplayer 1000px"
+ },
+ "642617": {
+  "name": "Kyurem ex SIR 165/086",
+  "set": "Black Bolt",
+  "game": "pokemon",
+  "file": "642617.png",
+  "approved": "2026-12-26",
+  "source": "TCGplayer (446px, low resolution)"
+ },
+ "241747": {
+  "name": "Galarian Zapdos V Alt Art 174/198",
+  "set": "Chilling Reign",
+  "game": "pokemon",
+  "file": "241747.png",
+  "approved": "2026-12-26",
+  "source": "TCGplayer 1000px"
+ },
+ "gyarados-gold-star-holon-phantoms": {
+  "name": "Gyarados Gold Star 102/110",
+  "set": "EX Holon Phantoms",
+  "game": "pokemon",
+  "file": "gyarados-gold-star-holon-phantoms.png",
+  "approved": "2026-12-26",
+  "source": "Alt scan of a PSA 9 copy, cut out of the slab"
+ },
+ "102803": {
+  "name": "Gyarados XY60 Staff Prerelease (Ancient Origins stamp)",
+  "set": "XY Black Star Promos",
+  "game": "pokemon",
+  "file": "102803.png",
+  "approved": "2026-12-26",
+  "source": "TCGplayer (500px)"
+ },
+ "gyarados-shining-1st-edition": {
+  "name": "Shining Gyarados 65/64 1st Edition",
+  "set": "Neo Revelation",
+  "game": "pokemon",
+  "file": "gyarados-shining-1st-edition.png",
+  "approved": "2026-12-26",
+  "source": "PriceCharting 1600px"
+ },
+ "gyarados-lc-reverse": {
+  "name": "Gyarados 12/110 Reverse Holo",
+  "set": "Legendary Collection",
+  "game": "pokemon",
+  "file": "gyarados-lc-reverse.png",
+  "approved": "2026-12-26",
+  "source": "PriceCharting 1600px"
+ },
+ "89164": {
+  "name": "Shining Gyarados 65/64",
+  "set": "Neo Revelation",
+  "game": "pokemon",
+  "file": "89164.png",
+  "approved": "2026-12-26",
+  "source": "TCGplayer (600px)"
+ },
+ "gyarados-evolutions-staff-prerelease": {
+  "name": "Gyarados 34/108 Staff Prerelease",
+  "set": "Evolutions",
+  "game": "pokemon",
+  "file": "gyarados-evolutions-staff-prerelease.png",
+  "approved": "2026-12-26",
+  "source": "PriceCharting (323px, low resolution)"
+ },
+ "gyarados-base-1st-edition": {
+  "name": "Gyarados 6/102 1st Edition",
+  "set": "Base Set",
+  "game": "pokemon",
+  "file": "gyarados-base-1st-edition.png",
+  "approved": "2026-12-26",
+  "source": "PriceCharting 1600px"
+ },
+ "102802": {
+  "name": "Gyarados XY60 Prerelease (Ancient Origins stamp)",
+  "set": "XY Black Star Promos",
+  "game": "pokemon",
+  "file": "102802.png",
+  "approved": "2026-12-26",
+  "source": "TCGplayer 1000px"
+ },
+ "gyarados-skyridge-reverse": {
+  "name": "Gyarados 11/144 Reverse Holo",
+  "set": "Skyridge",
+  "game": "pokemon",
+  "file": "gyarados-skyridge-reverse.png",
+  "approved": "2026-12-26",
+  "source": "PriceCharting (320px, low resolution)"
+ },
+ "dark-gyarados-trr-reverse": {
+  "name": "Dark Gyarados 36/109 Reverse Holo",
+  "set": "EX Team Rocket Returns",
+  "game": "pokemon",
+  "file": "dark-gyarados-trr-reverse.png",
+  "approved": "2026-12-26",
+  "source": "PriceCharting (322px, low resolution)"
+ },
+ "mistys-gyarados-1st-edition": {
+  "name": "Misty's Gyarados 13/132 1st Edition",
+  "set": "Gym Challenge",
+  "game": "pokemon",
+  "file": "mistys-gyarados-1st-edition.png",
+  "approved": "2026-12-26",
+  "source": "PriceCharting 1600px"
+ },
+ "239090": {
+  "name": "Gyarados 32/97 Prerelease",
+  "set": "EX Dragon",
+  "game": "pokemon",
+  "file": "239090.png",
+  "approved": "2026-12-26",
+  "source": "TCGplayer (639px)"
+ },
+ "gyarados-holon-phantoms-8-reverse": {
+  "name": "Gyarados delta 8/110 Reverse Holo",
+  "set": "EX Holon Phantoms",
+  "game": "pokemon",
+  "file": "gyarados-holon-phantoms-8-reverse.png",
+  "approved": "2026-12-26",
+  "source": "PriceCharting (291px, low resolution)"
+ },
+ "giovannis-gyarados-1st-edition": {
+  "name": "Giovanni's Gyarados 5/132 1st Edition",
+  "set": "Gym Challenge",
+  "game": "pokemon",
+  "file": "giovannis-gyarados-1st-edition.png",
+  "approved": "2026-12-26",
+  "source": "PriceCharting 1600px"
+ },
+ "85996": {
+  "name": "Gyarados 6/16",
+  "set": "Pokemon Rumble",
+  "game": "pokemon",
+  "file": "85996.png",
+  "approved": "2026-12-26",
+  "source": "TCGplayer (600px)"
+ },
+ "85988": {
+  "name": "Gyarados 11/144",
+  "set": "Skyridge",
+  "game": "pokemon",
+  "file": "85988.png",
+  "approved": "2026-12-26",
+  "source": "TCGplayer (600px)"
+ },
+ "85995": {
+  "name": "Gyarados 123/123 Secret",
+  "set": "HeartGold & SoulSilver",
+  "game": "pokemon",
+  "file": "85995.png",
+  "approved": "2026-12-26",
+  "source": "TCGplayer 1000px"
+ },
+ "86002": {
+  "name": "Gyarados delta 8/110 Holo",
+  "set": "EX Holon Phantoms",
+  "game": "pokemon",
+  "file": "86002.png",
+  "approved": "2026-12-26",
+  "source": "pokemontcg.io hi-res (600px)"
+ },
+ "126024": {
+  "name": "Gyarados 34/108 Prerelease",
+  "set": "Evolutions",
+  "game": "pokemon",
+  "file": "126024.png",
+  "approved": "2026-12-26",
+  "source": "PriceCharting 1600px"
+ },
+ "dark-gyarados-team-rocket-1st-edition": {
+  "name": "Dark Gyarados 8/82 1st Edition Holo",
+  "set": "Team Rocket",
+  "game": "pokemon",
+  "file": "dark-gyarados-team-rocket-1st-edition.png",
+  "approved": "2026-12-26",
+  "source": "PriceCharting 1600px"
+ },
+ "gyarados-deoxys-8-reverse": {
+  "name": "Gyarados 8/107 Reverse Holo",
+  "set": "EX Deoxys",
+  "game": "pokemon",
+  "file": "gyarados-deoxys-8-reverse.png",
+  "approved": "2026-12-26",
+  "source": "PriceCharting (325px, low resolution)"
+ },
+ "86004": {
+  "name": "Gyarados ex 109/112",
+  "set": "EX FireRed & LeafGreen",
+  "game": "pokemon",
+  "file": "86004.png",
+  "approved": "2026-12-26",
+  "source": "TCGplayer 1000px"
+ },
+ "111531": {
+  "name": "Gyarados EX Secret 123/122",
+  "set": "BREAKpoint",
+  "game": "pokemon",
+  "file": "111531.png",
+  "approved": "2026-12-26",
+  "source": "TCGplayer 1000px"
+ },
+ "85991": {
+  "name": "Gyarados 8/107 Holo",
+  "set": "EX Deoxys",
+  "game": "pokemon",
+  "file": "85991.png",
+  "approved": "2026-12-26",
+  "source": "TCGplayer (600px)"
+ },
+ "85710": {
+  "name": "Giovanni's Gyarados 5/132",
+  "set": "Gym Challenge",
+  "game": "pokemon",
+  "file": "85710.png",
+  "approved": "2026-12-26",
+  "source": "TCGplayer (600px)"
+ },
+ "149127": {
+  "name": "Gyarados GX Secret (rainbow) 112/111",
+  "set": "Crimson Invasion",
+  "game": "pokemon",
+  "file": "149127.png",
+  "approved": "2026-12-26",
+  "source": "TCGplayer 1000px"
+ },
+ "87531": {
+  "name": "Misty's Gyarados 13/132",
+  "set": "Gym Challenge",
+  "game": "pokemon",
+  "file": "87531.png",
+  "approved": "2026-12-26",
+  "source": "TCGplayer (600px)"
+ },
+ "111533": {
+  "name": "M Gyarados EX Full Art 115/122",
+  "set": "BREAKpoint",
+  "game": "pokemon",
+  "file": "111533.png",
+  "approved": "2026-12-26",
+  "source": "TCGplayer 1000px"
  }
 }
