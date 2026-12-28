@@ -1134,5 +1134,109 @@
   "file": "111533.png",
   "approved": "2026-12-26",
   "source": "TCGplayer 1000px"
+ },
+ "629171": {
+  "name": "Monkey D. Luffy OP05-060 (Special)",
+  "set": "EB-02 Anime 25th Collection",
+  "game": "onepiece",
+  "file": "629171.png",
+  "approved": "2026-12-27",
+  "source": "Goldin slab scan via Alt (real card, no SAMPLE watermark)"
+ },
+ "632503": {
+  "name": "Monkey D. Luffy OP05-119 (SP Silver Signature)",
+  "set": "OP-11 A Fist of Divine Speed",
+  "game": "onepiece",
+  "file": "632503.png",
+  "approved": "2026-12-27",
+  "source": "eBay PSA slab scan via Alt (real card, no SAMPLE watermark)"
+ },
+ "597068": {
+  "name": "Monkey D. Luffy OP09-119 (Manga)",
+  "set": "OP-09 Emperors in the New World",
+  "game": "onepiece",
+  "file": "597068.png",
+  "approved": "2026-12-27",
+  "source": "eBay PSA slab scan via Alt (real card, no SAMPLE watermark)"
+ },
+ "646573": {
+  "name": "Marshall D. Teach OP09-093 (SP Gold)",
+  "set": "OP-12 Legacy of the Master",
+  "game": "onepiece",
+  "file": "646573.png",
+  "approved": "2026-12-27",
+  "source": "eBay PSA slab scan via Alt (real card, no SAMPLE watermark)"
+ },
+ "712084": {
+  "name": "Shanks OP17-022 (Manga)",
+  "set": "OP-17 The World's Strongest Warriors",
+  "game": "onepiece",
+  "file": "712084.png",
+  "approved": "2026-12-27",
+  "source": "eBay PSA slab scan via Alt (real card, no SAMPLE watermark)"
+ },
+ "695986": {
+  "name": "Sakazuki OP16-065 (Manga)",
+  "set": "OP-16 The Time of Battle",
+  "game": "onepiece",
+  "file": "695986.png",
+  "approved": "2026-12-27",
+  "source": "eBay PSA slab scan via Alt (real card, no SAMPLE watermark)"
+ },
+ "lc-gengar-reverse": {
+  "name": "Gengar 11/110 (Reverse Holo)",
+  "set": "Legendary Collection",
+  "game": "pokemon",
+  "file": "lc-gengar-reverse.png",
+  "approved": "2026-12-27",
+  "source": "PSA slab scan via Alt"
+ },
+ "lc-snorlax-reverse": {
+  "name": "Snorlax 64/110 (Reverse Holo)",
+  "set": "Legendary Collection",
+  "game": "pokemon",
+  "file": "lc-snorlax-reverse.png",
+  "approved": "2026-12-27",
+  "source": "PSA slab scan via Alt"
+ },
+ "lc-eevee-reverse": {
+  "name": "Eevee 74/110 (Reverse Holo)",
+  "set": "Legendary Collection",
+  "game": "pokemon",
+  "file": "lc-eevee-reverse.png",
+  "approved": "2026-12-27",
+  "source": "PSA slab scan via Alt"
+ },
+ "lc-pikachu-reverse": {
+  "name": "Pikachu 86/110 (Reverse Holo)",
+  "set": "Legendary Collection",
+  "game": "pokemon",
+  "file": "lc-pikachu-reverse.png",
+  "approved": "2026-12-27",
+  "source": "PSA slab scan via Alt"
+ },
+ "lc-dragonite-reverse": {
+  "name": "Dark Dragonite 5/110 (Reverse Holo)",
+  "set": "Legendary Collection",
+  "game": "pokemon",
+  "file": "lc-dragonite-reverse.png",
+  "approved": "2026-12-27",
+  "source": "PSA slab scan via Alt"
+ },
+ "523880": {
+  "name": "Groudon 199/182 (Illustration Rare)",
+  "set": "Paradox Rift",
+  "game": "pokemon",
+  "file": "523880.png",
+  "approved": "2026-12-27",
+  "source": "TCGplayer 1000px"
+ },
+ "732872": {
+  "name": "Kyogre 117 (Delta Reign Pokemon Center ETB promo)",
+  "set": "Mega Evolution Promo",
+  "game": "pokemon",
+  "file": "732872.png",
+  "approved": "2026-12-27",
+  "source": "TCGplayer 1000px"
  }
 }
