@@ -44,8 +44,12 @@ def _outside(a, kind, border):
     else: cand = np.minimum(np.minimum(r, g), b) > max(200, border + 0.45 * (255 - border))
     pad = np.pad(cand.astype(np.uint8), 1, constant_values=1); n, lab = cv2.connectedComponents(pad, connectivity=4)
     bg = (lab == lab[0, 0])[1:-1, 1:-1].astype(np.uint8) * 255
-    return cv2.dilate(bg, np.ones((3, 3), np.uint8))
-def cutout(path, w=None, info=False):
+    # Dec 27: only the four corner zones can hold scan background once the scan is cropped to the card, so the removal is limited to them.
+    # (Manga-panel One Piece cards have white art running to the card edge; an unrestricted fill ate into the card.)
+    k = int(0.085 * w); z = np.zeros_like(bg)
+    for (a0, a1, b0, b1) in ((0, k, 0, k), (0, k, w - k, w), (h - k, h, 0, k), (h - k, h, w - k, w)): z[a0:a1, b0:b1] = bg[a0:a1, b0:b1]
+    return cv2.dilate(z, np.ones((3, 3), np.uint8))
+def cutout(path, w=None, info=False, exact=False):
     import cv2
     im = Image.open(path).convert("RGB"); a = np.array(im); h, wd = a.shape[:2]
     cap = is_capture(a); r, kind = measure(a, 3 if cap else 0)
@@ -56,6 +60,8 @@ def cutout(path, w=None, info=False):
     ImageDraw.Draw(m).rounded_rectangle((ins * S, ins * S, (wd - ins) * S - 1, (h - ins) * S - 1), r * S, fill=255)
     al = np.array(m.resize((wd, h), Image.LANCZOS)); flood = False
     dark, border = _ring_is_dark(a)
+    if exact and kind == "white":   # caller has checked the card's border is not white (e.g. silver-bordered SV cards whose scan keeps a white margin)
+        dark = True; border = min(border, 180)
     if kind == "mag" or (kind == "white" and dark):  # exact: follow the card's real outline, nothing of the scan background left
         bg = _outside(a, kind, border); al = np.minimum(al, 255 - cv2.GaussianBlur(bg, (0, 0), 0.7)); flood = True
     out = im.convert("RGBA"); out.putalpha(Image.fromarray(al.astype(np.uint8)))
