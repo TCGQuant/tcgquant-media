@@ -130,5 +130,61 @@
   "file": "evolutions-bb.png",
   "approved": "2026-12-16",
   "source": "PriceCharting 1600px"
+ },
+ "94623": {
+  "name": "XY Phantom Forces Booster Box",
+  "game": "pokemon",
+  "file": "94623.png",
+  "approved": "2026-12-28",
+  "source": "TCGplayer 200px, Real-ESRGAN x4 upscale (small print is soft)",
+  "notes": "cut with posts/2026-12-28-bestboxes/cutbox.py"
+ },
+ "fates-collide-bb": {
+  "name": "XY Fates Collide Booster Box",
+  "game": "pokemon",
+  "file": "fates-collide-bb.png",
+  "approved": "2026-12-28",
+  "source": "PriceCharting 786x1000",
+  "notes": "cut with posts/2026-12-28-bestboxes/cutbox.py"
+ },
+ "breakpoint-bb": {
+  "name": "XY BREAKpoint Booster Box",
+  "game": "pokemon",
+  "file": "breakpoint-bb.png",
+  "approved": "2026-12-28",
+  "source": "PriceCharting 471x600",
+  "notes": "cut with posts/2026-12-28-bestboxes/cutbox.py"
+ },
+ "107101": {
+  "name": "XY BREAKthrough Booster Box",
+  "game": "pokemon",
+  "file": "107101.png",
+  "approved": "2026-12-28",
+  "source": "TCGplayer 200px, Real-ESRGAN x4 upscale (small print is soft)",
+  "notes": "cut with posts/2026-12-28-bestboxes/cutbox.py"
+ },
+ "175509": {
+  "name": "Sun & Moon Lost Thunder Booster Box",
+  "game": "pokemon",
+  "file": "175509.png",
+  "approved": "2026-12-28",
+  "source": "TCGplayer 500px",
+  "notes": "cut with posts/2026-12-28-bestboxes/cutbox.py"
+ },
+ "170273": {
+  "name": "Sun & Moon Celestial Storm Booster Box",
+  "game": "pokemon",
+  "file": "170273.png",
+  "approved": "2026-12-28",
+  "source": "TCGplayer 600px",
+  "notes": "cut with posts/2026-12-28-bestboxes/cutbox.py"
+ },
+ "91601": {
+  "name": "XY Base Set Booster Box",
+  "game": "pokemon",
+  "file": "91601.png",
+  "approved": "2026-12-28",
+  "source": "TCGplayer 200px, Real-ESRGAN x4 upscale (small print is soft)",
+  "notes": "cut with posts/2026-12-28-bestboxes/cutbox.py"
  }
 }

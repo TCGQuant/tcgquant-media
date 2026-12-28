@@ -1238,5 +1238,158 @@
   "file": "732872.png",
   "approved": "2026-12-27",
   "source": "TCGplayer 1000px"
+ },
+ "633032": {
+  "name": "Cynthia's Garchomp ex 232/182 (SIR)",
+  "set": "Destined Rivals",
+  "game": "pokemon",
+  "file": "633032.png",
+  "approved": "2026-12-28",
+  "source": "TCGplayer 1000px",
+  "notes": "geometric cut (automation/cutlib.py cutcard)"
+ },
+ "241768": {
+  "name": "Galarian Moltres V 177/198 (Alt Art)",
+  "set": "Chilling Reign",
+  "game": "pokemon",
+  "file": "241768.png",
+  "approved": "2026-12-28",
+  "source": "TCGplayer 1000px",
+  "notes": "geometric cut (automation/cutlib.py cutcard)"
+ },
+ "272422": {
+  "name": "Machamp V 172/189 (Alt Art)",
+  "set": "Astral Radiance",
+  "game": "pokemon",
+  "file": "272422.png",
+  "approved": "2026-12-28",
+  "source": "TCGplayer 1000px",
+  "notes": "geometric cut (automation/cutlib.py cutcard)"
+ },
+ "284122": {
+  "name": "Aerodactyl V 180/196 (Alt Art)",
+  "set": "Lost Origin",
+  "game": "pokemon",
+  "file": "284122.png",
+  "approved": "2026-12-28",
+  "source": "TCGplayer 1000px",
+  "notes": "geometric cut (automation/cutlib.py cutcard)"
+ },
+ "253177": {
+  "name": "Mew VMAX 269/264 (Alt Art)",
+  "set": "Fusion Strike",
+  "game": "pokemon",
+  "file": "253177.png",
+  "approved": "2026-12-28",
+  "source": "TCGplayer 1000px",
+  "notes": "geometric cut (automation/cutlib.py cutcard)"
+ },
+ "195296": {
+  "name": "Misty's Favor 235/236 (Full Art)",
+  "set": "Unified Minds",
+  "game": "pokemon",
+  "file": "195296.png",
+  "approved": "2026-12-28",
+  "source": "TCGplayer 1000px",
+  "notes": "geometric cut (automation/cutlib.py cutcard)"
+ },
+ "201651": {
+  "name": "Rosa 236/236 (Full Art)",
+  "set": "Cosmic Eclipse",
+  "game": "pokemon",
+  "file": "201651.png",
+  "approved": "2026-12-28",
+  "source": "TCGplayer 1000px",
+  "notes": "geometric cut (automation/cutlib.py cutcard)"
+ },
+ "201346": {
+  "name": "Red & Blue 234/236 (Full Art)",
+  "set": "Cosmic Eclipse",
+  "game": "pokemon",
+  "file": "201346.png",
+  "approved": "2026-12-28",
+  "source": "TCGplayer 1000px",
+  "notes": "geometric cut (automation/cutlib.py cutcard)"
+ },
+ "157764": {
+  "name": "Cynthia 148/156 (Full Art)",
+  "set": "Ultra Prism",
+  "game": "pokemon",
+  "file": "157764.png",
+  "approved": "2026-12-28",
+  "source": "TCGplayer 1000px",
+  "notes": "geometric cut (automation/cutlib.py cutcard)"
+ },
+ "550264": {
+  "name": "Perrin 220/167 (SIR)",
+  "set": "Twilight Masquerade",
+  "game": "pokemon",
+  "file": "550264.png",
+  "approved": "2026-12-28",
+  "source": "TCGplayer 1000px",
+  "notes": "geometric cut (automation/cutlib.py cutcard)"
+ },
+ "201979": {
+  "name": "N's Resolve 232/236 (Full Art)",
+  "set": "Cosmic Eclipse",
+  "game": "pokemon",
+  "file": "201979.png",
+  "approved": "2026-12-28",
+  "source": "TCGplayer 1000px",
+  "notes": "geometric cut (automation/cutlib.py cutcard)"
+ },
+ "183925": {
+  "name": "Brock's Grit 172/181 (Full Art)",
+  "set": "Team Up",
+  "game": "pokemon",
+  "file": "183925.png",
+  "approved": "2026-12-28",
+  "source": "TCGplayer 1000px",
+  "notes": "geometric cut (automation/cutlib.py cutcard)"
+ },
+ "542932": {
+  "name": "Morty's Conviction 211/162 (SIR)",
+  "set": "Temporal Forces",
+  "game": "pokemon",
+  "file": "542932.png",
+  "approved": "2026-12-28",
+  "source": "TCGplayer 500px",
+  "notes": "geometric cut (automation/cutlib.py cutcard)"
+ },
+ "138609": {
+  "name": "Acerola 142/147 (Full Art)",
+  "set": "Burning Shadows",
+  "game": "pokemon",
+  "file": "138609.png",
+  "approved": "2026-12-28",
+  "source": "TCGplayer 1000px",
+  "notes": "geometric cut (automation/cutlib.py cutcard)"
+ },
+ "171017": {
+  "name": "Steven's Resolve 165/168 (Full Art)",
+  "set": "Celestial Storm",
+  "game": "pokemon",
+  "file": "171017.png",
+  "approved": "2026-12-28",
+  "source": "TCGplayer 1000px",
+  "notes": "geometric cut (automation/cutlib.py cutcard)"
+ },
+ "208496": {
+  "name": "Marnie 200/202 (Full Art)",
+  "set": "Sword & Shield",
+  "game": "pokemon",
+  "file": "208496.png",
+  "approved": "2026-12-28",
+  "source": "TCGplayer 1000px",
+  "notes": "geometric cut (automation/cutlib.py cutcard)"
+ },
+ "550262": {
+  "name": "Kieran 218/167 (SIR)",
+  "set": "Twilight Masquerade",
+  "game": "pokemon",
+  "file": "550262.png",
+  "approved": "2026-12-28",
+  "source": "TCGplayer 1000px",
+  "notes": "geometric cut (automation/cutlib.py cutcard)"
  }
 }
