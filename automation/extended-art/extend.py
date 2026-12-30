@@ -4,7 +4,9 @@
   python3 extend.py check <name> -> <name>_check.jpg: the card with crop, outlines and boxes drawn on it
 Config <name>.json: card, crop [x0,y0,x1,y1] (clean art), poly (one outline or a list, card pixels), erase (boxes of card text / icons / other creatures to blank),
 detext (boxes where thin card text crosses the Pokemon and is filled from the surrounding art), bw/bx/by (band width and position on 1080x1350), halo, feather [top,bottom,left,right];
-after the browser capture: tiles [a,b], vw, css_h, shift."""
+bottom (canvas y of the band's lower edge, instead of by), color / contrast (band tweak), bgcolor, noalign (true = trust bw/bx/by, skip the automatic line-up),
+wipeboxes [x0,y0,x1,y1] and blurboxes [x0,y0,x1,y1,sigma] (canvas pixels: remove / soften a generated detail), disk {c, r, ring, sample, rows} (complete a round prop under the art);
+after the browser capture: tiles [a,b], vw, css_h, shift. "card" paths in the configs point at the build machine: change them to wherever the card scans are."""
 import sys, json, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFilter, ImageEnhance
 W, H = 1080, 1350; GREY = (236, 236, 236)
@@ -46,7 +48,8 @@ def art(name):
     r = cv2.cvtColor(np.array(Image.open(name + "_ref.jpg").convert("RGB")), cv2.COLOR_RGB2GRAY); g = cv2.cvtColor(np.array(bg), cv2.COLOR_RGB2GRAY)
     hole = np.maximum(np.array(pmask(c, 31)), np.array(emask(c, 10))); mask = np.zeros((H, W), np.uint8); mask[BY + 6:BY + BH - 6, BX + 6:BX + BW - 6] = 255 - hole[6:BH - 6, 6:BW - 6]
     warp = np.eye(2, 3, dtype=np.float32); sm = 4; ok = False
-    if mask.mean() > 255 * 0.04:
+    if c.get("noalign"): print(name, "placed by hand against the generated scene (no automatic alignment)")
+    elif mask.mean() > 255 * 0.04:
         try:
             cc, wp = cv2.findTransformECC(cv2.GaussianBlur(cv2.resize(r, (W // sm, H // sm)), (0, 0), 3), cv2.GaussianBlur(cv2.resize(g, (W // sm, H // sm)), (0, 0), 3), warp.copy(), cv2.MOTION_AFFINE,
                                           (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 400, 1e-6), cv2.resize(mask, (W // sm, H // sm)), 5)
@@ -57,6 +60,8 @@ def art(name):
     else: print(name, "too little scenery in the band to align on; using the scenery as generated")
     bg = Image.fromarray(cv2.warpAffine(np.array(bg), warp, (W, H), flags=cv2.INTER_LANCZOS4 + cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REFLECT))
     bg = ImageEnhance.Color(bg).enhance(c.get("bgcolor", 1.0))
+    for x0, y0, x1, y1 in c.get("wipeboxes", []):                # remove a small generated detail by filling it from its surroundings (canvas pixels)
+        m = np.zeros((H, W), np.uint8); m[y0:y1, x0:x1] = 255; bg = Image.fromarray(cv2.cvtColor(cv2.inpaint(cv2.cvtColor(np.array(bg), cv2.COLOR_RGB2BGR), m, 7, cv2.INPAINT_TELEA), cv2.COLOR_BGR2RGB))
     for x0, y0, x1, y1, sg in c.get("blurboxes", []):          # soften a generated detail (canvas pixels)
         m = Image.new("L", (W, H), 0); ImageDraw.Draw(m).rounded_rectangle((x0, y0, x1, y1), 30, fill=255); bg = Image.composite(bg.filter(ImageFilter.GaussianBlur(sg)), bg, m.filter(ImageFilter.GaussianBlur(14)))
     band = band_of(c).filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=2)); band = ImageEnhance.Contrast(ImageEnhance.Color(band).enhance(c.get("color", 1.2))).enhance(c.get("contrast", 1.06))
