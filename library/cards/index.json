@@ -1391,5 +1391,77 @@
   "approved": "2026-12-28",
   "source": "TCGplayer 1000px",
   "notes": "geometric cut (automation/cutlib.py cutcard)"
+ },
+ "183909": {
+  "name": "Eevee & Snorlax GX 191/181 (Rainbow)",
+  "set": "Team Up",
+  "game": "pokemon",
+  "file": "183909.png",
+  "approved": "2026-12-29",
+  "source": "TCGplayer 1000px",
+  "notes": "geometric cut (automation/cutlib.py cutcard)"
+ },
+ "194956": {
+  "name": "Slowpoke & Psyduck GX 239/236 (Rainbow)",
+  "set": "Unified Minds",
+  "game": "pokemon",
+  "file": "194956.png",
+  "approved": "2026-12-29",
+  "source": "TCGplayer 1000px",
+  "notes": "geometric cut (automation/cutlib.py cutcard)"
+ },
+ "201612": {
+  "name": "Blastoise & Piplup GX 253/236 (Rainbow)",
+  "set": "Cosmic Eclipse",
+  "game": "pokemon",
+  "file": "201612.png",
+  "approved": "2026-12-29",
+  "source": "TCGplayer 1000px",
+  "notes": "geometric cut (automation/cutlib.py cutcard)"
+ },
+ "170937": {
+  "name": "Rayquaza GX 160/168 (Full Art)",
+  "set": "Celestial Storm",
+  "game": "pokemon",
+  "file": "170937.png",
+  "approved": "2026-12-29",
+  "source": "TCGplayer 1000px",
+  "notes": "geometric cut (automation/cutlib.py cutcard)"
+ },
+ "146699": {
+  "name": "Shining Mew 40/73",
+  "set": "Shining Legends",
+  "game": "pokemon",
+  "file": "146699.png",
+  "approved": "2026-12-29",
+  "source": "TCGplayer 1000px",
+  "notes": "geometric cut (automation/cutlib.py cutcard)"
+ },
+ "676106": {
+  "name": "Mega Charizard Y ex 294/217 (Mega Hyper Rare)",
+  "set": "Ascended Heroes",
+  "game": "pokemon",
+  "file": "676106.png",
+  "approved": "2026-12-29",
+  "source": "TCGplayer 1000px",
+  "notes": "geometric cut (automation/cutlib.py cutcard)"
+ },
+ "676107": {
+  "name": "Mega Dragonite ex 295/217 (Mega Hyper Rare)",
+  "set": "Ascended Heroes",
+  "game": "pokemon",
+  "file": "676107.png",
+  "approved": "2026-12-29",
+  "source": "TCGplayer 1000px",
+  "notes": "geometric cut (automation/cutlib.py cutcard)"
+ },
+ "676038": {
+  "name": "Psyduck 226/217 (IR)",
+  "set": "Ascended Heroes",
+  "game": "pokemon",
+  "file": "676038.png",
+  "approved": "2026-12-29",
+  "source": "TCGplayer 1000px",
+  "notes": "geometric cut (automation/cutlib.py cutcard)"
  }
 }

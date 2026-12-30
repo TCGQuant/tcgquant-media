@@ -186,5 +186,21 @@
   "approved": "2026-12-28",
   "source": "TCGplayer 200px, Real-ESRGAN x4 upscale (small print is soft)",
   "notes": "cut with posts/2026-12-28-bestboxes/cutbox.py"
+ },
+ "181698": {
+  "name": "Sun & Moon Team Up Booster Box",
+  "game": "pokemon",
+  "file": "181698.png",
+  "approved": "2026-12-29",
+  "source": "TCGplayer 1000px",
+  "notes": "cut with posts/2026-12-29-10k-eras/cutbox2.py (edge glow flattened before cutting)"
+ },
+ "644298": {
+  "name": "Mega Evolution Booster Box (regular, ME01)",
+  "game": "pokemon",
+  "file": "644298.png",
+  "approved": "2026-12-29",
+  "source": "TCGplayer 1000px",
+  "notes": "cut with posts/2026-12-28-bestboxes/cutbox.py"
  }
 }
