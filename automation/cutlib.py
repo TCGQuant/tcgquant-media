@@ -69,38 +69,51 @@ def cutout(path, w=None, info=False, exact=False):
     return (out, r / wd, (kind, cap, flood)) if info else out
 
 # ---- Dec 28: purely geometric card cut (no colour-based removal at all, so nothing inside the card can ever be eaten) ----
-def _edges(mn, lim):
-    """How many outer columns/rows on each side are scan background or its blended fringe (0 when the card's border is too light to tell)."""
+def _edges(mn, lim, rgb=None):
+    """How many outer columns/rows on each side are scan background or its blended fringe: a line counts as background when its
+    median colour is closer to white than to the card's own border colour (0 when the border itself is near-white and can't be told apart)."""
     h, w = mn.shape; out = []
-    for prof in (lambda i: mn[int(.2 * h):int(.8 * h), i], lambda i: mn[int(.2 * h):int(.8 * h), w - 1 - i], lambda i: mn[i, int(.2 * w):int(.8 * w)], lambda i: mn[h - 1 - i, int(.2 * w):int(.8 * w)]):
-        p = [float(np.median(prof(i))) for i in range(lim + 8)]; ref = float(np.median(p[lim:lim + 8])); e = 0
-        if ref < 222:
-            thr = ref + 0.12 * (255 - ref)
-            while e < lim and p[e] > thr: e += 1
+    a = rgb.astype(np.float32) if rgb is not None else np.repeat(mn[..., None], 3, axis=2).astype(np.float32)
+    for prof in (lambda i: a[int(.2 * h):int(.8 * h), i], lambda i: a[int(.2 * h):int(.8 * h), w - 1 - i], lambda i: a[i, int(.2 * w):int(.8 * w)], lambda i: a[h - 1 - i, int(.2 * w):int(.8 * w)]):
+        p = [np.median(prof(i), axis=0) for i in range(lim + 8)]; ref = np.median(np.array(p[lim:lim + 8]), axis=0); e = 0
+        if np.linalg.norm(255 - ref) > 58:
+            while e < lim and np.linalg.norm(255 - p[e]) < np.linalg.norm(ref - p[e]): e += 1
             if e == lim: e = 0
         out.append(e)
     return out   # left, right, top, bottom
-def _fit_radius(mn, box):
-    """Corner radius that best separates white scan background from the card, fitted per corner; median of the four."""
+def _fit_radius(mn, box, rgb=None):
+    """Corner radius that best separates white scan background from the card, fitted per corner; median of the four.
+    A pixel is background when it is closer to white than to the card's border colour (so a pale blend of white and a bright
+    yellow or rainbow border still counts as background); near-white borders fall back to a plain whiteness test."""
     x0, y0, x1, y1 = box; w = x1 - x0; K = int(0.075 * w); best = []
     yy, xx = np.mgrid[0:K, 0:K] + 0.5
+    ref = None
+    if rgb is not None:
+        c = rgb[y0:y1, x0:x1].astype(np.float32); t = max(3, int(0.006 * w)); m = int(0.2 * w)
+        ring = np.concatenate([c[2:2 + t, m:-m].reshape(-1, 3), c[-2 - t:-2, m:-m].reshape(-1, 3), c[m:-m, 2:2 + t].reshape(-1, 3), c[m:-m, -2 - t:-2].reshape(-1, 3)])
+        ref = np.median(ring, axis=0)
+        if np.linalg.norm(255 - ref) < 90: ref = None
     for fx, fy in ((0, 0), (1, 0), (0, 1), (1, 1)):
-        z = mn[(y1 - K if fy else y0):(y1 if fy else y0 + K), (x1 - K if fx else x0):(x1 if fx else x0 + K)]
-        if fx: z = z[:, ::-1]
-        if fy: z = z[::-1, :]
-        white = z > 236; dark = z < 215; costs = []
-        rs = np.arange(0.028 * w, 0.062 * w, 0.25)
+        sl = (slice(y1 - K, y1) if fy else slice(y0, y0 + K), slice(x1 - K, x1) if fx else slice(x0, x0 + K))
+        z = mn[sl]; q = rgb[sl].astype(np.float32) if ref is not None else None
+        if fx: z = z[:, ::-1]; q = q[:, ::-1] if q is not None else None
+        if fy: z = z[::-1, :]; q = q[::-1, :] if q is not None else None
+        if q is not None:
+            white = np.linalg.norm(255 - q, axis=2) < np.linalg.norm(q - ref, axis=2); dark = ~white
+        else:
+            white = z > 236; dark = z < 215
+        costs = []; rs = np.arange(0.028 * w, 0.062 * w, 0.25)
         for r in rs:
             out = ((xx < r) & (yy < r) & ((xx - r) ** 2 + (yy - r) ** 2 > r * r))
-            costs.append((white & ~out).sum() * 0 + (white & ~out & (xx < r) & (yy < r) & ((xx - r) ** 2 + (yy - r) ** 2 > (r - 3) ** 2)).sum() + (dark & out).sum() + (~white & out).sum() * 0.5 + (white & ~out & (xx + yy < 0.45 * r)).sum())
+            costs.append((white & ~out & (xx < r) & (yy < r) & ((xx - r) ** 2 + (yy - r) ** 2 > (r - 3) ** 2)).sum() + (dark & out).sum() + (~white & out).sum() * 0.5 + (white & ~out & (xx + yy < 0.45 * r)).sum())
         j = int(np.argmin(costs))
         if white[:3, :3].mean() > 0.6 and 6 < j < len(rs) - 7: best.append(float(rs[j]))   # corner shows scan background and the fit is not pinned to the search limits (white art in the corner)
     return (float(np.median(best)) if best else 0.045 * w), best
 def cutcard(path, w=None, info=False, ins=0.75):
     """Rounded-rectangle mask placed on the card's measured edges with its measured corner radius. Nothing else is removed."""
     im = Image.open(path).convert("RGB"); a = np.array(im); h, wd = a.shape[:2]; mn = a.min(axis=2).astype(np.int16)
-    l, r_, t, b = _edges(mn, max(4, int(round(0.009 * wd)))); box = (l, t, wd - r_, h - b)
-    rad, per = _fit_radius(mn, box)
+    l, r_, t, b = _edges(mn, max(4, int(round(0.009 * wd))), a); box = (l, t, wd - r_, h - b)
+    rad, per = _fit_radius(mn, box, a)
     S = 4; m = Image.new("L", (wd * S, h * S), 0)
     ImageDraw.Draw(m).rounded_rectangle(((box[0] + ins) * S, (box[1] + ins) * S, (box[2] - ins) * S - 1, (box[3] - ins) * S - 1), (rad + 0.5) * S, fill=255)
     out = im.convert("RGBA"); out.putalpha(m.resize((wd, h), Image.LANCZOS))
