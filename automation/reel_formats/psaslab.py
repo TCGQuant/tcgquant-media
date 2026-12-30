@@ -38,11 +38,10 @@ def build(card_img, line1, line2, line3, num, seed=0):
     d.rectangle((lx0, ly + 1, lx1, 566 - 275), fill=bg)            # text lines only: barcode, PSA logo and cert stay original
     # barcode / cert strip (Grayson, Dec 30 2026: it looked blue-white next to the rest of the label): white-balance the strip so its paper matches the label white.
     # Ink (barcode, cert number) and the PSA logo keep their own colours because every pixel is scaled, not repainted.
-    sy0, sy1 = 566 - 275, ly1; st = np.array(im)[sy0:sy1, lx0:lx1].astype(np.float32); lum = st.mean(axis=2); paper = st[(lum > np.percentile(lum, 35)) & ((st.max(axis=2) - st.min(axis=2)) < 40)]
-    gain = np.array(bg, np.float32) / np.maximum(np.median(paper, axis=0), 1); st2 = np.clip(st * gain, 0, 255)
-    l2 = st2.mean(axis=2, keepdims=True); pw = np.clip((l2 - 150) / 60, 0, 1) * np.clip(1 - (st2.max(axis=2, keepdims=True) - st2.min(axis=2, keepdims=True)) / 40, 0, 1)   # how much each pixel is plain paper
-    st2 = st2 * (1 - pw) + np.array(bg, np.float32) * pw                                                                       # plain paper becomes exactly the label white; ink edges keep their shading
-    sat = st.max(axis=2) - st.min(axis=2); keep = np.clip((sat - 45) / 40, 0, 1)[..., None]          # strongly coloured pixels (the PSA logo) are left as they are
+    sy0, sy1 = 566 - 275, ly1; st = np.array(im)[sy0:sy1, lx0:lx1].astype(np.float32); lum = st.mean(axis=2); sat = st.max(axis=2) - st.min(axis=2)
+    plum = float(np.percentile(lum[sat < 45], 80))                                     # brightness of the strip's bare paper
+    ink = np.clip(lum / plum, 0, 1)[..., None]; st2 = np.array(bg, np.float32) * ink   # every pixel redrawn as neutral ink on the label white: no tint left, bars and digits keep their exact shading
+    keep = np.clip((sat - 60) / 35, 0, 1)[..., None]                                   # strongly coloured pixels (the red and blue of the PSA logo) are left as they are
     im.paste(Image.fromarray((st2 * (1 - keep) + st * keep).astype(np.uint8)), (lx0, sy0))
     sz = _label_font(); f = ImageFont.truetype(FONT, sz)
     L, R = 142, 1040; ys = [ly + 22, ly + 72, ly + 122]
