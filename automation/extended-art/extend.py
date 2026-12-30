@@ -6,7 +6,8 @@ Config <name>.json: card, crop [x0,y0,x1,y1] (clean art), poly (one outline or a
 detext (boxes where thin card text crosses the Pokemon and is filled from the surrounding art), bw/bx/by (band width and position on 1080x1350), halo, feather [top,bottom,left,right];
 bottom (canvas y of the band's lower edge, instead of by), color / contrast (band tweak), bgcolor, noalign (true = trust bw/bx/by, skip the automatic line-up),
 wipeboxes [x0,y0,x1,y1] and blurboxes [x0,y0,x1,y1,sigma] (canvas pixels: remove / soften a generated detail), disk {c, r, ring, sample, rows} (complete a round prop under the art);
-after the browser capture: tiles [a,b], vw, css_h, shift. "card" paths in the configs point at the build machine: change them to wherever the card scans are."""
+bg (canvas-sized scenery cleaned beforehand with lamafill.py, used instead of the tiles), props [{src, scale, at, clip, feathers, opacity, mode}] (an official background element such as a screen,
+placed on its own behind the Pokemon); after the browser capture: tiles [a,b], vw, css_h, shift. "card" paths in the configs point at the build machine: change them to wherever the card scans are."""
 import sys, json, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFilter, ImageEnhance
 W, H = 1080, 1350; GREY = (236, 236, 236)
@@ -59,6 +60,7 @@ def art(name):
         except Exception as e: print(name, "ecc failed", e)
     else: print(name, "too little scenery in the band to align on; using the scenery as generated")
     bg = Image.fromarray(cv2.warpAffine(np.array(bg), warp, (W, H), flags=cv2.INTER_LANCZOS4 + cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REFLECT))
+    if c.get("bg"): bg = Image.open(c["bg"]).convert("RGB").resize((W, H), Image.LANCZOS)   # scenery cleaned up beforehand (lamafill.py), already canvas-sized
     bg = ImageEnhance.Color(bg).enhance(c.get("bgcolor", 1.0))
     for x0, y0, x1, y1 in c.get("wipeboxes", []):                # remove a small generated detail by filling it from its surroundings (canvas pixels)
         m = np.zeros((H, W), np.uint8); m[y0:y1, x0:x1] = 255; bg = Image.fromarray(cv2.cvtColor(cv2.inpaint(cv2.cvtColor(np.array(bg), cv2.COLOR_RGB2BGR), m, 7, cv2.INPAINT_TELEA), cv2.COLOR_BGR2RGB))
@@ -76,6 +78,14 @@ def art(name):
         d.ellipse(((cx - R + rw) * S2, (cy - R + rw) * S2, (cx + R - rw) * S2, (cy + R - rw) * S2), fill=fill + (255,)); lay = lay.resize((W, H), Image.LANCZOS)
         cut = np.zeros((H, W), np.float32); cut[:BY + dk.get("rows", 44)] = 1; cut = cv2.GaussianBlur(cut, (0, 0), 3); la = np.array(lay).astype(np.float32); la[..., 3] *= cut
         bgi = bg.convert("RGBA"); bgi.alpha_composite(Image.fromarray(la.astype(np.uint8))); bg = bgi.convert("RGB")
+    for p in c.get("props", []):                                 # an official background element (e.g. a screen) placed on its own, behind the Pokemon: src box (card px), scale, at (canvas), clip (canvas box it must stay inside)
+        x0, y0, x1, y1 = p["src"]; sc = p["scale"]; pw, ph = round((x1 - x0) * sc), round((y1 - y0) * sc); px, py = p["at"]; f = p.get("feather", 12); op = p.get("opacity", 0.8)
+        pt = card_of(c).crop((x0, y0, x1, y1)).resize((pw, ph), Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=2)); pt = np.array(ImageEnhance.Contrast(ImageEnhance.Color(pt).enhance(p.get("color", 1.15))).enhance(p.get("contrast", 1.05))).astype(np.float32) * p.get("gain", 1.0)
+        fe = p.get("feathers", [f, f, f, f]); ys = np.arange(ph, dtype=np.float32)[:, None]; xs = np.arange(pw, dtype=np.float32)[None, :]; sm_ = lambda t: t * t * (3 - 2 * t)
+        m = sm_(np.clip(ys / max(fe[0], 1e-3), 0, 1)) * sm_(np.clip((ph - ys) / max(fe[1], 1e-3), 0, 1)) * sm_(np.clip(xs / max(fe[2], 1e-3), 0, 1)) * sm_(np.clip((pw - xs) / max(fe[3], 1e-3), 0, 1))
+        if p.get("clip"): cx0, cy0, cx1, cy1 = p["clip"]; m = m * ((xs + px >= cx0) & (xs + px < cx1) & (ys + py >= cy0) & (ys + py < cy1))
+        base = np.array(bg).astype(np.float32); reg = base[py:py + ph, px:px + pw]; mixed = reg * (1 - op * m[..., None]) + pt * (op * m[..., None])
+        base[py:py + ph, px:px + pw] = np.maximum(mixed, pt * m[..., None]) if p.get("mode", "holo") == "holo" else reg * (1 - m[..., None]) + pt * m[..., None]; bg = Image.fromarray(base.clip(0, 255).astype(np.uint8))
     out = np.array(bg).astype(np.float32); out[BY:BY + BH, BX:BX + BW] = out[BY:BY + BH, BX:BX + BW] * (1 - al[..., None]) + np.array(band).astype(np.float32) * al[..., None]
     Image.fromarray(out.clip(0, 255).astype(np.uint8)).save(name + "_art.jpg", quality=95)
 if __name__ == "__main__":

@@ -4,6 +4,7 @@ Turns an official Pokemon card into a 1080x1350 scene: the Pokemon is always the
 
 - `extend.py ref|art|check <name>`: build the grey reference, compose the final artwork, or draw the config on the card. Config fields are listed at the top of the file.
 - `lamatext.py`: removes card text from the art with LaMa, masking only the letters.
+- `lamafill.py`: fills marked areas with LaMa (removes a generated detail from scenery, or a card icon from the art).
 - `detext.py`: older text removal without a model (flat colour only).
 - `title.py`, `lightning.py`: cover title and a one-off effect boost.
 - `configs/`: one JSON per card. `mewtwo.json` and `zekrom.json` are the best examples.
