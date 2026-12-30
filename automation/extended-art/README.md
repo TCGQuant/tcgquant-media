@@ -8,6 +8,6 @@ Turns an official Pokemon card into a 1080x1350 scene: the Pokemon is always the
 - `detext.py`: older text removal without a model (flat colour only).
 - `title.py`, `lightning.py`: cover title and a one-off effect boost.
 - `configs/`: one JSON per card. `mewtwo.json` and `zekrom.json` are the best examples.
-- `approved/`: Groudon, Zekrom, and Mewtwo (pending review).
+- `approved/`: Groudon, Zekrom and Mewtwo, approved Dec 30 2026 for use as covers.
 - `raw/`: Mewtwo card scan before and after text removal.
 - References sent to the image model: `tests/2026-12-30-extended-art/` and `tests/2026-12-30-cover-test/`.
